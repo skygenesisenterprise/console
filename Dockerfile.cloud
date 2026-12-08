@@ -56,7 +56,7 @@ RUN cd /tmp/prisma \
 # ══════════════════════════════════════════════════════════════════════════════
 # Stage final — Production Image
 # ══════════════════════════════════════════════════════════════════════════════
-FROM alpine:3.23
+FROM alpine:3.25
 
 RUN apk add --no-cache \
     ca-certificates \
