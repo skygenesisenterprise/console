@@ -14,10 +14,10 @@ import {
 	Input,
 	Link as KumoLink,
 	Text,
-} from "@zenthcloud/react";
-import { IS_CLOUD, isAdminPresent } from "@zenthcloud/server";
-import { validateRequest } from "@zenthcloud/server/lib/auth";
-import { readOnboardingStatus } from "@zenthcloud/server/services/onboarding";
+} from "@console/react";
+import { IS_CLOUD, isAdminPresent } from "@console/server";
+import { validateRequest } from "@console/server/lib/auth";
+import { readOnboardingStatus } from "@console/server/services/onboarding";
 import type { GetServerSidePropsContext } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
@@ -430,16 +430,16 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 				as="p"
 				DANGEROUS_className="mt-7 text-center leading-relaxed"
 			>
-				By continuing, you agree to the ZenthCloud{" "}
-				<AuthLink href="https://zenthcloud.com/legal/terms" external inline>
+				By continuing, you agree to the Console{" "}
+				<AuthLink href="https://console.com/legal/terms" external inline>
 					Terms of Service
 				</AuthLink>
 				,{" "}
-				<AuthLink href="https://zenthcloud.com/legal/privacy" external inline>
+				<AuthLink href="https://console.com/legal/privacy" external inline>
 					Privacy Policy
 				</AuthLink>{" "}
 				and{" "}
-				<AuthLink href="https://zenthcloud.com/legal/cookies" external inline>
+				<AuthLink href="https://console.com/legal/cookies" external inline>
 					Cookie Policy
 				</AuthLink>
 				.
@@ -453,7 +453,7 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 			className="flex min-h-svh flex-col bg-zenth-base text-zenth-default"
 		>
 			<Head>
-				<title>ZenthCloud Dashboard | Manage Your Account</title>
+				<title>Console Dashboard | Manage Your Account</title>
 			</Head>
 			<header className="flex h-20 items-center justify-end gap-4 px-6">
 				<div className="flex items-center gap-3">
@@ -483,7 +483,7 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 						as="h1"
 						DANGEROUS_className="text-center text-[1.75rem] leading-9 tracking-[-0.02em]"
 					>
-						Create your ZenthCloud account
+						Create your Console account
 					</Text>
 
 					{error && (

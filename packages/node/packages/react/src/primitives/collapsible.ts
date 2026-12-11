@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Collapsible } from '@zenthcloud/kumo/primitives/collapsible';
+ * import { Collapsible } from '@console/kumo/primitives/collapsible';
  * ```
  */
 

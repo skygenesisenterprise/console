@@ -1,4 +1,4 @@
-import { Combobox, InputGroup, Select, Toolbar } from "@zenthcloud/kumo";
+import { Combobox, InputGroup, Select, Toolbar } from "@console/kumo";
 import {
   BookOpenIcon,
   DownloadSimpleIcon,

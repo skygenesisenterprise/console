@@ -3,13 +3,13 @@
 		"target": "esnext",
 		"module": "esnext",
 		"moduleResolution": "bundler",
-		"types": ["@zenthcloud/workers-types"],
+		"types": ["@console/workers-types"],
 		"strict": true,
 		"skipLibCheck": true
 	},
 	"include": [
 		"src",
-		"zenthcloud.config.ts",
+		"console.config.ts",
 		"vite.config.ts",
 		"worker-configuration.d.ts"
 	]

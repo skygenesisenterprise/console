@@ -2,7 +2,7 @@ import {
 	mockConsoleMethods,
 	runInTempDir,
 	seed,
-} from "@zenthcloud/workers-utils/test-helpers";
+} from "@console/workers-utils/test-helpers";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { createMockDeployContext } from "../helpers/mock-deploy-context.js";
 import { setupMsw } from "../helpers/msw.js";
@@ -34,15 +34,15 @@ describe.each([
 	mockConsoleMethods();
 
 	beforeEach(async () => {
-		vi.stubEnv("ZENTHCLOUD_API_TOKEN", "test-api-token");
-		vi.stubEnv("ZENTHCLOUD_ACCOUNT_ID", ACCOUNT_ID);
+		vi.stubEnv("CONSOLE_API_TOKEN", "test-api-token");
+		vi.stubEnv("CONSOLE_ACCOUNT_ID", ACCOUNT_ID);
 		mockDefaultHandlers();
 		mockExistingWorker({ lastDeployedFrom: "cf_cli" });
 		await seed({
-			".zenthcloud/output/v0/config.json": buildOutputRootConfig(),
-			".zenthcloud/output/v0/workers/default/worker.config.json":
+			".console/output/v0/config.json": buildOutputRootConfig(),
+			".console/output/v0/workers/default/worker.config.json":
 				workerConfig(),
-			".zenthcloud/output/v0/workers/default/bundle/index.js":
+			".console/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
 		});
 	});

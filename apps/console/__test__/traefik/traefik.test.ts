@@ -1,5 +1,5 @@
-import type { ApplicationNested, Domain, Redirect } from "@zenthcloud/server";
-import { createRouterConfig } from "@zenthcloud/server";
+import type { ApplicationNested, Domain, Redirect } from "@console/server";
+import { createRouterConfig } from "@console/server";
 import { expect, test } from "vitest";
 
 const baseApp: ApplicationNested = {
@@ -8,7 +8,7 @@ const baseApp: ApplicationNested = {
 	applicationId: "",
 	previewLabels: [],
 	networkIds: [],
-	detachZenthcloudNetwork: false,
+	detachConsoleNetwork: false,
 	isolatedNetwork: false,
 	createEnvFile: true,
 	bitbucketRepositorySlug: "",

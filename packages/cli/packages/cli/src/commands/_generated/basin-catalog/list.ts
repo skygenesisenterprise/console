@@ -50,7 +50,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf basin-catalog list",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/basin-catalog`,
+						url: `https://github.com/skygenesisenterprise/console${__cfDryRunAccountId ?? "<account-id>"}/basin-catalog`,
 						pathParams: {},
 						bodyKind: "none",
 					});

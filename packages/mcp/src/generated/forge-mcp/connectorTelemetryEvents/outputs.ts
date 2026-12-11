@@ -97,7 +97,7 @@ export const mconn$$telemetry_event: JSONObject = {
         "BlessSlotPending",
         "BlessSlotFailure",
         "Reconcile",
-        "ConfigureZenthclouddTunnel",
+        "ConfigureConsoledTunnel",
         "RekeyInstallBoth",
         "RekeyStart",
         "RekeyRestart",

@@ -1,5 +1,5 @@
 import { PencilRulerIcon } from "@phosphor-icons/react";
-import { Empty, Button } from "@zenthcloud/kumo";
+import { Empty, Button } from "@console/kumo";
 
 export function FigmaPage() {
   return (

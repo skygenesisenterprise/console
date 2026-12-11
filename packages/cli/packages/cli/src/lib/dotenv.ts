@@ -1,26 +1,26 @@
-import { loadEnv } from "@zenthcloud/workers-utils/local-env";
+import { loadEnv } from "@console/workers-utils/local-env";
 import { DEPENDENCIES_INSTRUMENTATION_ENV_VAR } from "./dependencies-instrumentation.js";
 
-interface ZenthcloudDotEnvOptions {
+interface ConsoleDotEnvOptions {
 	mode?: string;
 	local?: boolean;
 }
 
-const ZENTHCLOUD_DOTENV_VARIABLES = new Set([
-	"ZENTHCLOUD_ACCESS_CLIENT_ID",
-	"ZENTHCLOUD_ACCESS_CLIENT_SECRET",
-	"ZENTHCLOUD_ACCOUNT_ID",
-	"ZENTHCLOUD_API_TOKEN",
-	"ZENTHCLOUD_COMPLIANCE_REGION",
+const CONSOLE_DOTENV_VARIABLES = new Set([
+	"CONSOLE_ACCESS_CLIENT_ID",
+	"CONSOLE_ACCESS_CLIENT_SECRET",
+	"CONSOLE_ACCOUNT_ID",
+	"CONSOLE_API_TOKEN",
+	"CONSOLE_COMPLIANCE_REGION",
 	DEPENDENCIES_INSTRUMENTATION_ENV_VAR,
-	"ZENTHCLOUD_ZONE_ID",
-	// TODO: Remove once cf has a ZENTHCLOUD_ replacement for selecting the
+	"CONSOLE_ZONE_ID",
+	// TODO: Remove once cf has a CONSOLE_ replacement for selecting the
 	// API environment.
 	"WRANGLER_API_ENVIRONMENT",
 ]);
 
-function isSupportedZenthcloudDotEnvVariable(name: string): boolean {
-	return ZENTHCLOUD_DOTENV_VARIABLES.has(name);
+function isSupportedConsoleDotEnvVariable(name: string): boolean {
+	return CONSOLE_DOTENV_VARIABLES.has(name);
 }
 
 /**
@@ -29,8 +29,8 @@ function isSupportedZenthcloudDotEnvVariable(name: string): boolean {
  * Existing process values retain loadEnv's higher precedence. The returned
  * callback removes the file values added by this invocation.
  */
-export async function applyZenthcloudDotEnv(
-	options: ZenthcloudDotEnvOptions = {}
+export async function applyConsoleDotEnv(
+	options: ConsoleDotEnvOptions = {}
 ): Promise<() => void> {
 	if (options.local) {
 		return () => {};
@@ -41,7 +41,7 @@ export async function applyZenthcloudDotEnv(
 
 	for (const [name, value] of Object.entries(loaded.values)) {
 		if (
-			!isSupportedZenthcloudDotEnvVariable(name) ||
+			!isSupportedConsoleDotEnvVariable(name) ||
 			loaded.sources[name]?.type !== "file"
 		) {
 			continue;
@@ -57,12 +57,12 @@ export async function applyZenthcloudDotEnv(
 	};
 }
 
-/** Run a callback with Zenthcloud dotenv values applied. */
-export async function withZenthcloudDotEnv<T>(
-	options: ZenthcloudDotEnvOptions,
+/** Run a callback with Console dotenv values applied. */
+export async function withConsoleDotEnv<T>(
+	options: ConsoleDotEnvOptions,
 	callback: () => T | Promise<T>
 ): Promise<T> {
-	const restore = await applyZenthcloudDotEnv(options);
+	const restore = await applyConsoleDotEnv(options);
 	try {
 		return await callback();
 	} finally {
@@ -104,7 +104,7 @@ const GLOBAL_DOTENV_EXCLUSIONS = new Set([
 ]);
 
 /** Whether cf may temporarily load local dotenv values for this command. */
-export function shouldApplyZenthcloudDotEnv(
+export function shouldApplyConsoleDotEnv(
 	command: string,
 	isLocal: boolean
 ): boolean {

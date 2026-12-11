@@ -1,19 +1,19 @@
-import { readBuildOutput } from "@zenthcloud/build-output-utils";
+import { readBuildOutput } from "@console/build-output-utils";
 import {
 	cleanupBuiltImages,
 	configureOpenAPIForContainerPull,
 	initContainersSharedContext,
-} from "@zenthcloud/containers-shared";
+} from "@console/containers-shared";
 import {
 	deploy,
 	versionsUpload,
 	initDeployHelpersContext,
-} from "@zenthcloud/deploy-helpers";
+} from "@console/deploy-helpers";
 import {
-	getZenthcloudApiBaseUrl,
-	getZenthcloudComplianceRegion,
+	getConsoleApiBaseUrl,
+	getConsoleComplianceRegion,
 	getDockerPath,
-} from "@zenthcloud/workers-utils";
+} from "@console/workers-utils";
 import { resolveBuildOutputAuth } from "../../lib/build-output-auth.js";
 import {
 	buildOutputWorkerOption,
@@ -30,7 +30,7 @@ import {
 	createDeployProps,
 	createVersionsUploadProps,
 } from "../../lib/deploy-input.js";
-import { withZenthcloudDotEnv } from "../../lib/dotenv.js";
+import { withConsoleDotEnv } from "../../lib/dotenv.js";
 import { log } from "../../lib/ui/log.js";
 import { runBuild } from "../build/index.js";
 import { createContainerDeployConfig } from "./containers.js";
@@ -108,7 +108,7 @@ export async function runUpload(argv: UploadArgs, ctx: UploadCommand) {
 		log.message("");
 	}
 
-	return withZenthcloudDotEnv(argv, () => uploadBuildOutput(argv, ctx));
+	return withConsoleDotEnv(argv, () => uploadBuildOutput(argv, ctx));
 }
 
 async function uploadBuildOutput(argv: UploadArgs, ctx: UploadCommand) {
@@ -142,7 +142,7 @@ async function uploadBuildOutput(argv: UploadArgs, ctx: UploadCommand) {
 	);
 	const buildResult = assembleBuildResult(worker, parsedWorker.builtConfig);
 
-	const complianceRegion = getZenthcloudComplianceRegion(wranglerConfig);
+	const complianceRegion = getConsoleComplianceRegion(wranglerConfig);
 	const { authToken, accountId } = await resolveBuildOutputAuth({
 		accountId: rootConfig.accountId,
 		complianceRegion,
@@ -161,7 +161,7 @@ async function uploadBuildOutput(argv: UploadArgs, ctx: UploadCommand) {
 		configureOpenAPIForContainerPull(
 			accountId,
 			authToken,
-			getZenthcloudApiBaseUrl(wranglerConfig)
+			getConsoleApiBaseUrl(wranglerConfig)
 		);
 	}
 	const containerDeployConfig = createContainerDeployConfig(
@@ -204,7 +204,7 @@ async function uploadBuildOutput(argv: UploadArgs, ctx: UploadCommand) {
 				workersDevConfigAssignment: (value) => `workersDev: ${value}`,
 				previewUrlsConfigFieldName: "previewUrls",
 				previewUrlsConfigAssignment: (value) => `previewUrls: ${value}`,
-				configFileName: "zenthcloud.config.ts",
+				configFileName: "console.config.ts",
 				observabilityTargetPercentageField: "targetInstancePercentage",
 				observabilityTargetCountField: "targetInstanceCount",
 				syncWorkersSite: undefined,

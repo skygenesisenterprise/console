@@ -28,18 +28,18 @@ import {
 	runWebServerBackup,
 	scheduleBackup,
 	updateBackupById,
-} from "@zenthcloud/server";
-import { findDestinationById } from "@zenthcloud/server/services/destination";
-import { checkServicePermissionAndAccess } from "@zenthcloud/server/services/permission";
-import { runComposeBackup } from "@zenthcloud/server/utils/backups/compose";
+} from "@console/server";
+import { findDestinationById } from "@console/server/services/destination";
+import { checkServicePermissionAndAccess } from "@console/server/services/permission";
+import { runComposeBackup } from "@console/server/utils/backups/compose";
 import {
 	getS3Credentials,
 	normalizeS3Path,
-} from "@zenthcloud/server/utils/backups/utils";
+} from "@console/server/utils/backups/utils";
 import {
 	execAsync,
 	execAsyncRemote,
-} from "@zenthcloud/server/utils/process/execAsync";
+} from "@console/server/utils/process/execAsync";
 import {
 	restoreComposeBackup,
 	restoreLibsqlBackup,
@@ -48,7 +48,7 @@ import {
 	restoreMySqlBackup,
 	restorePostgresBackup,
 	restoreWebServerBackup,
-} from "@zenthcloud/server/utils/restore";
+} from "@console/server/utils/restore";
 import { TRPCError } from "@trpc/server";
 import { quote } from "shell-quote";
 import { z } from "zod";

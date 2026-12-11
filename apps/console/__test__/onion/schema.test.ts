@@ -6,7 +6,7 @@ import {
 	apiUpdateOnionService,
 	onionServiceStatus,
 	onionServices,
-} from "@zenthcloud/server/db/schema";
+} from "@console/server/db/schema";
 import { describe, expect, it } from "vitest";
 
 const validInput = {

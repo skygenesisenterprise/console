@@ -1,7 +1,7 @@
 import {
 	INVALID_HOSTNAME_MESSAGE,
 	VALID_HOSTNAME_REGEX,
-} from "@zenthcloud/server/utils/hostname-validation";
+} from "@console/server/utils/hostname-validation";
 import { z } from "zod";
 
 export const domain = z

@@ -1,4 +1,4 @@
-import type { infisicalVaultConfigSchema } from "@zenthcloud/server/db/schema";
+import type { infisicalVaultConfigSchema } from "@console/server/db/schema";
 import type { z } from "zod";
 import { type VaultClient, vaultFetch } from "./types";
 

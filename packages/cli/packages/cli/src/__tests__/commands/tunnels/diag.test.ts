@@ -1,19 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { runZenthcloudd } from "../../../commands/zenthcloudd.js";
+import { runConsoled } from "../../../commands/consoled.js";
 import { runCf } from "../../helpers/run-cf.js";
 
-vi.mock("../../../commands/zenthcloudd.js", async (importOriginal) => ({
+vi.mock("../../../commands/consoled.js", async (importOriginal) => ({
 	...(await importOriginal<Record<string, unknown>>()),
-	runZenthcloudd: vi.fn(),
+	runConsoled: vi.fn(),
 }));
 
 describe("cf tunnels diag", () => {
 	beforeEach(() => {
-		vi.mocked(runZenthcloudd).mockReset();
-		vi.mocked(runZenthcloudd).mockResolvedValue(0);
+		vi.mocked(runConsoled).mockReset();
+		vi.mocked(runConsoled).mockResolvedValue(0);
 	});
 
-	it("forwards targeting and exclusion options in zenthcloudd scope", async () => {
+	it("forwards targeting and exclusion options in consoled scope", async () => {
 		const result = await runCf([
 			"tunnels",
 			"diag",
@@ -22,13 +22,13 @@ describe("cf tunnels diag", () => {
 			"--diag-container-id",
 			"connector",
 			"--diag-pod-id",
-			"zenthcloudd-0",
+			"consoled-0",
 			"--no-diag-logs",
 			"--no-diag-network",
 		]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runZenthcloudd).toHaveBeenCalledWith([
+		expect(runConsoled).toHaveBeenCalledWith([
 			"tunnel",
 			"diag",
 			"--metrics",
@@ -36,16 +36,16 @@ describe("cf tunnels diag", () => {
 			"--diag-container-id",
 			"connector",
 			"--diag-pod-id",
-			"zenthcloudd-0",
+			"consoled-0",
 			"--no-diag-logs",
 			"--no-diag-network",
 		]);
 	});
 
-	it("rejects local mode before starting zenthcloudd", async () => {
+	it("rejects local mode before starting consoled", async () => {
 		await expect(runCf(["tunnels", "diag", "--local"])).rejects.toThrow(
 			"--local is not supported by cf tunnels diag."
 		);
-		expect(runZenthcloudd).not.toHaveBeenCalled();
+		expect(runConsoled).not.toHaveBeenCalled();
 	});
 });

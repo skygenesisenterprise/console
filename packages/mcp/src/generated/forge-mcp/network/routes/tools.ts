@@ -24,7 +24,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "Console account ID",
               "type": "string"
             },
             "ip": {
@@ -85,10 +85,10 @@ export const tools: readonly Tool[] = [
       ],
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Networks Write",
-          "Zenthcloud One Networks Read",
-          "Zenthcloud Tunnel Write",
-          "Zenthcloud Tunnel Read"
+          "Console One Networks Write",
+          "Console One Networks Read",
+          "Console Tunnel Write",
+          "Console Tunnel Read"
         ]
       },
       responses: {

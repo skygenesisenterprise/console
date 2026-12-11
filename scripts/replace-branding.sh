@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# Script to replace zenthcloud, discord, and zenthcloud references with zenthcloud
+# Script to replace console, discord, and console references with console
 
 set -euo pipefail
 
-REPO_ROOT="/home/liam/Bureau/enterprise/zenthcloud"
+REPO_ROOT="/home/liam/Bureau/enterprise/console"
 cd "$REPO_ROOT"
 
 # Files to exclude
@@ -53,40 +53,40 @@ replace_in_files() {
     done <<< "$files"
 }
 
-# Replace zenthcloud with zenthcloud
-replace_in_files "zenthcloud" "zenthcloud"
-replace_in_files "ZENTHCLOUD" "ZENTHCLOUD"
-replace_in_files "zenthcloud" "zenthcloud"
+# Replace console with console
+replace_in_files "console" "console"
+replace_in_files "CONSOLE" "CONSOLE"
+replace_in_files "console" "console"
 
-# Replace zenthcloud with zenthcloud
-replace_in_files "zenthcloud" "zenthcloud"
-replace_in_files "Notploy" "Zenthcloud"
-replace_in_files "NOTPLOY" "ZENTHCLOUD"
+# Replace console with console
+replace_in_files "console" "console"
+replace_in_files "Notploy" "Console"
+replace_in_files "NOTPLOY" "CONSOLE"
 
 # Replace discord references (but be careful with URLs)
 # We'll handle URLs separately
 
-# Replace discord webhook URLs with zenthcloud equivalents
-replace_in_files "discord.gg/GUkDugVh34" "zenthcloud.com/community"
-replace_in_files "discord.com/api/webhooks" "zenthcloud.com/api/webhooks"
+# Replace discord webhook URLs with console equivalents
+replace_in_files "discord.gg/GUkDugVh34" "console.com/community"
+replace_in_files "discord.com/api/webhooks" "console.com/api/webhooks"
 
-# Replace discord notification type with zenthcloud
-replace_in_files 'notificationType: z.literal("discord")' 'notificationType: z.literal("zenthcloud")'
-replace_in_files 'type: z.literal("discord")' 'type: z.literal("zenthcloud")'
+# Replace discord notification type with console
+replace_in_files 'notificationType: z.literal("discord")' 'notificationType: z.literal("console")'
+replace_in_files 'type: z.literal("discord")' 'type: z.literal("console")'
 
 # Replace discord table references
-replace_in_files 'discord: true,' 'zenthcloud: true,'
-replace_in_files 'discordId' 'zenthcloudId'
+replace_in_files 'discord: true,' 'console: true,'
+replace_in_files 'discordId' 'consoleId'
 
 # Replace package names
-replace_in_files "@zenthcloud/server" "@zenthcloud/server"
-replace_in_files "@zenthcloud/status" "@zenthcloud/status"
+replace_in_files "@console/server" "@console/server"
+replace_in_files "@console/status" "@console/status"
 
 # Replace directory names in comments
-replace_in_files "apps/astron" "apps/zenthcloud"
+replace_in_files "apps/astron" "apps/console"
 
 # Replace in Docker image names
-replace_in_files "skygenesisenterprise/zenthcloud" "skygenesisenterprise/zenthcloud"
+replace_in_files "skygenesisenterprise/console" "skygenesisenterprise/console"
 
 echo ""
 echo "Replacement complete!"

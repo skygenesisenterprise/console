@@ -71,7 +71,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.token.read"
+            "com.console.api.token.read"
           ]
         },
         "x-cfPlanAvailability": {

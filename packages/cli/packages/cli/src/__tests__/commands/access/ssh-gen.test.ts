@@ -1,21 +1,21 @@
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { runZenthcloudd } from "../../../commands/zenthcloudd.js";
+import { runConsoled } from "../../../commands/consoled.js";
 import { runCf } from "../../helpers/run-cf.js";
 
-vi.mock("../../../commands/zenthcloudd.js", async (importOriginal) => ({
+vi.mock("../../../commands/consoled.js", async (importOriginal) => ({
 	...(await importOriginal<Record<string, unknown>>()),
-	runZenthcloudd: vi.fn(),
+	runConsoled: vi.fn(),
 }));
 
 describe("cf access ssh-gen", () => {
 	beforeEach(() => {
-		vi.stubEnv("ZENTHCLOUD_COMPLIANCE_REGION", undefined);
-		vi.mocked(runZenthcloudd).mockReset();
-		vi.mocked(runZenthcloudd).mockResolvedValue(0);
+		vi.stubEnv("CONSOLE_COMPLIANCE_REGION", undefined);
+		vi.mocked(runConsoled).mockReset();
+		vi.mocked(runConsoled).mockResolvedValue(0);
 	});
 
 	it("uses the FedRAMP Access flow for FedRAMP projects", async () => {
-		vi.stubEnv("ZENTHCLOUD_COMPLIANCE_REGION", "fedramp_high");
+		vi.stubEnv("CONSOLE_COMPLIANCE_REGION", "fedramp_high");
 
 		const result = await runCf([
 			"access",
@@ -25,7 +25,7 @@ describe("cf access ssh-gen", () => {
 		]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runZenthcloudd).toHaveBeenCalledWith([
+		expect(runConsoled).toHaveBeenCalledWith([
 			"access",
 			"--fedramp",
 			"ssh-gen",
@@ -34,7 +34,7 @@ describe("cf access ssh-gen", () => {
 		]);
 	});
 
-	it("generates a certificate through zenthcloudd", async () => {
+	it("generates a certificate through consoled", async () => {
 		const result = await runCf([
 			"access",
 			"ssh-gen",
@@ -43,7 +43,7 @@ describe("cf access ssh-gen", () => {
 		]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runZenthcloudd).toHaveBeenCalledWith([
+		expect(runConsoled).toHaveBeenCalledWith([
 			"access",
 			"ssh-gen",
 			"--hostname",
@@ -51,21 +51,21 @@ describe("cf access ssh-gen", () => {
 		]);
 	});
 
-	it("requires a hostname before starting zenthcloudd", async () => {
+	it("requires a hostname before starting consoled", async () => {
 		await expect(runCf(["access", "ssh-gen"])).rejects.toThrow(
 			"Missing required argument: hostname"
 		);
 	});
 
-	it("rejects local mode before starting zenthcloudd", async () => {
+	it("rejects local mode before starting consoled", async () => {
 		await expect(
 			runCf(["access", "ssh-gen", "--hostname", "ssh.example.com", "--local"])
 		).rejects.toThrow("--local is not supported by cf access ssh-gen.");
-		expect(runZenthcloudd).not.toHaveBeenCalled();
+		expect(runConsoled).not.toHaveBeenCalled();
 	});
 
-	it("propagates zenthcloudd's exit code", async () => {
-		vi.mocked(runZenthcloudd).mockResolvedValueOnce(7);
+	it("propagates consoled's exit code", async () => {
+		vi.mocked(runConsoled).mockResolvedValueOnce(7);
 
 		const result = await runCf([
 			"access",

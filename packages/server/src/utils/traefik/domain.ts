@@ -1,4 +1,4 @@
-import type { Domain } from "@zenthcloud/server/services/domain";
+import type { Domain } from "@console/server/services/domain";
 import type { ApplicationNested } from "../builders";
 import {
 	createServiceConfig,

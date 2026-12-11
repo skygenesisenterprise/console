@@ -17,7 +17,7 @@ build({
 	format: "esm",
 	plugins: [
 		alias({
-			"@zenthcloud/server": path.resolve(__dirname, "src"),
+			"@console/server": path.resolve(__dirname, "src"),
 		}),
 	],
 	packages: "external",

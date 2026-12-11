@@ -14,16 +14,16 @@ import {
 	removeDeployment,
 	resolveServicePath,
 	updateDeploymentStatus,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
+} from "@console/server";
+import { db } from "@console/server/db";
 import {
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
-} from "@zenthcloud/server/services/permission";
+} from "@console/server/services/permission";
 import {
 	findServerById,
 	getAccessibleServerIds,
-} from "@zenthcloud/server/services/server";
+} from "@console/server/services/server";
 import { TRPCError } from "@trpc/server";
 import { desc, eq } from "drizzle-orm";
 import { z } from "zod";

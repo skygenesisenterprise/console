@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { Tabs } from "@zenthcloud/kumo";
-import type { TabsItem } from "@zenthcloud/kumo";
-import { cn } from "@zenthcloud/kumo";
+import { Tabs } from "@console/kumo";
+import type { TabsItem } from "@console/kumo";
+import { cn } from "@console/kumo";
 
 export const KUMO_PAGE_HEADER_VARIANTS = {
   spacing: {

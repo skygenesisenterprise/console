@@ -1,4 +1,4 @@
-import { runInTempDir } from "@zenthcloud/workers-utils/test-helpers";
+import { runInTempDir } from "@console/workers-utils/test-helpers";
 import {
 	afterEach,
 	beforeEach,
@@ -33,7 +33,7 @@ describe("telemetry dispatcher", () => {
 
 		expect(fetch).toHaveBeenCalledOnce();
 		const [url, init] = vi.mocked(fetch).mock.calls[0] as [string, RequestInit];
-		expect(url).toBe("https://github.com/skygenesisenterprise/zenthcloud");
+		expect(url).toBe("https://github.com/skygenesisenterprise/console");
 		expect(init.headers).toMatchObject({
 			"Sparrow-Source-Key": "test-key",
 		});

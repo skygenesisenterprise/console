@@ -1,10 +1,10 @@
-import { db } from "@zenthcloud/server/db";
+import { db } from "@console/server/db";
 import {
 	type apiCreateBitbucket,
 	type apiUpdateBitbucket,
 	bitbucket,
 	gitProvider,
-} from "@zenthcloud/server/db/schema";
+} from "@console/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import type { z } from "zod";

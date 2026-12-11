@@ -79,7 +79,7 @@ export default defineConfig({
 		server: {
 			deps: {
 				// Native loading of workers-auth would bypass the Undici alias.
-				inline: ["@zenthcloud/workers-utils", "@zenthcloud/workers-auth"],
+				inline: ["@console/workers-utils", "@console/workers-auth"],
 			},
 		},
 	},

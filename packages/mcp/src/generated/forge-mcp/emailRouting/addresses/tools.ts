@@ -82,7 +82,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.email.routing.address.create"
+            "com.console.api.account.email.routing.address.create"
           ]
         },
         "x-cfPlanAvailability": {
@@ -165,7 +165,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.email.routing.address.delete"
+            "com.console.api.account.email.routing.address.delete"
           ]
         },
         "x-cfPlanAvailability": {
@@ -249,7 +249,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.email.routing.address.read"
+            "com.console.api.account.email.routing.address.read"
           ]
         },
         "x-cfPlanAvailability": {
@@ -369,7 +369,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.email.routing.address.list"
+            "com.console.api.account.email.routing.address.list"
           ]
         },
         "x-cfPlanAvailability": {
@@ -461,7 +461,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.email.routing.address.update"
+            "com.console.api.account.email.routing.address.update"
           ]
         },
         "x-cfPlanAvailability": {

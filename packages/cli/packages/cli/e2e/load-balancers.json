@@ -80,7 +80,7 @@
     },
     {
       "command": "cf load-balancers searches list",
-      "args": ["--query", "zenthcloud"],
+      "args": ["--query", "console"],
       "env": {
         "scope": "account"
       }

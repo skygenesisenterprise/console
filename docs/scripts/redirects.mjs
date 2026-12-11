@@ -102,8 +102,8 @@ export const legacyDocRedirects = [
 		"permanent": true
 	},
 	{
-		"source": "/docs/core/guides/zenthcloud-tunnels",
-		"destination": "/docs/core/zenthcloud-tunnels",
+		"source": "/docs/core/guides/console-tunnels",
+		"destination": "/docs/core/console-tunnels",
 		"permanent": true
 	},
 	{

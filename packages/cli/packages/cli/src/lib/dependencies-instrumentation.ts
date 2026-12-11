@@ -1,8 +1,8 @@
-import { UserError } from "@zenthcloud/workers-utils";
-import type { ContainerlessConfig } from "@zenthcloud/deploy-helpers";
+import { UserError } from "@console/workers-utils";
+import type { ContainerlessConfig } from "@console/deploy-helpers";
 
 export const DEPENDENCIES_INSTRUMENTATION_ENV_VAR =
-	"ZENTHCLOUD_DEPENDENCIES_INSTRUMENTATION";
+	"CONSOLE_DEPENDENCIES_INSTRUMENTATION";
 
 export function applyDependenciesInstrumentationEnv(
 	config: ContainerlessConfig

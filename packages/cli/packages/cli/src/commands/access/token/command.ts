@@ -1,7 +1,7 @@
 import { CliExit } from "../../../lib/cli-exit.js";
 import { getComplianceRegion } from "../../../lib/context.js";
-import { withZenthcloudDotEnv } from "../../../lib/dotenv.js";
-import { runZenthcloudd } from "../../zenthcloudd.js";
+import { withConsoleDotEnv } from "../../../lib/dotenv.js";
+import { runConsoled } from "../../consoled.js";
 import type { CommonYargsOptions } from "../../../lib/cli-types.js";
 import type { ArgumentsCamelCase, Argv, CommandModule } from "yargs";
 
@@ -23,7 +23,7 @@ const command: CommandModule<CommonYargsOptions, AccessTokenArgs> = {
 			throw new Error("--local is not supported by cf access token.");
 		}
 		const args = ["access"];
-		const complianceRegion = await withZenthcloudDotEnv(
+		const complianceRegion = await withConsoleDotEnv(
 			{ mode: argv.mode, local: argv.local },
 			() => getComplianceRegion()
 		);
@@ -31,7 +31,7 @@ const command: CommandModule<CommonYargsOptions, AccessTokenArgs> = {
 			args.push("--fedramp");
 		}
 		args.push("token", argv.url);
-		throw new CliExit(await runZenthcloudd(args));
+		throw new CliExit(await runConsoled(args));
 	},
 };
 

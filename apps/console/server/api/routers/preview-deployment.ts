@@ -4,8 +4,8 @@ import {
 	findPreviewDeploymentsByApplicationId,
 	IS_CLOUD,
 	removePreviewDeployment,
-} from "@zenthcloud/server";
-import { checkServicePermissionAndAccess } from "@zenthcloud/server/services/permission";
+} from "@console/server";
+import { checkServicePermissionAndAccess } from "@console/server/services/permission";
 import { z } from "zod";
 import { audit } from "@/server/api/utils/audit";
 import { apiFindAllByApplication } from "@/server/db/schema";

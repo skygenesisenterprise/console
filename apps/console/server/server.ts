@@ -10,7 +10,7 @@ import {
 	initSchedules,
 	initializeSwarm,
 	initVolumeBackupsCronJobs,
-	sendZenthcloudRestartNotifications,
+	sendConsoleRestartNotifications,
 	setupDirectories,
 	setupGatewayErrors,
 	startCommunitySync,
@@ -18,7 +18,7 @@ import {
 	startTrafficCollector,
 	validateInstallation,
 	writeGatewayErrorsConfig,
-} from "@zenthcloud/server";
+} from "@console/server";
 import { config } from "dotenv";
 import next from "next";
 import packageInfo from "../package.json";
@@ -37,7 +37,7 @@ const dev = process.env.NODE_ENV !== "production";
 // Initialize critical directories and Traefik config BEFORE Next.js starts.
 // This prevents race conditions with the install script and, in development,
 // makes sure the Compose-managed Traefik service has a config file to read from
-// the shared config path (ZENTHCLOUD_CONFIG_PATH).
+// the shared config path (CONSOLE_CONFIG_PATH).
 if (!IS_CLOUD) {
 	setupDirectories();
 	createDefaultTraefikConfig();
@@ -48,16 +48,16 @@ if (!IS_CLOUD) {
 
 /**
  * Deployments attach their services (and Traefik) to the shared
- * `zenthcloud-network`, so it must exist before the first deploy. Production calls
+ * `console-network`, so it must exist before the first deploy. Production calls
  * this from the bootstrap block below; development needs it too because the
  * Compose dev stack starts the app without running `pnpm setup`.
  */
-const ensureZenthcloudNetwork = async () => {
+const ensureConsoleNetwork = async () => {
 	try {
 		await initializeSwarm();
 		await initializeNetwork();
 	} catch (error) {
-		console.error("Failed to initialize zenthcloud-network", error);
+		console.error("Failed to initialize console-network", error);
 	}
 };
 
@@ -107,9 +107,9 @@ const isApiRoute = (url: string | undefined) =>
 	url === "/api" || url?.startsWith("/api/") === true || url?.startsWith("/api?") === true;
 void app.prepare().then(async () => {
 	try {
-		console.log("Running ZenthcloudVersion: ", packageInfo.version);
+		console.log("Running ConsoleVersion: ", packageInfo.version);
 		const server = http.createServer((req, res) => {
-			if (process.env.ZENTHCLOUD_ROLE === "api" && !isApiRoute(req.url)) {
+			if (process.env.CONSOLE_ROLE === "api" && !isApiRoute(req.url)) {
 				res.statusCode = 404;
 				res.setHeader("content-type", "application/json; charset=utf-8");
 				res.end(
@@ -168,8 +168,8 @@ void app.prepare().then(async () => {
 		server.listen(PORT, HOST);
 		console.log(`Server Started on: http://${HOST}:${PORT}`);
 
-		// Serves the Zenthcloud Internal DNS zones to the local network and forwards
-		// everything else upstream. Disabled with ZENTHCLOUD_DNS_SERVER=false.
+		// Serves the Console Internal DNS zones to the local network and forwards
+		// everything else upstream. Disabled with CONSOLE_DNS_SERVER=false.
 		startInternalDnsServer();
 		// Community Console: refresh the cached GitHub activity of the followed
 		// repositories. Registered in every environment so the console is never
@@ -177,7 +177,7 @@ void app.prepare().then(async () => {
 		// source is configured.
 		await startCommunitySync();
 		if (!IS_CLOUD) {
-			await ensureZenthcloudNetwork();
+			await ensureConsoleNetwork();
 			await setupGatewayErrors();
 			await writeGatewayErrorsConfig();
 		}
@@ -190,7 +190,7 @@ void app.prepare().then(async () => {
 			// Traffic Manager: incremental Traefik access-log collection plus the
 			// retention job of the traffic aggregates.
 			await startTrafficCollector();
-			await sendZenthcloudRestartNotifications();
+			await sendConsoleRestartNotifications();
 		}
 
 		// Same condition as the queue backend: the local worker must run

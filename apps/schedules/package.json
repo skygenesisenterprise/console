@@ -1,12 +1,12 @@
 {
-	"name": "@zenthcloud/schedules",
+	"name": "@console/schedules",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/skygenesisenterprise/zenthcloud.git"
+		"url": "git+https://github.com/skygenesisenterprise/console.git"
 	},
-	"homepage": "https://github.com/skygenesisenterprise/zenthcloud",
+	"homepage": "https://github.com/skygenesisenterprise/console",
 	"bugs": {
-		"url": "https://github.com/skygenesisenterprise/zenthcloud/issues"
+		"url": "https://github.com/skygenesisenterprise/console/issues"
 	},
 	"type": "module",
 	"scripts": {
@@ -16,7 +16,7 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@zenthcloud/server": "workspace:*",
+		"@console/server": "workspace:*",
 		"@hono/node-server": "^1.14.3",
 		"@hono/zod-validator": "0.9.1",
 		"bullmq": "5.67.3",

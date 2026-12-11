@@ -123,7 +123,7 @@ function getDashboardPageTitle(
 		return serviceTitles[serviceType] ?? "Service";
 	}
 
-	return "Zenthcloud";
+	return "Console";
 }
 
 interface Props {
@@ -135,8 +135,8 @@ export const DashboardLayout = ({ children, metaName }: Props) => {
 	const router = useRouter();
 	const { data: haveRootAccess } = api.user.haveRootAccess.useQuery();
 	const { data: isCloud } = api.settings.isCloud.useQuery();
-	// Each environment brands the browser tab: Zenthcloud, Zenthcloud Cloud or
-	// Zenthcloud Console (a whitelabel app name overrides all three).
+	// Each environment brands the browser tab: Console, Console Cloud or
+	// Console (a whitelabel app name overrides all three).
 	const appName = useAppName();
 	const pageTitle =
 		metaName ?? getDashboardPageTitle(router.pathname, router.query);

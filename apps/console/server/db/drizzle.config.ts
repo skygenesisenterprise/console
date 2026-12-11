@@ -1,4 +1,4 @@
-import { dbUrl } from "@zenthcloud/server/db";
+import { dbUrl } from "@console/server/db";
 import { defineConfig } from "drizzle-kit";
 
 export default defineConfig({

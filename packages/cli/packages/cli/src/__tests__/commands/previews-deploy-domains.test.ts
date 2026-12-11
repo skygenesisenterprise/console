@@ -1,10 +1,10 @@
-import { writeWorkerConfig } from "@zenthcloud/build-output-utils";
-import { InputWorkerSchema } from "@zenthcloud/config";
+import { writeWorkerConfig } from "@console/build-output-utils";
+import { InputWorkerSchema } from "@console/config";
 import {
 	mockConsoleMethods,
 	runInTempDir,
 	seed,
-} from "@zenthcloud/workers-utils/test-helpers";
+} from "@console/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { createMockDeployContext } from "../helpers/mock-deploy-context.js";
@@ -28,8 +28,8 @@ describe("cf previews deploy — custom domains", () => {
 	const std = mockConsoleMethods();
 
 	beforeEach(() => {
-		vi.stubEnv("ZENTHCLOUD_API_TOKEN", "test-api-token");
-		vi.stubEnv("ZENTHCLOUD_ACCOUNT_ID", ACCOUNT_ID);
+		vi.stubEnv("CONSOLE_API_TOKEN", "test-api-token");
+		vi.stubEnv("CONSOLE_ACCOUNT_ID", ACCOUNT_ID);
 	});
 
 	it("uses the parent's hosting and returns custom domain URLs", async () => {
@@ -64,10 +64,10 @@ describe("cf previews deploy — custom domains", () => {
 			})
 		);
 		await seed({
-			".zenthcloud/output/v0/config.json": buildOutputRootConfig({
+			".console/output/v0/config.json": buildOutputRootConfig({
 				buildContext: { isPreview: true },
 			}),
-			".zenthcloud/output/v0/workers/default/bundle/index.js":
+			".console/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
 		});
 		await writeWorkerConfig({

@@ -1,4 +1,4 @@
-import { runInTempDir } from "@zenthcloud/workers-utils/test-helpers";
+import { runInTempDir } from "@console/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import {
 	afterEach,
@@ -16,9 +16,9 @@ describe("cf registrar registrations check", () => {
 	setupMsw();
 
 	const ENV = {
-		ZENTHCLOUD_API_TOKEN: "test-token",
-		ZENTHCLOUD_API_BASE_URL: TEST_BASE_URL,
-		ZENTHCLOUD_ACCOUNT_ID: "test-account",
+		CONSOLE_API_TOKEN: "test-token",
+		CONSOLE_API_BASE_URL: TEST_BASE_URL,
+		CONSOLE_ACCOUNT_ID: "test-account",
 	};
 
 	let logSpy: ReturnType<typeof vi.spyOn>;

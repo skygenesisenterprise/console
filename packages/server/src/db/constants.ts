@@ -3,9 +3,9 @@ import fs from "node:fs";
 export const {
 	DATABASE_URL,
 	POSTGRES_PASSWORD_FILE,
-	POSTGRES_USER = "zenthcloud",
-	POSTGRES_DB = "zenthcloud",
-	POSTGRES_HOST = "zenthcloud-postgres",
+	POSTGRES_USER = "console",
+	POSTGRES_DB = "console",
+	POSTGRES_HOST = "console-postgres",
 	POSTGRES_PORT = "5432",
 } = process.env;
 
@@ -33,15 +33,15 @@ if (DATABASE_URL) {
 		This mode WILL BE REMOVED in a future release.
 		
 		Please migrate to Docker Secrets using POSTGRES_PASSWORD_FILE.
-		Please execute this command in your server: curl -sSL https://zenthcloud.com/security/0.26.6.sh | bash
+		Please execute this command in your server: curl -sSL https://console.com/security/0.26.6.sh | bash
 		`);
 	}
 
 	if (process.env.NODE_ENV === "production") {
 		dbUrl =
-			"postgres://zenthcloud:amukds4wi9001583845717ad2@zenthcloud-postgres:5432/zenthcloud";
+			"postgres://console:amukds4wi9001583845717ad2@console-postgres:5432/console";
 	} else {
 		dbUrl =
-			"postgres://zenthcloud:amukds4wi9001583845717ad2@localhost:5432/zenthcloud";
+			"postgres://console:amukds4wi9001583845717ad2@localhost:5432/console";
 	}
 }

@@ -6,7 +6,7 @@ export default {
 	fullPath: ["tunnels", "run"],
 	category: "action",
 	description:
-		"Run a named Zenthcloud Tunnel using the cf-managed zenthcloudd binary.",
+		"Run a named Console Tunnel using the cf-managed consoled binary.",
 	usage: "cf tunnels run [tunnel] [options]",
 	arguments: [
 		{
@@ -22,14 +22,14 @@ export default {
 			name: "token",
 			type: "string",
 			required: false,
-			description: "Tunnel token supplied directly to zenthcloudd",
+			description: "Tunnel token supplied directly to consoled",
 		},
 		{
 			name: "log-level",
 			type: "string",
 			required: false,
 			default: "info",
-			description: "zenthcloudd log level",
+			description: "consoled log level",
 			enum: [
 				"trace",
 				"debug",

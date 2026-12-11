@@ -1,5 +1,5 @@
 import type http from "node:http";
-import { validateRequest } from "@zenthcloud/server/lib/auth";
+import { validateRequest } from "@console/server/lib/auth";
 import { applyWSSHandler } from "@trpc/server/adapters/ws";
 import { WebSocketServer } from "ws";
 import { appRouter } from "../api/root";

@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Progress } from '@zenthcloud/kumo/primitives/progress';
+ * import { Progress } from '@console/kumo/primitives/progress';
  * ```
  */
 

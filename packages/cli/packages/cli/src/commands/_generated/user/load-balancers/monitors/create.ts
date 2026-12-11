@@ -141,7 +141,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf user load-balancers monitors create",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud`,
+						url: `https://github.com/skygenesisenterprise/console`,
 						pathParams: {},
 						bodyKind: "json",
 						body:

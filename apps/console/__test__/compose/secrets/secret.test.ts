@@ -1,5 +1,5 @@
-import type { ComposeSpecification } from "@zenthcloud/server";
-import { addSuffixToAllSecrets } from "@zenthcloud/server";
+import type { ComposeSpecification } from "@console/server";
+import { addSuffixToAllSecrets } from "@console/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 

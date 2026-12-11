@@ -153,9 +153,9 @@ export const dns$$settings_dns$$settings$$account$$response: JSONObject = {
           "properties": {
             "type": {
               "enum": [
-                "zenthcloud.standard",
-                "zenthcloud.advanced",
-                "zenthcloud.standard.random",
+                "console.standard",
+                "console.advanced",
+                "console.standard.random",
                 "custom.account",
                 "custom.tenant"
               ],

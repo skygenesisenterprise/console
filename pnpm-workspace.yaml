@@ -111,11 +111,11 @@ peerDependencyRules:
     - typescript
     - drizzle-kit
 minimumReleaseAgeExclude:
-  - '@zenthcloud/workerd-darwin-64@1.20261109.1'
-  - '@zenthcloud/workerd-darwin-arm64@1.20261109.1'
-  - '@zenthcloud/workerd-linux-64@1.20261109.1'
-  - '@zenthcloud/workerd-linux-arm64@1.20261109.1'
-  - '@zenthcloud/workerd-windows-64@1.20261109.1'
+  - '@console/workerd-darwin-64@1.20261109.1'
+  - '@console/workerd-darwin-arm64@1.20261109.1'
+  - '@console/workerd-linux-64@1.20261109.1'
+  - '@console/workerd-linux-arm64@1.20261109.1'
+  - '@console/workerd-windows-64@1.20261109.1'
   - '@oxlint/plugins@1.93.0'
   - '@rolldown/binding-android-arm-eabi@1.2.18'
   - '@rolldown/binding-android-arm64@1.2.18'

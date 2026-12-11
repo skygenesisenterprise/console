@@ -33,16 +33,16 @@ import {
 	isManagedCloud,
 	updateProjectById,
 	updateUser,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
+} from "@console/server";
+import { db } from "@console/server/db";
 import {
 	addNewEnvironment,
 	addNewProject,
 	checkPermission,
 	checkProjectAccess,
 	findMemberByUserId,
-} from "@zenthcloud/server/services/permission";
-import { serviceColumns } from "@zenthcloud/server/services/project";
+} from "@console/server/services/permission";
+import { serviceColumns } from "@console/server/services/project";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
 import type { AnyPgColumn } from "drizzle-orm/pg-core";

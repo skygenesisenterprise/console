@@ -3,9 +3,9 @@ import {
 	deriveGithubApiUrl,
 	parseGithubBaseUrl,
 	validateRequest,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
-import { hasPermission } from "@zenthcloud/server/services/permission";
+} from "@console/server";
+import { db } from "@console/server/db";
+import { hasPermission } from "@console/server/services/permission";
 import { eq } from "drizzle-orm";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { Octokit } from "octokit";

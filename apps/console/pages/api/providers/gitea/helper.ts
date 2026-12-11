@@ -1,4 +1,4 @@
-import { findGiteaById } from "@zenthcloud/server";
+import { findGiteaById } from "@console/server";
 import type { NextApiResponse } from "next";
 
 export interface Gitea {

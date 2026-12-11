@@ -1,12 +1,12 @@
-import { redactBackupError } from "@zenthcloud/server/utils/backups/redact";
-import { ExecError } from "@zenthcloud/server/utils/process/ExecError";
+import { redactBackupError } from "@console/server/utils/backups/redact";
+import { ExecError } from "@console/server/utils/process/ExecError";
 import {
 	createRedactingLineBuffer,
 	redactObject,
 	redactSecrets,
 	redactSecretValues,
 	safeErrorMessage,
-} from "@zenthcloud/server/utils/security/redact";
+} from "@console/server/utils/security/redact";
 import { describe, expect, it } from "vitest";
 
 const SENTINELS = {

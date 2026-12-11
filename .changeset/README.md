@@ -28,16 +28,16 @@ version and publish the packages in the pnpm workspace.
 
 Published to npmjs (public):
 
-- `@zenthcloud/cli`
-- `@zenthcloud/sdk`
-- `@zenthcloud/trpc-openapi`
+- `@console/cli`
+- `@console/sdk`
+- `@console/trpc-openapi`
 
 Other workspace packages are not published by this workflow. Some may be
 versioned by Changesets or shipped as containers:
 
-- `@zenthcloud/app` (the dashboard/server, shipped as a Docker image)
-- `@zenthcloud/docs`, `@zenthcloud/website` (deployed to GitHub Pages and Docker)
-- `@zenthcloud/api`, `@zenthcloud/schedules` (internal services, ignored by changesets)
+- `@console/app` (the dashboard/server, shipped as a Docker image)
+- `@console/docs`, `@console/website` (deployed to GitHub Pages and Docker)
+- `@console/api`, `@console/schedules` (internal services, ignored by changesets)
 
 ## Common commands
 

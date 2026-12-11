@@ -10,7 +10,7 @@ import {
 	removeNetworkProvider,
 	testNetworkProviderConnection,
 	updateNetworkProvider,
-} from "@zenthcloud/server";
+} from "@console/server";
 import { TRPCError } from "@trpc/server";
 import { audit } from "@/server/api/utils/audit";
 import {

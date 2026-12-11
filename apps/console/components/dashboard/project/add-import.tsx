@@ -124,7 +124,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 			const result = await previewTemplate({
 				appName: data.appName,
 				base64: data.base64.trim(),
-				serverId: data.serverId === "zenthcloud" ? undefined : data.serverId,
+				serverId: data.serverId === "console" ? undefined : data.serverId,
 			});
 			setTemplateInfo(result);
 			setPreviewOpen(true);
@@ -143,7 +143,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 				appName: data.appName,
 				environmentId,
 				composeType: "docker-compose",
-				serverId: data.serverId === "zenthcloud" ? undefined : data.serverId,
+				serverId: data.serverId === "console" ? undefined : data.serverId,
 			});
 			await importCompose({
 				composeId: compose.composeId,
@@ -246,22 +246,22 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 											<Select
 												onValueChange={field.onChange}
 												defaultValue={
-													field.value || (!isCloud ? "zenthcloud" : undefined)
+													field.value || (!isCloud ? "console" : undefined)
 												}
 											>
 												<SelectTrigger>
 													<SelectValue
 														placeholder={
-															!isCloud ? "zenthcloud" : "Select a Server"
+															!isCloud ? "console" : "Select a Server"
 														}
 													/>
 												</SelectTrigger>
 												<SelectContent>
 													<SelectGroup>
 														{!isCloud && (
-															<SelectItem value="zenthcloud">
+															<SelectItem value="console">
 																<span className="flex items-center gap-2 justify-between w-full">
-																	<span>zenthcloud</span>
+																	<span>console</span>
 																	<span className="text-muted-foreground text-xs self-center">
 																		Default
 																	</span>

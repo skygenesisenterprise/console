@@ -60,8 +60,8 @@ export declare function linkVariants({ variant, }?: KumoLinkVariantsProps): stri
  *
  * @example External link
  * ```tsx
- * <Link href="https://github.com/skygenesisenterprise/zenthcloud" target="_blank" rel="noopener noreferrer">
- *   Visit Zenthcloud <Link.ExternalIcon />
+ * <Link href="https://github.com/skygenesisenterprise/console" target="_blank" rel="noopener noreferrer">
+ *   Visit Console <Link.ExternalIcon />
  * </Link>
  * ```
  *

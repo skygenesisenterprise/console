@@ -1,7 +1,7 @@
 import { CliExit } from "../../../lib/cli-exit.js";
 import { getComplianceRegion } from "../../../lib/context.js";
-import { withZenthcloudDotEnv } from "../../../lib/dotenv.js";
-import { runZenthcloudd } from "../../zenthcloudd.js";
+import { withConsoleDotEnv } from "../../../lib/dotenv.js";
+import { runConsoled } from "../../consoled.js";
 import type { CommonYargsOptions } from "../../../lib/cli-types.js";
 import type { ArgumentsCamelCase, Argv, CommandModule } from "yargs";
 
@@ -29,13 +29,13 @@ const command: CommandModule<CommonYargsOptions, AccessSshConfigArgs> = {
 		if (argv.local) {
 			throw new Error("--local is not supported by cf access ssh-config.");
 		}
-		const complianceRegion = await withZenthcloudDotEnv(
+		const complianceRegion = await withConsoleDotEnv(
 			{ mode: argv.mode, local: argv.local },
 			() => getComplianceRegion()
 		);
 		if (complianceRegion === "fedramp_high") {
 			throw new Error(
-				"cf access ssh-config does not support FedRAMP because zenthcloudd does not include --fedramp in its generated SSH configuration."
+				"cf access ssh-config does not support FedRAMP because consoled does not include --fedramp in its generated SSH configuration."
 			);
 		}
 		const args = ["access", "ssh-config"];
@@ -45,7 +45,7 @@ const command: CommandModule<CommonYargsOptions, AccessSshConfigArgs> = {
 		if (argv["short-lived-cert"]) {
 			args.push("--short-lived-cert");
 		}
-		throw new CliExit(await runZenthcloudd(args));
+		throw new CliExit(await runConsoled(args));
 	},
 };
 

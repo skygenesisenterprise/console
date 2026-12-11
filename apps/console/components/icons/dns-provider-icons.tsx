@@ -42,8 +42,8 @@ const MonochromeIcon = ({
 	</svg>
 );
 
-export const ZenthcloudIcon = ({ className }: Props) => (
-	<BrandIcon data={brandIcons.zenthcloud} className={className} />
+export const ConsoleIcon = ({ className }: Props) => (
+	<BrandIcon data={brandIcons.console} className={className} />
 );
 
 export const PorkbunIcon = ({ className }: Props) => (
@@ -196,12 +196,12 @@ export const CustomDnsIcon = ({ className }: Props) => (
 );
 
 /**
- * First-party Zenthcloud Internal DNS. Uses the Zenthcloud brand mark published in
- * `public/zenthcloud.png`.
+ * First-party Console Internal DNS. Uses the Console brand mark published in
+ * `public/console.png`.
  */
-export const ZenthcloudInternalIcon = ({ className }: Props) => (
+export const ConsoleInternalIcon = ({ className }: Props) => (
 	<Image
-		src="/zenthcloud.png"
+		src="/console.png"
 		alt=""
 		aria-hidden="true"
 		width={1254}
@@ -211,7 +211,7 @@ export const ZenthcloudInternalIcon = ({ className }: Props) => (
 );
 
 export const dnsProviderIcons = {
-	zenthcloud: ZenthcloudIcon,
+	console: ConsoleIcon,
 	route53: Route53Icon,
 	porkbun: PorkbunIcon,
 	infomaniak: InfomaniakIcon,
@@ -233,7 +233,7 @@ export const dnsProviderIcons = {
 	coredns: CorednsIcon,
 	unbound: UnboundIcon,
 	custom: CustomDnsIcon,
-	"zenthcloud-internal": ZenthcloudInternalIcon,
+	"console-internal": ConsoleInternalIcon,
 } as const;
 
 export type DnsProviderIconKey = keyof typeof dnsProviderIcons;

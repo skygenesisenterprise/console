@@ -1,4 +1,4 @@
-import type { ServiceType } from "@zenthcloud/server/db/schema";
+import type { ServiceType } from "@console/server/db/schema";
 import {
 	Check,
 	ChevronDown,

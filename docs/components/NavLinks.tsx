@@ -20,22 +20,22 @@ export function NavLinks() {
 	const links = [
 		{
 			text: "Login",
-			url: "https://dash.zenthcloud.com/",
+			url: "https://dash.console.com/",
 			icon: LogIn,
 		},
 		{
 			text: "Sign Up",
-			url: "https://dash.zenthcloud.com/register",
+			url: "https://dash.console.com/register",
 			icon: UserPlus,
 		},
 		{
 			text: "Website",
-			url: "https://zenthcloud.com",
+			url: "https://console.com",
 			icon: Globe,
 		},
 		{
 			text: "Templates",
-			url: "https://templates.zenthcloud.com",
+			url: "https://templates.console.com",
 			icon: LayoutGrid,
 		},
 		{
@@ -60,12 +60,12 @@ export function NavLinks() {
 		},
 		{
 			text: "Github",
-			url: "https://github.com/skygenesisenterprise/zenthcloud",
+			url: "https://github.com/skygenesisenterprise/console",
 			icon: Github,
 		},
 		{
 			text: "Blog",
-			url: "https://zenthcloud.com/blog",
+			url: "https://console.com/blog",
 			icon: Rss,
 		},
 	];

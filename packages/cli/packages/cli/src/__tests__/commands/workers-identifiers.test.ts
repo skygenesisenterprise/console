@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { runInTempDir } from "@zenthcloud/workers-utils/test-helpers";
+import { runInTempDir } from "@console/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import {
 	afterEach,
@@ -18,9 +18,9 @@ describe("cf workers identifiers", () => {
 	setupMsw();
 
 	const ENV = {
-		ZENTHCLOUD_API_TOKEN: "test-token",
-		ZENTHCLOUD_API_BASE_URL: TEST_BASE_URL,
-		ZENTHCLOUD_ACCOUNT_ID: "test-account",
+		CONSOLE_API_TOKEN: "test-token",
+		CONSOLE_API_BASE_URL: TEST_BASE_URL,
+		CONSOLE_ACCOUNT_ID: "test-account",
 	};
 	const ACCOUNT = `${TEST_BASE_URL}/accounts/test-account`;
 	const flags = ["--worker", "--worker-id", "--script-name"];
@@ -82,7 +82,7 @@ describe("cf workers identifiers", () => {
 			await runCf(["workers", ...args, flag, "my/worker", "--dry-run"], ENV);
 			const output = JSON.parse(String(logSpy.mock.calls[0]?.[0]));
 			expect(output).toMatchObject({
-				url: `https://github.com/skygenesisenterprise/zenthcloud${path.replace("my-worker", "my%2Fworker")}`,
+				url: `https://github.com/skygenesisenterprise/console${path.replace("my-worker", "my%2Fworker")}`,
 				pathParams: { worker: "my/worker" },
 			});
 		});

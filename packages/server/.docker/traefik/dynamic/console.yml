@@ -1,0 +1,13 @@
+http:
+  routers:
+    console-router-app:
+      rule: Host(`console.docker.localhost`) && PathPrefix(`/`)
+      service: console-service-app
+      entryPoints:
+        - web
+  services:
+    console-service-app:
+      loadBalancer:
+        servers:
+          - url: http://console:3000
+        passHostHeader: true

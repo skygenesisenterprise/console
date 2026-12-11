@@ -27,7 +27,7 @@
 		/* Path Aliases */
 		"paths": {
 			"@/*": ["./*"],
-			"@zenthcloud/server/*": ["../../packages/server/src/*"]
+			"@console/server/*": ["../../packages/server/src/*"]
 		}
 	},
 	"include": [
@@ -42,7 +42,7 @@
 	],
 	"exclude": [
 		"node_modules",
-		"zenthcloud",
+		"console",
 		"config",
 		"dist",
 		"electron",

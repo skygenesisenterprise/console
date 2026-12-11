@@ -266,7 +266,7 @@ export const HandleObjectStorageBucket = ({
 								<FormItem>
 									<FormLabel>Bucket name</FormLabel>
 									<FormControl>
-										<Input placeholder="zenthcloud-backups" {...field} />
+										<Input placeholder="console-backups" {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>

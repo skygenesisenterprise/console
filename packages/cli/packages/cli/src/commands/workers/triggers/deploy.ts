@@ -1,9 +1,9 @@
-import { readBuildOutput } from "@zenthcloud/build-output-utils";
+import { readBuildOutput } from "@console/build-output-utils";
 import {
 	initDeployHelpersContext,
 	triggersDeploy,
-} from "@zenthcloud/deploy-helpers";
-import { getZenthcloudComplianceRegion } from "@zenthcloud/workers-utils";
+} from "@console/deploy-helpers";
+import { getConsoleComplianceRegion } from "@console/workers-utils";
 import { resolveBuildOutputAuth } from "../../../lib/build-output-auth.js";
 import {
 	buildOutputWorkerOption,
@@ -14,7 +14,7 @@ import {
 } from "../../../lib/build-output.js";
 import { createDeployContext } from "../../../lib/deploy-context.js";
 import { createTriggerProps } from "../../../lib/deploy-input.js";
-import { withZenthcloudDotEnv } from "../../../lib/dotenv.js";
+import { withConsoleDotEnv } from "../../../lib/dotenv.js";
 import { log } from "../../../lib/ui/log.js";
 import { runBuild } from "../../build/index.js";
 import type { CommonYargsOptions, InferArgs } from "../../../lib/cli-types.js";
@@ -67,7 +67,7 @@ const triggersDeployCommand: CommandModule<
 			log.message("");
 		}
 
-		await withZenthcloudDotEnv(argv, () => deployTriggers(argv));
+		await withConsoleDotEnv(argv, () => deployTriggers(argv));
 	},
 };
 
@@ -93,7 +93,7 @@ async function deployTriggers(argv: TriggersDeployArgs): Promise<void> {
 	const worker = selectBuildOutputWorker(workers, argv.worker);
 	const { wranglerConfig } = parseWorkerConfig(worker, rootConfig);
 
-	const complianceRegion = getZenthcloudComplianceRegion(wranglerConfig);
+	const complianceRegion = getConsoleComplianceRegion(wranglerConfig);
 	const { authToken, accountId } = await resolveBuildOutputAuth({
 		accountId: rootConfig.accountId,
 		complianceRegion,

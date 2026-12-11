@@ -8,7 +8,7 @@ import {
 	readVolumeFile,
 	removeVolume,
 	writeVolumeFile,
-} from "@zenthcloud/server";
+} from "@console/server";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { audit } from "@/server/api/utils/audit";

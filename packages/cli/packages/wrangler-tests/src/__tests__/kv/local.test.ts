@@ -8,9 +8,9 @@ describe("kv", () => {
 	runInTempDir();
 	const std = mockConsoleMethods();
 
-	// cf keeps `--local` state next to the project's zenthcloud.config.ts.
+	// cf keeps `--local` state next to the project's console.config.ts.
 	beforeEach(() => {
-		writeFileSync("zenthcloud.config.ts", "export default {};");
+		writeFileSync("console.config.ts", "export default {};");
 	});
 
 	function local(persistTo?: string): string {

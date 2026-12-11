@@ -30,11 +30,11 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "Console account ID",
               "type": "string"
             },
             "connector_id": {
-              "description": "UUID of the Zenthcloud Tunnel connector.",
+              "description": "UUID of the Console Tunnel connector.",
               "format": "uuid",
               "type": "string"
             },
@@ -82,10 +82,10 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/warp_connector/${"tunnel_id"}/connectors/${"connector_id"}`,
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Connectors Write",
-          "Zenthcloud One Connectors Read",
-          "Zenthcloud One Connector: WARP Write",
-          "Zenthcloud One Connector: WARP Read"
+          "Console One Connectors Write",
+          "Console One Connectors Read",
+          "Console One Connector: WARP Write",
+          "Console One Connector: WARP Read"
         ]
       },
       responses: {

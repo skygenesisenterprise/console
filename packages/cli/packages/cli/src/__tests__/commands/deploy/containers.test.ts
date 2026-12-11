@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vite-plus/test";
 import { createContainerDeployConfig } from "../../../commands/deploy/containers.js";
 import { BuildOutputConfigError } from "../../../lib/build-output-error.js";
-import type { BuildOutputContainers } from "@zenthcloud/build-output-utils";
-import type { ParsedOutputContainerConfig } from "@zenthcloud/config";
-import type { Config, Exports } from "@zenthcloud/workers-utils";
+import type { BuildOutputContainers } from "@console/build-output-utils";
+import type { ParsedOutputContainerConfig } from "@console/config";
+import type { Config, Exports } from "@console/workers-utils";
 
 const config = {
 	observability: { enabled: true },

@@ -1,8 +1,8 @@
-import type { ComposeSpecification } from "@zenthcloud/server";
+import type { ComposeSpecification } from "@console/server";
 import {
 	addSuffixToAllServiceNames,
 	addSuffixToServiceNames,
-} from "@zenthcloud/server";
+} from "@console/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 

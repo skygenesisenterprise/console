@@ -4,13 +4,13 @@ import {
 	NodeGroup,
 	PlacementStatusHealth,
 	SchedulingPolicy,
-} from "@zenthcloud/containers-shared";
+} from "@console/containers-shared";
 import type {
 	Application,
 	DashApplication,
 	DeploymentV2,
 	PlacementWithEvents,
-} from "@zenthcloud/containers-shared";
+} from "@console/containers-shared";
 
 export const MOCK_DEPLOYMENTS: DeploymentV2[] = [
 	{

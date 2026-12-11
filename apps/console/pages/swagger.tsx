@@ -1,4 +1,4 @@
-import { validateRequest } from "@zenthcloud/server";
+import { validateRequest } from "@console/server";
 import { createServerSideHelpers } from "@trpc/react-query/server";
 import type { GetServerSidePropsContext, NextPage } from "next";
 import dynamic from "next/dynamic";

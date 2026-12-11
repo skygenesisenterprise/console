@@ -95,7 +95,7 @@ const formSchema = z
 			"application",
 			"compose",
 			"server",
-			"zenthcloud-server",
+			"console-server",
 		]),
 		script: z.string(),
 		timezone: z.string().optional(),
@@ -110,7 +110,7 @@ const formSchema = z
 		}
 
 		if (
-			(data.scheduleType === "zenthcloud-server" ||
+			(data.scheduleType === "console-server" ||
 				data.scheduleType === "server") &&
 			!data.script
 		) {
@@ -137,7 +137,7 @@ const formSchema = z
 interface Props {
 	id?: string;
 	scheduleId?: string;
-	scheduleType?: "application" | "compose" | "server" | "zenthcloud-server";
+	scheduleType?: "application" | "compose" | "server" | "console-server";
 }
 
 export const ScheduleFormField = <TFieldValues extends FieldValues>({
@@ -306,7 +306,7 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 			...(scheduleType === "server" && {
 				serverId: id || "",
 			}),
-			...(scheduleType === "zenthcloud-server" && {
+			...(scheduleType === "console-server" && {
 				userId: id || "",
 			}),
 		})
@@ -347,7 +347,7 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 			</DialogTrigger>
 			<DialogContent
 				className={cn(
-					scheduleTypeForm === "zenthcloud-server" || scheduleTypeForm === "server"
+					scheduleTypeForm === "console-server" || scheduleTypeForm === "server"
 						? "sm:max-w-2xl"
 						: "sm:max-w-lg",
 				)}
@@ -649,7 +649,7 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 							</>
 						)}
 
-						{(scheduleTypeForm === "zenthcloud-server" ||
+						{(scheduleTypeForm === "console-server" ||
 							scheduleTypeForm === "server") && (
 							<FormField
 								control={form.control}

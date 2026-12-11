@@ -1,4 +1,4 @@
-import { syncOrganizationCommunity } from "@zenthcloud/server/services/community";
+import { syncOrganizationCommunity } from "@console/server/services/community";
 import { scheduleJob, scheduledJobs } from "node-schedule";
 
 /**

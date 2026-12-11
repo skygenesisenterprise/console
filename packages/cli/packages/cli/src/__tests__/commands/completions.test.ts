@@ -17,7 +17,7 @@ const TCP_META = {
 			alias: ["loglevel", "log"],
 			type: "string",
 			required: false,
-			description: "zenthcloudd log level",
+			description: "consoled log level",
 			enum: ["debug", "info"],
 		},
 	],
@@ -55,9 +55,9 @@ describe("metadata-backed completions", () => {
 
 		expect(parseCompletions(root, ["access", "ssh", "--log"])).toEqual(
 			expect.arrayContaining([
-				"--log-level\tzenthcloudd log level",
-				"--loglevel\tzenthcloudd log level",
-				"--log\tzenthcloudd log level",
+				"--log-level\tconsoled log level",
+				"--loglevel\tconsoled log level",
+				"--log\tconsoled log level",
 			])
 		);
 

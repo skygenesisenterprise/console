@@ -12,9 +12,9 @@ import {
 	removeGitProvider,
 	searchGitProviderRepositories,
 	updateGitProvider,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
-import { findMemberByUserId } from "@zenthcloud/server/services/permission";
+} from "@console/server";
+import { db } from "@console/server/db";
+import { findMemberByUserId } from "@console/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { desc, eq, inArray } from "drizzle-orm";
 import {

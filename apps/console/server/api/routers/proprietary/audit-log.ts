@@ -1,4 +1,4 @@
-import { getAuditLogs } from "@zenthcloud/server/services/proprietary/audit-log";
+import { getAuditLogs } from "@console/server/services/proprietary/audit-log";
 import { z } from "zod";
 import { createTRPCRouter, withPermission } from "../../trpc";
 

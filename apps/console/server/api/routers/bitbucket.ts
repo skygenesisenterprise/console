@@ -8,8 +8,8 @@ import {
 	getBitbucketRepositories,
 	testBitbucketConnection,
 	updateBitbucket,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
+} from "@console/server";
+import { db } from "@console/server/db";
 import { TRPCError } from "@trpc/server";
 import {
 	createTRPCRouter,

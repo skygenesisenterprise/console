@@ -1,8 +1,8 @@
-import { db } from "@zenthcloud/server/db";
+import { db } from "@console/server/db";
 import {
 	organization,
 	organizationRole,
-} from "@zenthcloud/server/db/schema";
+} from "@console/server/db/schema";
 import { and, eq } from "drizzle-orm";
 
 /**

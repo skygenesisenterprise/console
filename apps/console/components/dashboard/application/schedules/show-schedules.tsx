@@ -30,7 +30,7 @@ import { HandleSchedules } from "./handle-schedules";
 
 interface Props {
 	id: string;
-	scheduleType?: "application" | "compose" | "server" | "zenthcloud-server";
+	scheduleType?: "application" | "compose" | "server" | "console-server";
 }
 
 export const ShowSchedules = ({ id, scheduleType = "application" }: Props) => {
@@ -142,7 +142,7 @@ export const ShowSchedules = ({ id, scheduleType = "application" }: Props) => {
 													Cron: {schedule.cronExpression}
 												</Badge>
 												{schedule.scheduleType !== "server" &&
-													schedule.scheduleType !== "zenthcloud-server" && (
+													schedule.scheduleType !== "console-server" && (
 														<>
 															<span className="text-xs text-muted-foreground/50">
 																•

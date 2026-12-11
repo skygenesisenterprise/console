@@ -1,4 +1,4 @@
-import { env, waitUntil } from 'zenthcloud:workers'
+import { env, waitUntil } from 'console:workers'
 import type { AuthProps } from './auth/types'
 import { SPEC_RELEASE } from './spec-release'
 import { recordResponseSchemaMismatch } from './metrics'

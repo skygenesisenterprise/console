@@ -4,7 +4,7 @@ import {
 	findServerById,
 	isManagedCloud,
 	validateRequest,
-} from "@zenthcloud/server";
+} from "@console/server";
 import { publicIpv4, publicIpv6 } from "public-ip";
 import { Client, type ConnectConfig } from "ssh2";
 import { WebSocketServer } from "ws";
@@ -23,13 +23,13 @@ mkdir -p $HOME/.ssh && \\
 chmod 700 $HOME/.ssh && \\
 touch $HOME/.ssh/authorized_keys && \\
 chmod 600 $HOME/.ssh/authorized_keys && \\
-cat /etc/zenthcloud/ssh/auto_generated-zenthcloud-local.pub >> $HOME/.ssh/authorized_keys && \\
-echo "✓ Zenthcloud SSH key added successfully. Reopen the terminal in Zenthcloud to reconnect."
+cat /etc/console/ssh/auto_generated-console-local.pub >> $HOME/.ssh/authorized_keys && \\
+echo "✓ Console SSH key added successfully. Reopen the terminal in Console to reconnect."
 # ----------------------------------------`;
 
 const COMMAND_TO_GRANT_PERMISSION_ACCESS = `
 # ----------------------------------------
-sudo chown -R $USER:$USER /etc/zenthcloud/ssh
+sudo chown -R $USER:$USER /etc/console/ssh
 # ----------------------------------------
 `;
 

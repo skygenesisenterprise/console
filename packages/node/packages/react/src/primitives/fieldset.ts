@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Fieldset } from '@zenthcloud/kumo/primitives/fieldset';
+ * import { Fieldset } from '@console/kumo/primitives/fieldset';
  * ```
  */
 

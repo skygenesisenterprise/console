@@ -1,7 +1,7 @@
-import { GlobeMap, type GlobeMapMarker } from "@zenthcloud/kumo";
+import { GlobeMap, type GlobeMapMarker } from "@console/kumo";
 import { useIsDarkMode } from "~/lib/use-is-dark-mode";
 
-const zenthcloudAvailabilityLocations: GlobeMapMarker[] = [
+const consoleAvailabilityLocations: GlobeMapMarker[] = [
   {
     name: "SFO",
     description: "San Francisco",
@@ -52,14 +52,14 @@ const zenthcloudAvailabilityLocations: GlobeMapMarker[] = [
   { name: "SYD", description: "Sydney", latitude: -33.87, longitude: 151.21 },
 ];
 
-/** Illustrative Zenthcloud network locations on a draggable SVG globe. */
+/** Illustrative Console network locations on a draggable SVG globe. */
 export function GlobeMapAvailabilityZonesDemo() {
   const isDarkMode = useIsDarkMode();
 
   return (
     <div className="mx-auto max-w-xl">
       <GlobeMap
-        markers={zenthcloudAvailabilityLocations}
+        markers={consoleAvailabilityLocations}
         landColor="var(--text-color-kumo-inactive)"
         landHatchSpacing={8}
         oceanColor="transparent"
@@ -67,7 +67,7 @@ export function GlobeMapAvailabilityZonesDemo() {
         markerColor="var(--color-kumo-brand)"
         markerRadius={8}
         autoRotate
-        aria-label="Zenthcloud availability locations"
+        aria-label="Console availability locations"
         isDarkMode={isDarkMode}
       />
     </div>

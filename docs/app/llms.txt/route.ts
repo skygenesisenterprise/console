@@ -5,7 +5,7 @@ import { source } from "@/lib/source";
 // no-op change for the standalone server.
 export const dynamic = "force-static";
 
-const baseUrl = "https://docs.zenthcloud.com";
+const baseUrl = "https://docs.console.com";
 
 export function GET() {
 	const pages = source.getPages();
@@ -14,9 +14,9 @@ export function GET() {
 	);
 
 	const lines = [
-		"# zenthcloud Documentation",
+		"# console Documentation",
 		"",
-		"> zenthcloud is an open-source, self-hostable Platform as a Service (PaaS) that simplifies the deployment and management of applications, databases, and services.",
+		"> console is an open-source, self-hostable Platform as a Service (PaaS) that simplifies the deployment and management of applications, databases, and services.",
 		"",
 		"## Docs",
 		"",

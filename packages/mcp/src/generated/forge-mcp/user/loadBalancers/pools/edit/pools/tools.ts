@@ -53,7 +53,7 @@ export const tools: readonly Tool[] = [
           "properties": {
             "check_regions": {
               "$ref": "#/$defs/load-balancing_check_regions",
-              "description": "A list of regions from which to run health checks. Null means every Zenthcloud data center."
+              "description": "A list of regions from which to run health checks. Null means every Console data center."
             },
             "description": {
               "default": "",
@@ -104,7 +104,7 @@ export const tools: readonly Tool[] = [
             },
             "notification_email": {
               "default": "",
-              "description": "This field is now deprecated. It has been moved to Zenthcloud's Centralized Notification service https://github.com/skygenesisenterprise/zenthcloud The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list.",
+              "description": "This field is now deprecated. It has been moved to Console's Centralized Notification service https://github.com/skygenesisenterprise/console The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list.",
               "type": "string"
             },
             "notification_filter": {
@@ -233,7 +233,7 @@ export const tools: readonly Tool[] = [
         "body": {
           "properties": {
             "notification_email": {
-              "description": "The email address to send health status notifications to. This field is now deprecated in favor of Zenthcloud Notifications for Load Balancing, so only resetting this field with an empty string `\"\"` is accepted.",
+              "description": "The email address to send health status notifications to. This field is now deprecated in favor of Console Notifications for Load Balancing, so only resetting this field with an empty string `\"\"` is accepted.",
               "type": "string"
             }
           },

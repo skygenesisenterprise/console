@@ -68,8 +68,8 @@ export const AwsIcon = ({ className }: Props) => (
 	</svg>
 );
 
-export const ZenthcloudR2Icon = ({ className }: Props) => (
-	<BrandIcon data={objectStorageBrandIcons.zenthcloud} className={className} />
+export const ConsoleR2Icon = ({ className }: Props) => (
+	<BrandIcon data={objectStorageBrandIcons.console} className={className} />
 );
 
 export const ScalewayIcon = ({ className }: Props) => (
@@ -162,12 +162,12 @@ export const S3CompatibleIcon = ({ className }: Props) => (
 );
 
 /**
- * First-party Zenthcloud Internal Storage. Uses the Zenthcloud brand mark published
- * in `public/zenthcloud.png`.
+ * First-party Console Internal Storage. Uses the Console brand mark published
+ * in `public/console.png`.
  */
-export const ZenthcloudInternalIcon = ({ className }: Props) => (
+export const ConsoleInternalIcon = ({ className }: Props) => (
 	<Image
-		src="/zenthcloud.png"
+		src="/console.png"
 		alt=""
 		aria-hidden="true"
 		width={1254}
@@ -178,7 +178,7 @@ export const ZenthcloudInternalIcon = ({ className }: Props) => (
 
 export const objectStorageProviderIcons = {
 	aws: AwsIcon,
-	"zenthcloud-r2": ZenthcloudR2Icon,
+	"console-r2": ConsoleR2Icon,
 	scaleway: ScalewayIcon,
 	wasabi: WasabiIcon,
 	digitalocean: DigitalOceanIcon,
@@ -193,7 +193,7 @@ export const objectStorageProviderIcons = {
 	seaweedfs: SeaweedfsIcon,
 	garage: GarageIcon,
 	"s3-compatible": S3CompatibleIcon,
-	"zenthcloud-internal": ZenthcloudInternalIcon,
+	"console-internal": ConsoleInternalIcon,
 } as const;
 
 export type ObjectStorageProviderIconKey =

@@ -35,16 +35,16 @@ import {
 	updateDeploymentStatus,
 	writeConfig,
 	writeConfigRemote,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
-import { canEditDeployGitSource } from "@zenthcloud/server/services/git-provider";
+} from "@console/server";
+import { db } from "@console/server/db";
+import { canEditDeployGitSource } from "@console/server/services/git-provider";
 import {
 	addNewService,
 	checkServiceAccess,
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
-} from "@zenthcloud/server/services/permission";
-import { assertServiceMoveAllowed } from "@zenthcloud/server/services/service-move";
+} from "@console/server/services/permission";
+import { assertServiceMoveAllowed } from "@console/server/services/service-move";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";

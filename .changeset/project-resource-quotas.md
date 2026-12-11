@@ -1,6 +1,6 @@
 ---
-"@zenthcloud/server": minor
-"@zenthcloud/app": minor
+"@console/server": minor
+"@console/app": minor
 ---
 
 Add logical CPU/memory quotas per project. Service limit updates, quota

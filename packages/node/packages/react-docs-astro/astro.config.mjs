@@ -72,7 +72,7 @@ const isDev = process.argv.includes("dev");
 // In dev, defer to the source-loading path so Kumo does not need to be built.
 const builtThemeConfig = isDev
   ? undefined
-  : await import("@zenthcloud/kumo/scripts/theme-generator/config");
+  : await import("@console/kumo/scripts/theme-generator/config");
 
 // Path to kumo source (used for dev mode CSS aliases)
 const kumoSrc = resolve(__dirname, "../kumo/src");
@@ -105,11 +105,11 @@ export default defineConfig({
   },
   vite: {
     plugins: [
-      // In dev mode, resolve @zenthcloud/kumo imports to raw source files
+      // In dev mode, resolve @console/kumo imports to raw source files
       // for instant HMR. In production builds, the normal package.json
       // exports (dist/) are used — preserving the real consumer experience.
       // IMPORTANT: Must come BEFORE tailwindcss() so CSS @import statements
-      // like `@import "@zenthcloud/kumo/styles"` are aliased to source files
+      // like `@import "@console/kumo/styles"` are aliased to source files
       // before Tailwind processes them.
       ...(isDev ? [kumoHmrPlugin()] : []),
       tailwindcss(),
@@ -118,20 +118,20 @@ export default defineConfig({
     ],
 
     // In dev mode, add resolve.alias for CSS @import statements that may bypass
-    // Vite plugins. This ensures `@import "@zenthcloud/kumo/styles"` resolves
+    // Vite plugins. This ensures `@import "@console/kumo/styles"` resolves
     // to source files without requiring a build step.
     resolve: isDev
       ? {
           alias: {
-            "@zenthcloud/kumo/styles/tailwind": resolve(
+            "@console/kumo/styles/tailwind": resolve(
               kumoSrc,
               "styles/kumo.css",
             ),
-            "@zenthcloud/kumo/styles/standalone": resolve(
+            "@console/kumo/styles/standalone": resolve(
               kumoSrc,
               "styles/kumo-standalone.css",
             ),
-            "@zenthcloud/kumo/styles": resolve(kumoSrc, "styles/kumo.css"),
+            "@console/kumo/styles": resolve(kumoSrc, "styles/kumo.css"),
           },
         }
       : undefined,

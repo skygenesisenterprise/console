@@ -11,7 +11,7 @@ import {
 	getCapabilityWarnings,
 	getModelCapabilities,
 	resolveAiProviderId,
-} from "@zenthcloud/server/utils/ai/contracts";
+} from "@console/server/utils/ai/contracts";
 import {
 	aiProviderIconKey,
 	aiProviderIcons,

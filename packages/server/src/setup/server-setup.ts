@@ -1,14 +1,14 @@
 import path from "node:path";
-import { IS_CLOUD, paths } from "@zenthcloud/server/constants";
-import { getZenthcloudUrl } from "@zenthcloud/server/services/admin";
+import { IS_CLOUD, paths } from "@console/server/constants";
+import { getConsoleUrl } from "@console/server/services/admin";
 import {
 	createServerDeployment,
 	updateDeploymentStatus,
-} from "@zenthcloud/server/services/deployment";
+} from "@console/server/services/deployment";
 import {
 	findServerById,
 	updateServerById,
-} from "@zenthcloud/server/services/server";
+} from "@console/server/services/server";
 import {
 	getDefaultMiddlewares,
 	getDefaultServerTraefikConfig,
@@ -16,7 +16,7 @@ import {
 	TRAEFIK_PORT,
 	TRAEFIK_SSL_PORT,
 	TRAEFIK_VERSION,
-} from "@zenthcloud/server/setup/traefik-setup";
+} from "@console/server/setup/traefik-setup";
 import slug from "slugify";
 import { Client } from "ssh2";
 import { recreateDirectory } from "../utils/filesystem/directory";
@@ -75,7 +75,7 @@ export const serverSetup = async (
 		if (IS_CLOUD) {
 			onData?.("\nConfiguring Monitoring: 🔄\n");
 
-			const baseUrl = await getZenthcloudUrl();
+			const baseUrl = await getConsoleUrl();
 			const token = generateToken();
 			const urlCallback = `${baseUrl}/api/trpc/notification.receiveNotification`;
 
@@ -336,8 +336,8 @@ const installRequirements = async (
 						`Technical details: ${technicalDetail}`,
 						"",
 						"💡 Hints:",
-						"  • Check that the SSH key you added in Zenthcloud is the same one installed on the server (e.g. in ~/.ssh/authorized_keys).",
-						"  • Try generating a new SSH key in Zenthcloud and add only the public key to the server, then try again.",
+						"  • Check that the SSH key you added in Console is the same one installed on the server (e.g. in ~/.ssh/authorized_keys).",
+						"  • Try generating a new SSH key in Console and add only the public key to the server, then try again.",
 						"  • Make sure to follow the instructions on the Setup Server Button on the SSH Keys tab",
 					].join("\n");
 					onData?.(friendlyMessage);
@@ -358,7 +358,7 @@ const installRequirements = async (
 						"",
 						"💡 Hints:",
 						"  • Check that the server IP address and SSH port are correct and the server is powered on.",
-						"  • If the server is in a private network, ensure Zenthcloud can reach it (VPN, firewall rules, or correct security groups).",
+						"  • If the server is in a private network, ensure Console can reach it (VPN, firewall rules, or correct security groups).",
 						"  • Make sure the SSH port (usually 22) is open and the SSH service is running on the server.",
 					].join("\n");
 					onData?.(friendlyMessage);
@@ -392,17 +392,17 @@ const setupDirectories = () => {
 };
 
 const setupMainDirectory = () => `
-	# Check if the /etc/zenthcloud directory exists
-	if [ -d /etc/zenthcloud ]; then
-		echo "/etc/zenthcloud already exists ✅"
+	# Check if the /etc/console directory exists
+	if [ -d /etc/console ]; then
+		echo "/etc/console already exists ✅"
 	else
-		# Create the /etc/zenthcloud directory
-		$SUDO_CMD mkdir -p /etc/zenthcloud
-		echo "Directory /etc/zenthcloud created ✅"
+		# Create the /etc/console directory
+		$SUDO_CMD mkdir -p /etc/console
+		echo "Directory /etc/console created ✅"
 	fi
 	# Ensure the current user owns the directory
 	if [ -n "$SUDO_CMD" ]; then
-		$SUDO_CMD chown -R $CURRENT_USER:$CURRENT_USER /etc/zenthcloud
+		$SUDO_CMD chown -R $CURRENT_USER:$CURRENT_USER /etc/console
 	fi
 `;
 
@@ -464,15 +464,15 @@ export const setupSwarm = () => `
 	`;
 
 const setupNetwork = () => `
-	# Check if the zenthcloud-network already exists
-	if $SUDO_CMD docker network ls | grep -q 'zenthcloud-network'; then
-		echo "Network zenthcloud-network already exists ✅"
+	# Check if the console-network already exists
+	if $SUDO_CMD docker network ls | grep -q 'console-network'; then
+		echo "Network console-network already exists ✅"
 	else
-		# Create the zenthcloud-network if it doesn't exist
-		if $SUDO_CMD docker network create --driver overlay --attachable zenthcloud-network; then
+		# Create the console-network if it doesn't exist
+		if $SUDO_CMD docker network create --driver overlay --attachable console-network; then
 			echo "Network created ✅"
 		else
-			echo "Failed to create zenthcloud-network ❌" >&2
+			echo "Failed to create console-network ❌" >&2
 			exit 1
 		fi
 	fi
@@ -537,7 +537,7 @@ if [ -x "$(command -v snap)" ]; then
     SNAP_DOCKER_INSTALLED=$(snap list docker >/dev/null 2>&1 && echo "true" || echo "false")
     if [ "$SNAP_DOCKER_INSTALLED" = "true" ]; then
         echo " - Docker is installed via snap."
-        echo "   Please note that Zenthcloud does not support Docker installed via snap."
+        echo "   Please note that Console does not support Docker installed via snap."
         echo "   Please remove Docker with snap (snap remove docker) and reexecute this script."
         exit 1
     fi
@@ -666,13 +666,13 @@ const createTraefikConfig = () => {
 	const config = getDefaultServerTraefikConfig();
 
 	const command = `
-	if [ -f "/etc/zenthcloud/traefik/dynamic/acme.json" ]; then
-		chmod 600 "/etc/zenthcloud/traefik/dynamic/acme.json"
+	if [ -f "/etc/console/traefik/dynamic/acme.json" ]; then
+		chmod 600 "/etc/console/traefik/dynamic/acme.json"
 	fi
-	if [ -f "/etc/zenthcloud/traefik/traefik.yml" ]; then
+	if [ -f "/etc/console/traefik/traefik.yml" ]; then
 		echo "Traefik config already exists ✅"
 	else
-		echo "${config}" > /etc/zenthcloud/traefik/traefik.yml
+		echo "${config}" > /etc/console/traefik/traefik.yml
 	fi
 	`;
 
@@ -682,10 +682,10 @@ const createTraefikConfig = () => {
 const createDefaultMiddlewares = () => {
 	const config = getDefaultMiddlewares();
 	const command = `
-	if [ -f "/etc/zenthcloud/traefik/dynamic/middlewares.yml" ]; then
+	if [ -f "/etc/console/traefik/dynamic/middlewares.yml" ]; then
 		echo "Middlewares config already exists ✅"
 	else
-		echo "${config}" > /etc/zenthcloud/traefik/dynamic/middlewares.yml
+		echo "${config}" > /etc/console/traefik/dynamic/middlewares.yml
 	fi
 	`;
 	return command;
@@ -704,30 +704,30 @@ export const installRClone = () => `
 export const createTraefikInstance = () => {
 	const command = `
 	    # Check if dokpyloy-traefik exists
-		if $SUDO_CMD docker service inspect zenthcloud-traefik > /dev/null 2>&1; then
+		if $SUDO_CMD docker service inspect console-traefik > /dev/null 2>&1; then
 			echo "Migrating Traefik to Standalone..."
-			$SUDO_CMD docker service rm zenthcloud-traefik
+			$SUDO_CMD docker service rm console-traefik
 			sleep 8
 			echo "Traefik migrated to Standalone ✅"
 		fi
 
-		if $SUDO_CMD docker inspect zenthcloud-traefik > /dev/null 2>&1; then
+		if $SUDO_CMD docker inspect console-traefik > /dev/null 2>&1; then
 			echo "Traefik already exists ✅"
 		else
-			# Create the zenthcloud-traefik container
+			# Create the console-traefik container
 			TRAEFIK_VERSION=${TRAEFIK_VERSION}
 			$SUDO_CMD docker run -d \
-				--name zenthcloud-traefik \
+				--name console-traefik \
 				--restart always \
-				-v /etc/zenthcloud/traefik/traefik.yml:/etc/traefik/traefik.yml \
-				-v /etc/zenthcloud/traefik/dynamic:/etc/zenthcloud/traefik/dynamic \
+				-v /etc/console/traefik/traefik.yml:/etc/traefik/traefik.yml \
+				-v /etc/console/traefik/dynamic:/etc/console/traefik/dynamic \
 				-v /var/run/docker.sock:/var/run/docker.sock \
 				-p ${TRAEFIK_SSL_PORT}:${TRAEFIK_SSL_PORT} \
 				-p ${TRAEFIK_PORT}:${TRAEFIK_PORT} \
 				-p ${TRAEFIK_HTTP3_PORT}:${TRAEFIK_HTTP3_PORT}/udp \
 				traefik:v$TRAEFIK_VERSION
 
-			$SUDO_CMD docker network connect zenthcloud-network zenthcloud-traefik;
+			$SUDO_CMD docker network connect console-network console-traefik;
 			echo "Traefik version $TRAEFIK_VERSION installed ✅"
 		fi
 	`;
@@ -764,8 +764,8 @@ const setupPermissions = () => `
 		else
 			echo "User $CURRENT_USER already in docker group ✅"
 		fi
-		# Ensure the user owns the zenthcloud directory
-		$SUDO_CMD chown -R $CURRENT_USER:$CURRENT_USER /etc/zenthcloud
+		# Ensure the user owns the console directory
+		$SUDO_CMD chown -R $CURRENT_USER:$CURRENT_USER /etc/console
 		echo "Permissions configured for $CURRENT_USER ✅"
 	else
 		echo "Running as root, no extra permissions needed ✅"

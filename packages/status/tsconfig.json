@@ -20,8 +20,8 @@
 		"noImplicitReturns": true,
 		"noFallthroughCasesInSwitch": true,
 		"paths": {
-			"@zenthcloud/status": ["./src/index.ts"],
-			"@zenthcloud/status/*": ["./src/*"]
+			"@console/status": ["./src/index.ts"],
+			"@console/status/*": ["./src/*"]
 		}
 	},
 	"include": ["src/**/*.ts", "scripts/**/*.ts", "esbuild.config.ts"],

@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { CheckboxGroup } from '@zenthcloud/kumo/primitives/checkbox-group';
+ * import { CheckboxGroup } from '@console/kumo/primitives/checkbox-group';
  * ```
  */
 

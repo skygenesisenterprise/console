@@ -30,7 +30,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "Console account ID",
               "type": "string"
             }
           },
@@ -94,7 +94,7 @@ export const tools: readonly Tool[] = [
             "subnet_types": {
               "description": "If set, the types of subnets to include, separated by comma.",
               "enum": [
-                "zenthcloud_source",
+                "console_source",
                 "initial_resolved_ip",
                 "warp"
               ],
@@ -147,8 +147,8 @@ export const tools: readonly Tool[] = [
       ],
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Networks Write",
-          "Zenthcloud One Networks Read"
+          "Console One Networks Write",
+          "Console One Networks Read"
         ]
       },
       responses: {

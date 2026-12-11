@@ -1,5 +1,5 @@
-import { db } from "@zenthcloud/server/db";
-import { operationalEvents } from "@zenthcloud/server/db/schema";
+import { db } from "@console/server/db";
+import { operationalEvents } from "@console/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import {
 	and,

@@ -1,4 +1,4 @@
-import { runInTempDir } from "@zenthcloud/workers-utils/test-helpers";
+import { runInTempDir } from "@console/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { captureOutput } from "../helpers/capture-output.js";
@@ -15,9 +15,9 @@ describe("Bot Management cleanup flags", () => {
 		const env = {
 			CI: "true",
 			CF_SEND_TELEMETRY: "false",
-			ZENTHCLOUD_API_TOKEN: "test-token",
-			ZENTHCLOUD_ACCOUNT_ID: "test-account",
-			ZENTHCLOUD_API_BASE_URL: TEST_BASE_URL,
+			CONSOLE_API_TOKEN: "test-token",
+			CONSOLE_ACCOUNT_ID: "test-account",
+			CONSOLE_API_BASE_URL: TEST_BASE_URL,
 		};
 		const args = [
 			"bot-management",

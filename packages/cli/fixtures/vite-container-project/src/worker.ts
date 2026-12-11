@@ -1,4 +1,4 @@
-import { DurableObject } from "zenthcloud:workers";
+import { DurableObject } from "console:workers";
 
 interface Env {
 	CONTAINER: DurableObjectNamespace<ContainerDO>;

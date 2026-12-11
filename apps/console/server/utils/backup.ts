@@ -2,7 +2,7 @@ import {
 	type BackupScheduleList,
 	isExternalJobsEnabled,
 	removeScheduleBackup,
-} from "@zenthcloud/server/index";
+} from "@console/server/index";
 
 type QueueJob =
 	| {

@@ -59,7 +59,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf accounts billing toggle-pdf-invoices",
 						method: "PATCH",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/invoices`,
+						url: `https://github.com/skygenesisenterprise/console${__cfDryRunAccountId ?? "<account-id>"}/invoices`,
 						pathParams: {},
 						bodyKind: "json",
 						body:

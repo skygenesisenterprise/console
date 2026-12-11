@@ -1,9 +1,9 @@
-import { db } from "@zenthcloud/server/db";
+import { db } from "@console/server/db";
 import type {
 	AuditAction,
 	AuditResourceType,
-} from "@zenthcloud/server/db/schema";
-import { auditLog } from "@zenthcloud/server/db/schema";
+} from "@console/server/db/schema";
+import { auditLog } from "@console/server/db/schema";
 import { and, asc, desc, eq, gte, ilike, lte, or } from "drizzle-orm";
 
 export type { AuditAction, AuditResourceType };

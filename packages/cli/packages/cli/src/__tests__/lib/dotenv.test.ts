@@ -1,35 +1,35 @@
 import { writeFile } from "node:fs/promises";
-import { runInTempDir } from "@zenthcloud/workers-utils/test-helpers";
+import { runInTempDir } from "@console/workers-utils/test-helpers";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import {
-	applyZenthcloudDotEnv,
-	shouldApplyZenthcloudDotEnv,
-	withZenthcloudDotEnv,
+	applyConsoleDotEnv,
+	shouldApplyConsoleDotEnv,
+	withConsoleDotEnv,
 } from "../../lib/dotenv.js";
 
 const SUPPORTED_VALUES = [
-	["ZENTHCLOUD_ACCESS_CLIENT_ID", "access-client-id"],
-	["ZENTHCLOUD_ACCESS_CLIENT_SECRET", "access-client-secret"],
-	["ZENTHCLOUD_ACCOUNT_ID", "account-id"],
-	["ZENTHCLOUD_API_TOKEN", "api-token"],
-	["ZENTHCLOUD_COMPLIANCE_REGION", "public"],
-	["ZENTHCLOUD_DEPENDENCIES_INSTRUMENTATION", "false"],
-	["ZENTHCLOUD_ZONE_ID", "zone-id"],
+	["CONSOLE_ACCESS_CLIENT_ID", "access-client-id"],
+	["CONSOLE_ACCESS_CLIENT_SECRET", "access-client-secret"],
+	["CONSOLE_ACCOUNT_ID", "account-id"],
+	["CONSOLE_API_TOKEN", "api-token"],
+	["CONSOLE_COMPLIANCE_REGION", "public"],
+	["CONSOLE_DEPENDENCIES_INSTRUMENTATION", "false"],
+	["CONSOLE_ZONE_ID", "zone-id"],
 	["WRANGLER_API_ENVIRONMENT", "staging"],
 ] as const;
-const FILE_VALUE = "ZENTHCLOUD_API_TOKEN";
-const PROCESS_VALUE = "ZENTHCLOUD_ACCOUNT_ID";
+const FILE_VALUE = "CONSOLE_API_TOKEN";
+const PROCESS_VALUE = "CONSOLE_ACCOUNT_ID";
 const PROCESS_ONLY_VALUES = [
-	"ZENTHCLOUD_API_BASE_URL",
-	"ZENTHCLOUD_AUTH_USE_KEYRING",
-	"ZENTHCLOUD_CLIENT_ID",
-	"ZENTHCLOUD_CONTAINER_REGISTRY",
+	"CONSOLE_API_BASE_URL",
+	"CONSOLE_AUTH_USE_KEYRING",
+	"CONSOLE_CLIENT_ID",
+	"CONSOLE_CONTAINER_REGISTRY",
 ] as const;
-const UNSUPPORTED_ZENTHCLOUD_VALUE = "ZENTHCLOUD_CF_LOCAL_ENV_TEST";
+const UNSUPPORTED_CONSOLE_VALUE = "CONSOLE_CF_LOCAL_ENV_TEST";
 const UNRELATED_VALUE = "CF_UNRELATED_LOCAL_ENV_TEST";
 const UNRELATED_WRANGLER_VALUE = "WRANGLER_LOG_SANITIZE";
 
-describe("applyZenthcloudDotEnv", () => {
+describe("applyConsoleDotEnv", () => {
 	runInTempDir();
 
 	beforeEach(() => {
@@ -39,7 +39,7 @@ describe("applyZenthcloudDotEnv", () => {
 		for (const name of PROCESS_ONLY_VALUES) {
 			vi.stubEnv(name, undefined);
 		}
-		vi.stubEnv(UNSUPPORTED_ZENTHCLOUD_VALUE, undefined);
+		vi.stubEnv(UNSUPPORTED_CONSOLE_VALUE, undefined);
 		vi.stubEnv(UNRELATED_VALUE, undefined);
 		vi.stubEnv(UNRELATED_WRANGLER_VALUE, undefined);
 	});
@@ -54,7 +54,7 @@ describe("applyZenthcloudDotEnv", () => {
 			].join("\n")
 		);
 
-		const restore = await applyZenthcloudDotEnv();
+		const restore = await applyConsoleDotEnv();
 
 		for (const [name, value] of SUPPORTED_VALUES) {
 			expect(process.env[name]).toBe(value);
@@ -76,25 +76,25 @@ describe("applyZenthcloudDotEnv", () => {
 		vi.stubEnv(PROCESS_VALUE, "from-process");
 		await writeFile(".env", `${PROCESS_VALUE}=from-file`);
 
-		const restore = await applyZenthcloudDotEnv();
+		const restore = await applyConsoleDotEnv();
 
 		expect(process.env[PROCESS_VALUE]).toBe("from-process");
 		restore();
 		expect(process.env[PROCESS_VALUE]).toBe("from-process");
 	});
 
-	it("does not apply unsupported Zenthcloud values from files", async () => {
+	it("does not apply unsupported Console values from files", async () => {
 		await writeFile(
 			".env",
 			[
 				...PROCESS_ONLY_VALUES.map((name) => `${name}=file-value`),
-				`${UNSUPPORTED_ZENTHCLOUD_VALUE}=file-value`,
+				`${UNSUPPORTED_CONSOLE_VALUE}=file-value`,
 			].join("\n")
 		);
 
-		const restore = await applyZenthcloudDotEnv();
+		const restore = await applyConsoleDotEnv();
 
-		for (const name of [...PROCESS_ONLY_VALUES, UNSUPPORTED_ZENTHCLOUD_VALUE]) {
+		for (const name of [...PROCESS_ONLY_VALUES, UNSUPPORTED_CONSOLE_VALUE]) {
 			expect(process.env[name]).toBeUndefined();
 		}
 		restore();
@@ -104,7 +104,7 @@ describe("applyZenthcloudDotEnv", () => {
 		await writeFile(".env", `${FILE_VALUE}=default`);
 		await writeFile(`.env.staging`, `${FILE_VALUE}=staging`);
 
-		const restore = await applyZenthcloudDotEnv({ mode: "staging" });
+		const restore = await applyConsoleDotEnv({ mode: "staging" });
 
 		expect(process.env[FILE_VALUE]).toBe("staging");
 		restore();
@@ -115,7 +115,7 @@ describe("applyZenthcloudDotEnv", () => {
 		await writeFile(".env", `${FILE_VALUE}=from-file`);
 
 		await expect(
-			withZenthcloudDotEnv({}, () => {
+			withConsoleDotEnv({}, () => {
 				expect(process.env[FILE_VALUE]).toBe("from-file");
 				throw new Error("failed");
 			})
@@ -127,7 +127,7 @@ describe("applyZenthcloudDotEnv", () => {
 	it("does not apply file values in local mode", async () => {
 		await writeFile(".env", `${FILE_VALUE}=from-file`);
 
-		await withZenthcloudDotEnv({ local: true }, () => {
+		await withConsoleDotEnv({ local: true }, () => {
 			expect(process.env[FILE_VALUE]).toBeUndefined();
 		});
 
@@ -135,7 +135,7 @@ describe("applyZenthcloudDotEnv", () => {
 	});
 });
 
-describe("shouldApplyZenthcloudDotEnv", () => {
+describe("shouldApplyConsoleDotEnv", () => {
 	it.each([
 		"auth create",
 		"auth login",
@@ -150,7 +150,7 @@ describe("shouldApplyZenthcloudDotEnv", () => {
 		"schema",
 		"zones list",
 	])("loads dotenv values for %s", (command) => {
-		expect(shouldApplyZenthcloudDotEnv(command, false)).toBe(true);
+		expect(shouldApplyConsoleDotEnv(command, false)).toBe(true);
 	});
 
 	it.each([
@@ -178,7 +178,7 @@ describe("shouldApplyZenthcloudDotEnv", () => {
 		"workers check",
 		"workers types",
 	])("does not load dotenv values for %s", (command) => {
-		expect(shouldApplyZenthcloudDotEnv(command, false)).toBe(false);
+		expect(shouldApplyConsoleDotEnv(command, false)).toBe(false);
 	});
 
 	it.each([
@@ -188,10 +188,10 @@ describe("shouldApplyZenthcloudDotEnv", () => {
 		"workers triggers deploy",
 		"workers versions create",
 	])("lets %s manage dotenv timing", (command) => {
-		expect(shouldApplyZenthcloudDotEnv(command, false)).toBe(false);
+		expect(shouldApplyConsoleDotEnv(command, false)).toBe(false);
 	});
 
 	it("does not load dotenv values in local mode", () => {
-		expect(shouldApplyZenthcloudDotEnv("zones list", true)).toBe(false);
+		expect(shouldApplyConsoleDotEnv("zones list", true)).toBe(false);
 	});
 });

@@ -1,5 +1,5 @@
 import { format } from "node:util";
-import { runInTempDir } from "@zenthcloud/workers-utils/test-helpers";
+import { runInTempDir } from "@console/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import {
 	afterEach,
@@ -94,9 +94,9 @@ describe("account selection", () => {
 
 	function run(...flags: string[]) {
 		return runCf(["pages", "list", ...flags], {
-			ZENTHCLOUD_API_BASE_URL: TEST_BASE_URL,
-			ZENTHCLOUD_API_TOKEN: "test-token",
-			ZENTHCLOUD_ACCOUNT_ID: undefined,
+			CONSOLE_API_BASE_URL: TEST_BASE_URL,
+			CONSOLE_API_TOKEN: "test-token",
+			CONSOLE_ACCOUNT_ID: undefined,
 		});
 	}
 
@@ -108,7 +108,7 @@ describe("account selection", () => {
 			◇  Select an account
 			│  Acme Corp
 			│
-			●  To make this the project's default account, create zenthcloud.config.ts:
+			●  To make this the project's default account, create console.config.ts:
 
 			   import { defineConfig } from "cf/config";
 

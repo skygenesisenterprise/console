@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { RadioGroup } from '@zenthcloud/kumo/primitives/radio-group';
+ * import { RadioGroup } from '@console/kumo/primitives/radio-group';
  * ```
  */
 

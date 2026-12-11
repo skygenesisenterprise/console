@@ -22,7 +22,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Unique Zenthcloud account ID.",
+              "description": "Unique Console account ID.",
               "type": "string"
             },
             "command_id": {
@@ -60,8 +60,8 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/dex/commands/${"command_id"}/downloads/${"filename"}`,
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud DEX Write",
-          "Zenthcloud DEX Read",
+          "Console DEX Write",
+          "Console DEX Read",
           "Zero Trust Report",
           "Zero Trust Read"
         ]

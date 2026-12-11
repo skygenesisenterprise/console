@@ -1,14 +1,14 @@
 {
 	"name": "cf",
 	"version": "1.0.0-beta.28",
-	"description": "The Zenthcloud CLI",
+	"description": "The Console CLI",
 	"keywords": [
 		"ai",
 		"api",
 		"cdn",
 		"cf",
 		"cli",
-		"zenthcloud",
+		"console",
 		"d1",
 		"dns",
 		"images",
@@ -21,20 +21,20 @@
 		"workers",
 		"zero-trust"
 	],
-	"homepage": "https://github.com/skygenesisenterprise/zenthcloud",
+	"homepage": "https://github.com/skygenesisenterprise/console",
 	"bugs": {
-		"url": "https://github.com/skygenesisenterprise/zenthcloud"
+		"url": "https://github.com/skygenesisenterprise/console"
 	},
 	"license": "MIT OR Apache-2.0",
-	"author": "Zenthcloud, Inc.",
+	"author": "Console, Inc.",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/skygenesisenterprise/zenthcloud",
+		"url": "https://github.com/skygenesisenterprise/console",
 		"directory": "packages/cli"
 	},
 	"bin": {
 		"cf": "./bin/cf",
-		"zenthcloud": "./bin/cf"
+		"console": "./bin/cf"
 	},
 	"files": [
 		"bin",
@@ -69,9 +69,9 @@
 		"test:imports": "vp run task:test:imports"
 	},
 	"dependencies": {
-		"@zenthcloud/build-output-utils": "npm:@zenthcloud/build-output-utils@0.9.10",
-		"@zenthcloud/config": "npm:@zenthcloud/config@0.30.2",
-		"@zenthcloud/runtime-types": "npm:@zenthcloud/runtime-types@0.1.23",
+		"@console/build-output-utils": "npm:@console/build-output-utils@0.9.10",
+		"@console/config": "npm:@console/config@0.30.2",
+		"@console/runtime-types": "npm:@console/runtime-types@0.1.23",
 		"blake3-wasm": "2.1.5",
 		"miniflare": "5.20261104.0-beta"
 	},
@@ -80,14 +80,14 @@
 		"@bytecodealliance/jco": "1.41.0",
 		"@clack/core": "1.5.1",
 		"@clack/prompts": "^1.8.1",
-		"@zenthcloud/autoconfig": "npm:@zenthcloud/autoconfig@0.9.3",
-		"@zenthcloud/cli-shared-helpers": "npm:@zenthcloud/cli-shared-helpers@0.3.4",
-		"@zenthcloud/codemods": "npm:@zenthcloud/codemods@0.7.4",
-		"@zenthcloud/containers-shared": "npm:@zenthcloud/containers-shared@0.23.9",
-		"@zenthcloud/deploy-helpers": "npm:@zenthcloud/deploy-helpers@0.26.0",
-		"@zenthcloud/forge": "https://pkg.pr.new/zenthcloud/forge/@zenthcloud/forge@0d1877431691b07cbe3b042a4b64cb0bd8e81c03",
-		"@zenthcloud/workers-auth": "npm:@zenthcloud/workers-auth@0.16.0",
-		"@zenthcloud/workers-utils": "npm:@zenthcloud/workers-utils@0.52.0",
+		"@console/autoconfig": "npm:@console/autoconfig@0.9.3",
+		"@console/cli-shared-helpers": "npm:@console/cli-shared-helpers@0.3.4",
+		"@console/codemods": "npm:@console/codemods@0.7.4",
+		"@console/containers-shared": "npm:@console/containers-shared@0.23.9",
+		"@console/deploy-helpers": "npm:@console/deploy-helpers@0.26.0",
+		"@console/forge": "https://pkg.pr.new/console/forge/@console/forge@0d1877431691b07cbe3b042a4b64cb0bd8e81c03",
+		"@console/workers-auth": "npm:@console/workers-auth@0.16.0",
+		"@console/workers-utils": "npm:@console/workers-utils@0.52.0",
 		"@types/node": "26.6.6",
 		"@types/semver": "7.8.0",
 		"@types/shell-quote": "^1.7.5",

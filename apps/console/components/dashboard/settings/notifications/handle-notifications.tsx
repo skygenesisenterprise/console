@@ -54,9 +54,9 @@ const notificationBaseSchema = z.object({
 	appDeploy: z.boolean().default(false),
 	appBuildError: z.boolean().default(false),
 	databaseBackup: z.boolean().default(false),
-	zenthcloudBackup: z.boolean().default(false),
+	consoleBackup: z.boolean().default(false),
 	volumeBackup: z.boolean().default(false),
-	zenthcloudRestart: z.boolean().default(false),
+	consoleRestart: z.boolean().default(false),
 	dockerCleanup: z.boolean().default(false),
 	serverThreshold: z.boolean().default(false),
 });
@@ -79,7 +79,7 @@ export const notificationSchema = z.discriminatedUnion("type", [
 		.merge(notificationBaseSchema),
 	z
 		.object({
-			type: z.literal("zenthcloud"),
+			type: z.literal("console"),
 			webhookUrl: z.string().min(1, { message: "Webhook URL is required" }),
 			decoration: z.boolean().default(true),
 		})
@@ -192,7 +192,7 @@ export const notificationsMap = {
 		icon: <TelegramIcon />,
 		label: "Telegram",
 	},
-	zenthcloud: {
+	console: {
 		icon: <DiscordIcon />,
 		label: "Discord",
 	},
@@ -354,9 +354,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					zenthcloudRestart: notification.zenthcloudRestart,
+					consoleRestart: notification.consoleRestart,
 					databaseBackup: notification.databaseBackup,
-					zenthcloudBackup: notification.zenthcloudBackup,
+					consoleBackup: notification.consoleBackup,
 					volumeBackup: notification.volumeBackup,
 					dockerCleanup: notification.dockerCleanup,
 					webhookUrl: notification.slack?.webhookUrl,
@@ -369,9 +369,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					zenthcloudRestart: notification.zenthcloudRestart,
+					consoleRestart: notification.consoleRestart,
 					databaseBackup: notification.databaseBackup,
-					zenthcloudBackup: notification.zenthcloudBackup,
+					consoleBackup: notification.consoleBackup,
 					volumeBackup: notification.volumeBackup,
 					botToken: notification.telegram?.botToken,
 					messageThreadId: notification.telegram?.messageThreadId || "",
@@ -381,17 +381,17 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 					dockerCleanup: notification.dockerCleanup,
 					serverThreshold: notification.serverThreshold,
 				});
-			} else if (notification.notificationType === "zenthcloud") {
+			} else if (notification.notificationType === "console") {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					zenthcloudRestart: notification.zenthcloudRestart,
+					consoleRestart: notification.consoleRestart,
 					databaseBackup: notification.databaseBackup,
-					zenthcloudBackup: notification.zenthcloudBackup,
+					consoleBackup: notification.consoleBackup,
 					volumeBackup: notification.volumeBackup,
 					type: notification.notificationType,
-					webhookUrl: notification.zenthcloud?.webhookUrl,
-					decoration: notification.zenthcloud?.decoration ?? undefined,
+					webhookUrl: notification.console?.webhookUrl,
+					decoration: notification.console?.decoration ?? undefined,
 					name: notification.name,
 					dockerCleanup: notification.dockerCleanup,
 					serverThreshold: notification.serverThreshold,
@@ -400,9 +400,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					zenthcloudRestart: notification.zenthcloudRestart,
+					consoleRestart: notification.consoleRestart,
 					databaseBackup: notification.databaseBackup,
-					zenthcloudBackup: notification.zenthcloudBackup,
+					consoleBackup: notification.consoleBackup,
 					volumeBackup: notification.volumeBackup,
 					type: notification.notificationType,
 					smtpServer: notification.email?.smtpServer,
@@ -419,9 +419,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					zenthcloudRestart: notification.zenthcloudRestart,
+					consoleRestart: notification.consoleRestart,
 					databaseBackup: notification.databaseBackup,
-					zenthcloudBackup: notification.zenthcloudBackup,
+					consoleBackup: notification.consoleBackup,
 					volumeBackup: notification.volumeBackup,
 					type: notification.notificationType,
 					apiKey: notification.resend?.apiKey,
@@ -435,9 +435,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					zenthcloudRestart: notification.zenthcloudRestart,
+					consoleRestart: notification.consoleRestart,
 					databaseBackup: notification.databaseBackup,
-					zenthcloudBackup: notification.zenthcloudBackup,
+					consoleBackup: notification.consoleBackup,
 					volumeBackup: notification.volumeBackup,
 					type: notification.notificationType,
 					appToken: notification.gotify?.appToken,
@@ -452,9 +452,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					zenthcloudRestart: notification.zenthcloudRestart,
+					consoleRestart: notification.consoleRestart,
 					databaseBackup: notification.databaseBackup,
-					zenthcloudBackup: notification.zenthcloudBackup,
+					consoleBackup: notification.consoleBackup,
 					volumeBackup: notification.volumeBackup,
 					type: notification.notificationType,
 					accessToken: notification.ntfy?.accessToken || "",
@@ -469,9 +469,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					zenthcloudRestart: notification.zenthcloudRestart,
+					consoleRestart: notification.consoleRestart,
 					databaseBackup: notification.databaseBackup,
-					zenthcloudBackup: notification.zenthcloudBackup,
+					consoleBackup: notification.consoleBackup,
 					volumeBackup: notification.volumeBackup,
 					type: notification.notificationType,
 					webhookUrl: notification.mattermost?.webhookUrl,
@@ -485,9 +485,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					zenthcloudRestart: notification.zenthcloudRestart,
+					consoleRestart: notification.consoleRestart,
 					databaseBackup: notification.databaseBackup,
-					zenthcloudBackup: notification.zenthcloudBackup,
+					consoleBackup: notification.consoleBackup,
 					type: notification.notificationType,
 					webhookUrl: notification.lark?.webhookUrl,
 					name: notification.name,
@@ -499,9 +499,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					zenthcloudRestart: notification.zenthcloudRestart,
+					consoleRestart: notification.consoleRestart,
 					databaseBackup: notification.databaseBackup,
-					zenthcloudBackup: notification.zenthcloudBackup,
+					consoleBackup: notification.consoleBackup,
 					volumeBackup: notification.volumeBackup,
 					type: notification.notificationType,
 					webhookUrl: notification.teams?.webhookUrl,
@@ -513,9 +513,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					zenthcloudRestart: notification.zenthcloudRestart,
+					consoleRestart: notification.consoleRestart,
 					databaseBackup: notification.databaseBackup,
-					zenthcloudBackup: notification.zenthcloudBackup,
+					consoleBackup: notification.consoleBackup,
 					type: notification.notificationType,
 					endpoint: notification.custom?.endpoint || "",
 					headers: notification.custom?.headers
@@ -535,9 +535,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
-					zenthcloudRestart: notification.zenthcloudRestart,
+					consoleRestart: notification.consoleRestart,
 					databaseBackup: notification.databaseBackup,
-					zenthcloudBackup: notification.zenthcloudBackup,
+					consoleBackup: notification.consoleBackup,
 					volumeBackup: notification.volumeBackup,
 					type: notification.notificationType,
 					userKey: notification.pushover?.userKey,
@@ -558,7 +558,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 	const activeMutation = {
 		slack: slackMutation,
 		telegram: telegramMutation,
-		zenthcloud: discordMutation,
+		console: discordMutation,
 		email: emailMutation,
 		resend: resendMutation,
 		gotify: gotifyMutation,
@@ -574,9 +574,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 		const {
 			appBuildError,
 			appDeploy,
-			zenthcloudRestart,
+			consoleRestart,
 			databaseBackup,
-			zenthcloudBackup,
+			consoleBackup,
 			volumeBackup,
 			dockerCleanup,
 			serverThreshold,
@@ -586,9 +586,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = slackMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				zenthcloudRestart: zenthcloudRestart,
+				consoleRestart: consoleRestart,
 				databaseBackup: databaseBackup,
-				zenthcloudBackup: zenthcloudBackup,
+				consoleBackup: consoleBackup,
 				volumeBackup: volumeBackup,
 				webhookUrl: data.webhookUrl,
 				channel: data.channel,
@@ -602,9 +602,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = telegramMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				zenthcloudRestart: zenthcloudRestart,
+				consoleRestart: consoleRestart,
 				databaseBackup: databaseBackup,
-				zenthcloudBackup: zenthcloudBackup,
+				consoleBackup: consoleBackup,
 				volumeBackup: volumeBackup,
 				botToken: data.botToken,
 				messageThreadId: data.messageThreadId || "",
@@ -615,29 +615,29 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				telegramId: notification?.telegramId || "",
 				serverThreshold: serverThreshold,
 			});
-		} else if (data.type === "zenthcloud") {
+		} else if (data.type === "console") {
 			promise = discordMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				zenthcloudRestart: zenthcloudRestart,
+				consoleRestart: consoleRestart,
 				databaseBackup: databaseBackup,
-				zenthcloudBackup: zenthcloudBackup,
+				consoleBackup: consoleBackup,
 				volumeBackup: volumeBackup,
 				webhookUrl: data.webhookUrl,
 				decoration: data.decoration,
 				name: data.name,
 				dockerCleanup: dockerCleanup,
 				notificationId: notificationId || "",
-				zenthcloudId: notification?.zenthcloudId || "",
+				consoleId: notification?.consoleId || "",
 				serverThreshold: serverThreshold,
 			});
 		} else if (data.type === "email") {
 			promise = emailMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				zenthcloudRestart: zenthcloudRestart,
+				consoleRestart: consoleRestart,
 				databaseBackup: databaseBackup,
-				zenthcloudBackup: zenthcloudBackup,
+				consoleBackup: consoleBackup,
 				volumeBackup: volumeBackup,
 				smtpServer: data.smtpServer,
 				smtpPort: data.smtpPort,
@@ -655,9 +655,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = resendMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				zenthcloudRestart: zenthcloudRestart,
+				consoleRestart: consoleRestart,
 				databaseBackup: databaseBackup,
-				zenthcloudBackup: zenthcloudBackup,
+				consoleBackup: consoleBackup,
 				volumeBackup: volumeBackup,
 				apiKey: data.apiKey,
 				fromAddress: data.fromAddress,
@@ -672,9 +672,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = gotifyMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				zenthcloudRestart: zenthcloudRestart,
+				consoleRestart: consoleRestart,
 				databaseBackup: databaseBackup,
-				zenthcloudBackup: zenthcloudBackup,
+				consoleBackup: consoleBackup,
 				volumeBackup: volumeBackup,
 				serverUrl: data.serverUrl,
 				appToken: data.appToken,
@@ -690,9 +690,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = ntfyMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				zenthcloudRestart: zenthcloudRestart,
+				consoleRestart: consoleRestart,
 				databaseBackup: databaseBackup,
-				zenthcloudBackup: zenthcloudBackup,
+				consoleBackup: consoleBackup,
 				volumeBackup: volumeBackup,
 				serverUrl: data.serverUrl,
 				accessToken: data.accessToken || "",
@@ -708,9 +708,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = mattermostMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				zenthcloudRestart: zenthcloudRestart,
+				consoleRestart: consoleRestart,
 				databaseBackup: databaseBackup,
-				zenthcloudBackup: zenthcloudBackup,
+				consoleBackup: consoleBackup,
 				volumeBackup: volumeBackup,
 				webhookUrl: data.webhookUrl,
 				channel: data.channel || undefined,
@@ -725,9 +725,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = larkMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				zenthcloudRestart: zenthcloudRestart,
+				consoleRestart: consoleRestart,
 				databaseBackup: databaseBackup,
-				zenthcloudBackup: zenthcloudBackup,
+				consoleBackup: consoleBackup,
 				volumeBackup: volumeBackup,
 				webhookUrl: data.webhookUrl,
 				name: data.name,
@@ -740,9 +740,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = teamsMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				zenthcloudRestart: zenthcloudRestart,
+				consoleRestart: consoleRestart,
 				databaseBackup: databaseBackup,
-				zenthcloudBackup: zenthcloudBackup,
+				consoleBackup: consoleBackup,
 				volumeBackup: volumeBackup,
 				webhookUrl: data.webhookUrl,
 				name: data.name,
@@ -767,9 +767,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = customMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				zenthcloudRestart: zenthcloudRestart,
+				consoleRestart: consoleRestart,
 				databaseBackup: databaseBackup,
-				zenthcloudBackup: zenthcloudBackup,
+				consoleBackup: consoleBackup,
 				volumeBackup: volumeBackup,
 				endpoint: data.endpoint,
 				headers: headersRecord,
@@ -787,9 +787,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			promise = pushoverMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
-				zenthcloudRestart: zenthcloudRestart,
+				consoleRestart: consoleRestart,
 				databaseBackup: databaseBackup,
-				zenthcloudBackup: zenthcloudBackup,
+				consoleBackup: consoleBackup,
 				volumeBackup: volumeBackup,
 				userKey: data.userKey,
 				apiToken: data.apiToken,
@@ -1029,7 +1029,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 									</>
 								)}
 
-								{type === "zenthcloud" && (
+								{type === "console" && (
 									<>
 										<FormField
 											control={form.control}
@@ -1039,7 +1039,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 													<FormLabel>Webhook URL</FormLabel>
 													<FormControl>
 														<Input
-															placeholder="https://zenthcloud.com/api/webhooks/123456789/ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+															placeholder="https://console.com/api/webhooks/123456789/ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 															{...field}
 														/>
 													</FormControl>
@@ -1529,7 +1529,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 												<FormItem>
 													<FormLabel>Username</FormLabel>
 													<FormControl>
-														<Input placeholder="zenthcloud" {...field} />
+														<Input placeholder="console" {...field} />
 													</FormControl>
 													<FormDescription>
 														Optional. Display name for the webhook.
@@ -1883,13 +1883,13 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 
 								<FormField
 									control={form.control}
-									name="zenthcloudBackup"
+									name="consoleBackup"
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs gap-2">
 											<div className="space-y-0.5">
-												<FormLabel>zenthcloud Backup</FormLabel>
+												<FormLabel>console Backup</FormLabel>
 												<FormDescription>
-													Trigger the action when a zenthcloud backup is created.
+													Trigger the action when a console backup is created.
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -1947,13 +1947,13 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 								{!isCloud && (
 									<FormField
 										control={form.control}
-										name="zenthcloudRestart"
+										name="consoleRestart"
 										render={({ field }) => (
 											<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs gap-2">
 												<div className="space-y-0.5">
-													<FormLabel>zenthcloud Restart</FormLabel>
+													<FormLabel>console Restart</FormLabel>
 													<FormDescription>
-														Trigger the action when zenthcloud is restarted.
+														Trigger the action when console is restarted.
 													</FormDescription>
 												</div>
 												<FormControl>
@@ -2030,7 +2030,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											chatId: data.chatId,
 											messageThreadId: data.messageThreadId || "",
 										});
-									} else if (data.type === "zenthcloud") {
+									} else if (data.type === "console") {
 										await testDiscordConnection({
 											webhookUrl: data.webhookUrl,
 											decoration: data.decoration,

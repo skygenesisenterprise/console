@@ -1,10 +1,10 @@
-import { db } from "@zenthcloud/server/db";
-import { cloudDomains, domains } from "@zenthcloud/server/db/schema";
-import { redactSecrets } from "@zenthcloud/server/utils/security/redact";
+import { db } from "@console/server/db";
+import { cloudDomains, domains } from "@console/server/db/schema";
+import { redactSecrets } from "@console/server/utils/security/redact";
 import {
 	manageDomain,
 	removeDomain,
-} from "@zenthcloud/server/utils/traefik/domain";
+} from "@console/server/utils/traefik/domain";
 import { TRPCError } from "@trpc/server";
 import { and, eq, ne } from "drizzle-orm";
 import { findApplicationById } from "./application";
@@ -12,7 +12,7 @@ import { ensureCloudWildcardRecord } from "./cloud-domain-dns";
 import { isManagedCloud } from "./instance-identity";
 
 /**
- * Zenthcloud Cloud managed hostnames (issue https://github.com/skygenesisenterprise/zenthcloud/issues/113).
+ * Console Cloud managed hostnames (issue https://github.com/skygenesisenterprise/console/issues/113).
  *
  * Allocation lives in `cloud_domain`, not in `domain`: the ledger must survive
  * application deletion so a released hostname can never be handed to another
@@ -21,9 +21,9 @@ import { isManagedCloud } from "./instance-identity";
  * keeps the hostname out of the editable custom-domain list.
  */
 
-export const CLOUD_DOMAIN_ENV = "ZENTHCLOUD_CLOUD_DOMAIN";
-export const CLOUD_CERT_RESOLVER_ENV = "ZENTHCLOUD_CLOUD_CERT_RESOLVER";
-const DEFAULT_CLOUD_DOMAIN = "zenthcloud.app";
+export const CLOUD_DOMAIN_ENV = "CONSOLE_CLOUD_DOMAIN";
+export const CLOUD_CERT_RESOLVER_ENV = "CONSOLE_CLOUD_CERT_RESOLVER";
+const DEFAULT_CLOUD_DOMAIN = "console.app";
 const MAX_LABEL_LENGTH = 48;
 const MAX_CANDIDATES = 20;
 
@@ -77,7 +77,7 @@ export const normalizeCloudDomainBase = (
 
 /**
  * Wildcard zone used for generated hostnames, or `null` when the feature is
- * disabled. Managed Cloud defaults to `zenthcloud.app`; setting the env var to an
+ * disabled. Managed Cloud defaults to `console.app`; setting the env var to an
  * empty value disables allocation, and self-hosted/console never allocate.
  */
 export const getCloudDomainBase = (
@@ -273,8 +273,8 @@ export const provisionCloudDomainRouting = async (
 	}
 
 	try {
-		// Central Zenthcloud wildcard (`*.zenthcloud.app`). Ownership stays in the
-		// ledger; DNS is only the resolution layer, so a Zenthcloud outage marks
+		// Central Console wildcard (`*.console.app`). Ownership stays in the
+		// ledger; DNS is only the resolution layer, so a Console outage marks
 		// the hostname recoverable instead of freeing it for another tenant.
 		await ensureCloudWildcardRecord({ base: getCloudDomainBase() });
 

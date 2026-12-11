@@ -1,4 +1,4 @@
-import type { NetworkProviderConfig } from "@zenthcloud/server/db/schema";
+import type { NetworkProviderConfig } from "@console/server/db/schema";
 import {
 	type NetworkCapabilityMatrix,
 	networkProviderCategory,

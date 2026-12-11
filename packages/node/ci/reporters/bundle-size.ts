@@ -36,21 +36,21 @@ interface Fixture {
  * entries in sync with the fixture IDs used by the artifact contract.
  */
 const FIXTURE_ENTRIES = {
-  "root-button": `export { Button } from "@zenthcloud/kumo";`,
-  "subpath-button": `export { Button } from "@zenthcloud/kumo/components/button";`,
-  "root-trio": `export { Button, Dialog, Select } from "@zenthcloud/kumo";`,
+  "root-button": `export { Button } from "@console/kumo";`,
+  "subpath-button": `export { Button } from "@console/kumo/components/button";`,
+  "root-trio": `export { Button, Dialog, Select } from "@console/kumo";`,
   "subpath-trio": `
-      export { Button } from "@zenthcloud/kumo/components/button";
-      export { Dialog } from "@zenthcloud/kumo/components/dialog";
-      export { Select } from "@zenthcloud/kumo/components/select";
+      export { Button } from "@console/kumo/components/button";
+      export { Dialog } from "@console/kumo/components/dialog";
+      export { Select } from "@console/kumo/components/select";
     `,
-  "root-chart": `export { Chart } from "@zenthcloud/kumo";`,
-  "subpath-chart": `export { Chart } from "@zenthcloud/kumo/components/chart";`,
-  "subpath-badge": `export { Badge } from "@zenthcloud/kumo/components/badge";`,
-  "subpath-flow": `export { Flow } from "@zenthcloud/kumo/components/flow";`,
-  "primitive-button": `export * from "@zenthcloud/kumo/primitives/button";`,
-  "primitives-barrel": `export * from "@zenthcloud/kumo/primitives";`,
-  code: `export { ShikiProvider, CodeHighlighted } from "@zenthcloud/kumo/code";`,
+  "root-chart": `export { Chart } from "@console/kumo";`,
+  "subpath-chart": `export { Chart } from "@console/kumo/components/chart";`,
+  "subpath-badge": `export { Badge } from "@console/kumo/components/badge";`,
+  "subpath-flow": `export { Flow } from "@console/kumo/components/flow";`,
+  "primitive-button": `export * from "@console/kumo/primitives/button";`,
+  "primitives-barrel": `export * from "@console/kumo/primitives";`,
+  code: `export { ShikiProvider, CodeHighlighted } from "@console/kumo/code";`,
 } satisfies Record<BundleSizeFixtureId, string>;
 
 /** Peer dependencies stay external — consumers always provide these. */

@@ -1,4 +1,4 @@
-import { createMetricUsage } from "@zenthcloud/server/monitoring/status";
+import { createMetricUsage } from "@console/server/monitoring/status";
 import {
 	Check,
 	ChevronDown,
@@ -415,8 +415,8 @@ export function MonitoringOverview() {
 				)}
 
 				{workspace.type === "global" && (
-					<section aria-label="Default zenthcloud instance monitoring">
-						<ContainerFreeMonitoring appName="zenthcloud" />
+					<section aria-label="Default console instance monitoring">
+						<ContainerFreeMonitoring appName="console" />
 					</section>
 				)}
 

@@ -1,5 +1,5 @@
-import type { ComposeSpecification } from "@zenthcloud/server";
-import { addSuffixToSecretsRoot, generateRandomHash } from "@zenthcloud/server";
+import type { ComposeSpecification } from "@console/server";
+import { addSuffixToSecretsRoot, generateRandomHash } from "@console/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 

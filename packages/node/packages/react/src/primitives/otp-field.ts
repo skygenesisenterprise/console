@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { OtpField } from '@zenthcloud/kumo/primitives/otp-field';
+ * import { OtpField } from '@console/kumo/primitives/otp-field';
  * ```
  */
 

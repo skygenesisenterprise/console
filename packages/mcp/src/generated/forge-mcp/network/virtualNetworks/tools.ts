@@ -57,7 +57,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "Console account ID",
               "type": "string"
             }
           },
@@ -96,8 +96,8 @@ export const tools: readonly Tool[] = [
       body: { mediaTypes: ["application/json"] },
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Networks Write",
-          "Zenthcloud Tunnel Write"
+          "Console One Networks Write",
+          "Console Tunnel Write"
         ]
       },
       responses: {
@@ -137,7 +137,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "Console account ID",
               "type": "string"
             },
             "virtual_network_id": {
@@ -180,8 +180,8 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/teamnet/virtual_networks/${"virtual_network_id"}`,
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Networks Write",
-          "Zenthcloud Tunnel Write"
+          "Console One Networks Write",
+          "Console Tunnel Write"
         ]
       },
       responses: {
@@ -240,7 +240,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "Console account ID",
               "type": "string"
             },
             "virtual_network_id": {
@@ -285,8 +285,8 @@ export const tools: readonly Tool[] = [
       body: { mediaTypes: ["application/json"] },
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Networks Write",
-          "Zenthcloud Tunnel Write"
+          "Console One Networks Write",
+          "Console Tunnel Write"
         ]
       },
       responses: {
@@ -326,7 +326,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "Console account ID",
               "type": "string"
             },
             "virtual_network_id": {
@@ -404,7 +404,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "Console account ID",
               "type": "string"
             }
           },
@@ -478,10 +478,10 @@ export const tools: readonly Tool[] = [
       ],
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Networks Write",
-          "Zenthcloud One Networks Read",
-          "Zenthcloud Tunnel Write",
-          "Zenthcloud Tunnel Read"
+          "Console One Networks Write",
+          "Console One Networks Read",
+          "Console Tunnel Write",
+          "Console Tunnel Read"
         ]
       },
       responses: {

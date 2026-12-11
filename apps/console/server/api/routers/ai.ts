@@ -1,15 +1,15 @@
-import { IS_CLOUD } from "@zenthcloud/server/constants";
+import { IS_CLOUD } from "@console/server/constants";
 import {
 	apiCreateAi,
 	apiSaveAiCustomProviders,
 	apiUpdateAi,
 	deploySuggestionSchema,
-} from "@zenthcloud/server/db/schema/ai";
+} from "@console/server/db/schema/ai";
 import {
 	createDomain,
 	createMount,
 	findEnvironmentById,
-} from "@zenthcloud/server/index";
+} from "@console/server/index";
 import {
 	deleteAiSettings,
 	findAiSettingById,
@@ -21,22 +21,22 @@ import {
 	suggestVariants,
 	testAiConnectionForSetting,
 	toAiSettingView,
-} from "@zenthcloud/server/services/ai";
-import { createComposeByTemplate } from "@zenthcloud/server/services/compose";
+} from "@console/server/services/ai";
+import { createComposeByTemplate } from "@console/server/services/compose";
 import {
 	addNewService,
 	checkServiceAccess,
-} from "@zenthcloud/server/services/permission";
-import { findProjectById } from "@zenthcloud/server/services/project";
+} from "@console/server/services/permission";
+import { findProjectById } from "@console/server/services/project";
 import {
 	getAiProviderLabel,
 	getModelCapabilities,
 	resolveAiProviderId,
-} from "@zenthcloud/server/utils/ai/contracts";
+} from "@console/server/utils/ai/contracts";
 import {
 	generateAiText,
 	normalizeAiError,
-} from "@zenthcloud/server/utils/ai/runtime";
+} from "@console/server/utils/ai/runtime";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { slugify } from "@/lib/slug";
@@ -45,7 +45,7 @@ import {
 	protectedProcedure,
 	withPermission,
 } from "@/server/api/trpc";
-import { generatePassword } from "@zenthcloud/server/templates";
+import { generatePassword } from "@console/server/templates";
 
 const asTrpcError = (error: unknown): TRPCError => {
 	if (error instanceof TRPCError) return error;

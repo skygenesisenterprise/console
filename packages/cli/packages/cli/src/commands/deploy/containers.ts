@@ -2,21 +2,21 @@ import {
 	InstanceType,
 	SchedulingPolicy,
 	resolveImageName,
-} from "@zenthcloud/containers-shared";
-import { isLiveDurableObjectExport } from "@zenthcloud/workers-utils";
+} from "@console/containers-shared";
+import { isLiveDurableObjectExport } from "@console/workers-utils";
 import { BuildOutputConfigError } from "../../lib/build-output-error.js";
-import type { BuildOutputContainers } from "@zenthcloud/build-output-utils";
-import type { ParsedOutputContainerConfig } from "@zenthcloud/config";
+import type { BuildOutputContainers } from "@console/build-output-utils";
+import type { ParsedOutputContainerConfig } from "@console/config";
 import type {
 	BuiltContainerImage,
 	ContainerNormalizedConfig,
 	InstanceTypeOrLimits,
 	SharedContainerConfig,
-} from "@zenthcloud/containers-shared";
+} from "@console/containers-shared";
 import type {
 	BuiltDurableObjectContainerImage,
 	ContainerDeployConfig,
-} from "@zenthcloud/deploy-helpers";
+} from "@console/deploy-helpers";
 import type {
 	Config,
 	ContainerApp,
@@ -24,7 +24,7 @@ import type {
 	DurableObjectExport,
 	Exports,
 	Observability,
-} from "@zenthcloud/workers-utils";
+} from "@console/workers-utils";
 
 type OutputImage = { reference: string } | { localReference: string };
 

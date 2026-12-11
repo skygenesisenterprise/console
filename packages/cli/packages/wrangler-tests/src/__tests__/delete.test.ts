@@ -66,7 +66,7 @@ describe("delete", () => {
 			"{
 			  "command": "cf workers delete",
 			  "method": "DELETE",
-			  "url": "https://github.com/skygenesisenterprise/zenthcloud",
+			  "url": "https://github.com/skygenesisenterprise/console",
 			  "pathParams": {
 			    "worker": "xyz"
 			  },

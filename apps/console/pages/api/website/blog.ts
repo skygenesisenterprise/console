@@ -1,4 +1,4 @@
-import { validateRequest } from "@zenthcloud/server";
+import { validateRequest } from "@console/server";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { createPost } from "@/lib/ghost-admin";
 

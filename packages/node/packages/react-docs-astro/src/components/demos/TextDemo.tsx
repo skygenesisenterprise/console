@@ -1,4 +1,4 @@
-import { Text } from "@zenthcloud/kumo";
+import { Text } from "@console/kumo";
 
 export function TextVariantsDemo() {
   return (

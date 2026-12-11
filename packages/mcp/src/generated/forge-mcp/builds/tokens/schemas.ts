@@ -14,14 +14,14 @@ export const builds_CreateBuildTokenRequest: JSONObject = {
     "build_token_secret": {
       "type": "string"
     },
-    "zenthcloud_token_id": {
+    "console_token_id": {
       "type": "string"
     }
   },
   "required": [
     "build_token_name",
     "build_token_secret",
-    "zenthcloud_token_id"
+    "console_token_id"
   ],
   "type": "object"
 };

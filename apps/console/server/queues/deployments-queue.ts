@@ -8,7 +8,7 @@ import {
 	updateApplicationStatus,
 	updateCompose,
 	updatePreviewDeployment,
-} from "@zenthcloud/server";
+} from "@console/server";
 import type { InMemoryJob } from "./in-memory-queue";
 
 /**

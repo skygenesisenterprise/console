@@ -98,7 +98,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.edge.vectorize.index.create"
+            "com.console.edge.vectorize.index.create"
           ]
         }
       },
@@ -209,7 +209,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.edge.vectorize.index.delete"
+            "com.console.edge.vectorize.index.delete"
           ]
         }
       },

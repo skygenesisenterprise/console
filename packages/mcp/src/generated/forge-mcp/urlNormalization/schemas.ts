@@ -19,9 +19,9 @@ export const rulesets_UrlNormalization: JSONObject = {
       "type": "string"
     },
     "type": {
-      "description": "The type of URL normalization performed by Zenthcloud.",
+      "description": "The type of URL normalization performed by Console.",
       "enum": [
-        "zenthcloud",
+        "console",
         "rfc3986"
       ],
       "type": "string"

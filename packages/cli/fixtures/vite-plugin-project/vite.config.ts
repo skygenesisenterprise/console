@@ -1,9 +1,9 @@
-import { zenthcloud } from "@zenthcloud/vite-plugin";
+import { console } from "@console/vite-plugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({
 	plugins: [
-		zenthcloud({
+		console({
 			inspectorPort: false,
 			persistState: false,
 			types: { includeRuntime: false },

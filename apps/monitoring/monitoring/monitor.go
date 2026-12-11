@@ -18,8 +18,8 @@ import (
 	"github.com/shirou/gopsutil/v3/mem"
 	"github.com/shirou/gopsutil/v3/net"
 
-	"github.com/skygenesisenterprise/zenthcloud/apps/monitoring/config"
-	"github.com/skygenesisenterprise/zenthcloud/apps/monitoring/database"
+	"github.com/skygenesisenterprise/console/apps/monitoring/config"
+	"github.com/skygenesisenterprise/console/apps/monitoring/database"
 )
 
 type SystemMetrics struct {

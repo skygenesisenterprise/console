@@ -25,7 +25,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID that owns the Flagship app.",
+              "description": "Console account ID that owns the Flagship app.",
               "type": "string"
             },
             "app_id": {
@@ -93,7 +93,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.flagship.app.evaluate"
+            "com.console.api.account.flagship.app.evaluate"
           ]
         },
         "x-cfPlanAvailability": {

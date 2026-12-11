@@ -1,4 +1,4 @@
-import { Loader } from "@zenthcloud/kumo";
+import { Loader } from "@console/kumo";
 
 export function LoaderBasicDemo() {
   return <Loader />;

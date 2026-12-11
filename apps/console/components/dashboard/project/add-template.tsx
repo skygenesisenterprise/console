@@ -71,7 +71,7 @@ import {
 import { cn } from "@/lib/utils";
 import { api } from "@/utils/api";
 
-const TEMPLATE_BASE_URL_KEY = "zenthcloud_template_base_url";
+const TEMPLATE_BASE_URL_KEY = "console_template_base_url";
 
 interface Props {
 	environmentId: string;
@@ -209,7 +209,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 	// the card's Create button deploys straight away (local server by
 	// default) instead of opening a second dialog with nothing to pick.
 	const shouldShowServerDropdown = hasServers || requiresServer;
-	const effectiveServerId = serverId === "zenthcloud" ? undefined : serverId;
+	const effectiveServerId = serverId === "console" ? undefined : serverId;
 	const isServerSelectionValid = !requiresServer || !!effectiveServerId;
 
 	const handleToggleBookmark = async (
@@ -491,7 +491,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 											<img
 												src={
 													template?.logoUrl ??
-													`${customBaseUrl || "https://templates.zenthcloud.com/"}/blueprints/${template?.id}/${template?.logo}`
+													`${customBaseUrl || "https://templates.console.com/"}/blueprints/${template?.id}/${template?.logo}`
 												}
 												className={cn(
 													"object-contain",
@@ -623,7 +623,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 																	<Select
 																		value={
 																			serverId ??
-																			(showLocalOption ? "zenthcloud" : "")
+																			(showLocalOption ? "console" : "")
 																		}
 																		onValueChange={(e) => {
 																			setServerId(e);
@@ -633,7 +633,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 																			<SelectValue
 																				placeholder={
 																					showLocalOption
-																						? "zenthcloud"
+																						? "console"
 																						: "Select a Server"
 																				}
 																			/>
@@ -641,9 +641,9 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 																		<SelectContent>
 																			<SelectGroup>
 																				{showLocalOption && (
-																					<SelectItem value="zenthcloud">
+																					<SelectItem value="console">
 																						<span className="flex items-center gap-2 justify-between w-full">
-																							<span>zenthcloud</span>
+																							<span>console</span>
 																							<span className="text-muted-foreground text-xs self-center">
 																								Default
 																							</span>

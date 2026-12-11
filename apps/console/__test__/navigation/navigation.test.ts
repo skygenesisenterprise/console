@@ -938,8 +938,8 @@ describe("external navigation", () => {
 			"support",
 		]);
 		expect(navigation.external.map((item) => item.href)).toEqual([
-			"https://docs.zenthcloud.com/docs/core",
-			"https://zenthcloud.com/community",
+			"https://docs.console.com/docs/core",
+			"https://console.com/community",
 		]);
 	});
 

@@ -1,14 +1,14 @@
 import { createWriteStream } from "node:fs";
 import path from "node:path";
-import { paths } from "@zenthcloud/server/constants";
-import { isManagedCloud } from "@zenthcloud/server/services/instance-identity";
-import type { Schedule } from "@zenthcloud/server/db/schema/schedule";
+import { paths } from "@console/server/constants";
+import { isManagedCloud } from "@console/server/services/instance-identity";
+import type { Schedule } from "@console/server/db/schema/schedule";
 import {
 	createDeploymentSchedule,
 	updateDeployment,
 	updateDeploymentStatus,
-} from "@zenthcloud/server/services/deployment";
-import { findScheduleById } from "@zenthcloud/server/services/schedule";
+} from "@console/server/services/deployment";
+import { findScheduleById } from "@console/server/services/schedule";
 import { scheduledJobs, scheduleJob as scheduleJobNode } from "node-schedule";
 import { quote } from "shell-quote";
 import { getComposeContainer, getServiceContainer } from "../docker/utils";
@@ -146,7 +146,7 @@ export const runCommand = async (scheduleId: string) => {
 					throw error;
 				}
 			}
-		} else if (scheduleType === "zenthcloud-server") {
+		} else if (scheduleType === "console-server") {
 			const writeStream = createWriteStream(deployment.logPath, { flags: "a" });
 			const { SCHEDULES_PATH } = paths();
 			const fullPath = path.join(SCHEDULES_PATH, appName || "");

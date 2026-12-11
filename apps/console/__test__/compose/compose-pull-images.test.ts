@@ -1,4 +1,4 @@
-import { createCommand } from "@zenthcloud/server/utils/builders/compose";
+import { createCommand } from "@console/server/utils/builders/compose";
 import { describe, expect, it } from "vitest";
 
 const base = {

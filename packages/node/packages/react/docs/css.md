@@ -1,6 +1,6 @@
-# ZenthCloud CSS Design System
+# Console CSS Design System
 
-`@zenthcloud/react` ships its own design system: tokens, light/dark themes, a
+`@console/react` ships its own design system: tokens, light/dark themes, a
 compiled stylesheet, and scoped component styles. Components are built with
 Tailwind CSS v4 internally, but **consuming applications do not need Tailwind**.
 
@@ -8,7 +8,7 @@ Tailwind CSS v4 internally, but **consuming applications do not need Tailwind**.
 
 ```tsx
 // app entry point (Next.js root layout, Vite main.tsx, etc.)
-import "@zenthcloud/react/styles.css";
+import "@console/react/styles.css";
 ```
 
 That single import contains:
@@ -63,12 +63,12 @@ color tokens. Run `pnpm codegen:themes` after changing it.
 
 | Import                                       | Content                                       |
 | -------------------------------------------- | --------------------------------------------- |
-| `@zenthcloud/react/styles.css`               | Everything (recommended, no Tailwind needed)  |
-| `@zenthcloud/react/tokens.css`               | Tokens only, no component styles or utilities |
-| `@zenthcloud/react/themes/light.css`         | Light-mode token values                       |
-| `@zenthcloud/react/themes/dark.css`          | Dark-mode token values                        |
-| `@zenthcloud/react/styles/tailwind`          | Raw Tailwind v4 entry (no preflight)          |
-| `@zenthcloud/react/styles/standalone`        | Deprecated alias of `styles.css`              |
+| `@console/react/styles.css`               | Everything (recommended, no Tailwind needed)  |
+| `@console/react/tokens.css`               | Tokens only, no component styles or utilities |
+| `@console/react/themes/light.css`         | Light-mode token values                       |
+| `@console/react/themes/dark.css`          | Dark-mode token values                        |
+| `@console/react/styles/tailwind`          | Raw Tailwind v4 entry (no preflight)          |
+| `@console/react/styles/standalone`        | Deprecated alias of `styles.css`              |
 
 All files are present in `dist/styles/` in the published package.
 
@@ -90,7 +90,7 @@ The legacy `data-mode="dark"` attribute is still supported.
 
 ### Applying the application surface
 
-The library never resets `html` or `body`. To get the ZenthCloud canvas,
+The library never resets `html` or `body`. To get the Console canvas,
 foreground color and typography, opt in with the root class:
 
 ```tsx
@@ -154,7 +154,7 @@ Sizing and motion:
 
 ```tsx
 // app/layout.tsx
-import "@zenthcloud/react/styles.css";
+import "@console/react/styles.css";
 
 export default function RootLayout({
   children,
@@ -176,7 +176,7 @@ are styled by the same stylesheet, including dark mode.
 
 ```tsx
 // src/main.tsx
-import "@zenthcloud/react/styles.css";
+import "@console/react/styles.css";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 
@@ -190,8 +190,8 @@ tokens (to reuse `bg-zenth-*` utilities in app code), import the raw entry
 before `tailwindcss`:
 
 ```css
-@source "../node_modules/@zenthcloud/react/dist/**/*.{js,jsx,ts,tsx}";
-@import "@zenthcloud/react/styles/tailwind";
+@source "../node_modules/@console/react/dist/**/*.{js,jsx,ts,tsx}";
+@import "@console/react/styles/tailwind";
 @import "tailwindcss";
 ```
 
@@ -207,8 +207,8 @@ This is optional. `styles.css` is enough for every component.
 | `text-kumo-subtle`              | `text-zenth-subtle`                |
 | `[data-kumo-component]`         | `[data-zenth-component]`           |
 | `data-mode="dark"`              | `data-zenth-mode="dark"` (supported) |
-| `@zenthcloud/kumo/styles`       | `@zenthcloud/react/styles.css`     |
-| `@zenthcloud/kumo/styles/standalone` | `@zenthcloud/react/styles.css` |
+| `@console/kumo/styles`       | `@console/react/styles.css`     |
+| `@console/kumo/styles/standalone` | `@console/react/styles.css` |
 
 Compatibility is intentional and temporary:
 

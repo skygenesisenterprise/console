@@ -3,28 +3,28 @@ import {
 	isExternalJobsEnabled,
 	removeScheduleJob,
 	scheduleJob,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
-import { deployments } from "@zenthcloud/server/db/schema/deployment";
+} from "@console/server";
+import { db } from "@console/server/db";
+import { deployments } from "@console/server/db/schema/deployment";
 import {
 	createScheduleSchema,
 	schedules,
 	updateScheduleSchema,
-} from "@zenthcloud/server/db/schema/schedule";
-import { runCommand } from "@zenthcloud/server/index";
+} from "@console/server/db/schema/schedule";
+import { runCommand } from "@console/server/index";
 import {
 	checkPermission,
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
-} from "@zenthcloud/server/services/permission";
+} from "@console/server/services/permission";
 import {
 	assertHostScheduleAccess,
 	createSchedule,
 	deleteSchedule,
 	findScheduleById,
 	updateSchedule,
-} from "@zenthcloud/server/services/schedule";
-import { findServerById } from "@zenthcloud/server/services/server";
+} from "@console/server/services/schedule";
+import { findServerById } from "@console/server/services/server";
 import { TRPCError } from "@trpc/server";
 import { asc, desc, eq } from "drizzle-orm";
 import { z } from "zod";
@@ -64,7 +64,7 @@ export const scheduleRouter = createTRPCRouter({
 			}
 			const newSchedule = await createSchedule({
 				...input,
-				...(input.scheduleType === "zenthcloud-server" && {
+				...(input.scheduleType === "console-server" && {
 					organizationId: ctx.session.activeOrganizationId,
 				}),
 			});
@@ -213,7 +213,7 @@ export const scheduleRouter = createTRPCRouter({
 					"application",
 					"compose",
 					"server",
-					"zenthcloud-server",
+					"console-server",
 				]),
 			}),
 		)
@@ -240,7 +240,7 @@ export const scheduleRouter = createTRPCRouter({
 					}
 				}
 
-				if (input.scheduleType === "zenthcloud-server") {
+				if (input.scheduleType === "console-server") {
 					const member = await findMemberByUserId(
 						ctx.user.id,
 						ctx.session.activeOrganizationId,
@@ -257,7 +257,7 @@ export const scheduleRouter = createTRPCRouter({
 				application: eq(schedules.applicationId, input.id),
 				compose: eq(schedules.composeId, input.id),
 				server: eq(schedules.serverId, input.id),
-				"zenthcloud-server": eq(
+				"console-server": eq(
 					schedules.organizationId,
 					ctx.session.activeOrganizationId,
 				),

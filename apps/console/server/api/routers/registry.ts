@@ -9,8 +9,8 @@ import {
 	registryProviderDescriptors,
 	removeRegistry,
 	updateRegistry,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
+} from "@console/server";
+import { db } from "@console/server/db";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { audit } from "@/server/api/utils/audit";

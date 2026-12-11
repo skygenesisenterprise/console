@@ -82,7 +82,7 @@ When Kumo releases breaking changes to token names, use this command
 to get the rename map for updating your codebase.
 
 USAGE:
-  npx @zenthcloud/kumo migrate [options]
+  npx @console/kumo migrate [options]
 
 OPTIONS:
   --json         Output machine-readable JSON (default)
@@ -92,16 +92,16 @@ OPTIONS:
 
 EXAMPLES:
   # Check if there are pending migrations
-  npx @zenthcloud/kumo migrate
+  npx @console/kumo migrate
 
   # Get class-level mapping for sed/find-replace
-  npx @zenthcloud/kumo migrate --classes
+  npx @console/kumo migrate --classes
 
   # Get JSON for custom codemod
-  npx @zenthcloud/kumo migrate --json > rename-map.json
+  npx @console/kumo migrate --json > rename-map.json
 
 USING WITH sed:
-  npx @zenthcloud/kumo migrate --classes | grep "^bg-\\|^text-" | \\
+  npx @console/kumo migrate --classes | grep "^bg-\\|^text-" | \\
     while IFS= read -r line; do
       old=$(echo "$line" | awk '{print $1}')
       new=$(echo "$line" | awk '{print $3}')

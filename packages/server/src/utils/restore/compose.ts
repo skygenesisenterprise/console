@@ -1,6 +1,6 @@
-import type { apiRestoreBackup } from "@zenthcloud/server/db/schema";
-import type { Compose } from "@zenthcloud/server/services/compose";
-import type { Destination } from "@zenthcloud/server/services/destination";
+import type { apiRestoreBackup } from "@console/server/db/schema";
+import type { Compose } from "@console/server/services/compose";
+import type { Destination } from "@console/server/services/destination";
 import { quote } from "shell-quote";
 import type { z } from "zod";
 import { getS3Credentials } from "../backups/utils";

@@ -3,27 +3,27 @@
 
 import { OPERATION, type Tool, encodePath } from "../../_/tool.js";
 import {
-  zenthcloud$$pipelines_ConnectionSchema,
-  zenthcloud$$pipelines_FieldType,
-  zenthcloud$$pipelines_JsonFormat,
-  zenthcloud$$pipelines_ListField,
-  zenthcloud$$pipelines_ParquetFormat,
-  zenthcloud$$pipelines_SourceField,
-  zenthcloud$$pipelines_StructField,
-  zenthcloud$$pipelines_TimestampField,
+  console$$pipelines_ConnectionSchema,
+  console$$pipelines_FieldType,
+  console$$pipelines_JsonFormat,
+  console$$pipelines_ListField,
+  console$$pipelines_ParquetFormat,
+  console$$pipelines_SourceField,
+  console$$pipelines_StructField,
+  console$$pipelines_TimestampField,
 } from "../outputs.js";
 import {
-  zenthcloud$$pipelines_ConnectionSchema as zenthcloud$$pipelines_ConnectionSchema$,
-  zenthcloud$$pipelines_FieldType as zenthcloud$$pipelines_FieldType$,
-  zenthcloud$$pipelines_JsonFormat as zenthcloud$$pipelines_JsonFormat$,
-  zenthcloud$$pipelines_ListField as zenthcloud$$pipelines_ListField$,
-  zenthcloud$$pipelines_ParquetFormat as zenthcloud$$pipelines_ParquetFormat$,
-  zenthcloud$$pipelines_SourceField as zenthcloud$$pipelines_SourceField$,
-  zenthcloud$$pipelines_StructField as zenthcloud$$pipelines_StructField$,
-  zenthcloud$$pipelines_TimestampField as zenthcloud$$pipelines_TimestampField$,
+  console$$pipelines_ConnectionSchema as console$$pipelines_ConnectionSchema$,
+  console$$pipelines_FieldType as console$$pipelines_FieldType$,
+  console$$pipelines_JsonFormat as console$$pipelines_JsonFormat$,
+  console$$pipelines_ListField as console$$pipelines_ListField$,
+  console$$pipelines_ParquetFormat as console$$pipelines_ParquetFormat$,
+  console$$pipelines_SourceField as console$$pipelines_SourceField$,
+  console$$pipelines_StructField as console$$pipelines_StructField$,
+  console$$pipelines_TimestampField as console$$pipelines_TimestampField$,
 } from "../schemas.js";
-import { zenthcloud$$pipelines_Format } from "./outputs.js";
-import { zenthcloud$$pipelines_Format as zenthcloud$$pipelines_Format$ } from "./schemas.js";
+import { console$$pipelines_Format } from "./outputs.js";
+import { console$$pipelines_Format as console$$pipelines_Format$ } from "./schemas.js";
 
 /**
  * The tools of `pipelines.streams`.
@@ -39,7 +39,7 @@ export const tools: readonly Tool[] = [
         "body": {
           "properties": {
             "format": {
-              "$ref": "#/$defs/zenthcloud-pipelines_Format",
+              "$ref": "#/$defs/console-pipelines_Format",
               "description": "Defines the data format of the events."
             },
             "http": {
@@ -81,7 +81,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "schema": {
-              "$ref": "#/$defs/zenthcloud-pipelines_ConnectionSchema",
+              "$ref": "#/$defs/console-pipelines_ConnectionSchema",
               "description": "Defines the schema of the events in the data stream."
             },
             "worker_binding": {
@@ -124,15 +124,15 @@ export const tools: readonly Tool[] = [
       ],
       additionalProperties: false,
       $defs: {
-        "zenthcloud-pipelines_ConnectionSchema": zenthcloud$$pipelines_ConnectionSchema$,
-        "zenthcloud-pipelines_FieldType": zenthcloud$$pipelines_FieldType$,
-        "zenthcloud-pipelines_Format": zenthcloud$$pipelines_Format$,
-        "zenthcloud-pipelines_JsonFormat": zenthcloud$$pipelines_JsonFormat$,
-        "zenthcloud-pipelines_ListField": zenthcloud$$pipelines_ListField$,
-        "zenthcloud-pipelines_ParquetFormat": zenthcloud$$pipelines_ParquetFormat$,
-        "zenthcloud-pipelines_SourceField": zenthcloud$$pipelines_SourceField$,
-        "zenthcloud-pipelines_StructField": zenthcloud$$pipelines_StructField$,
-        "zenthcloud-pipelines_TimestampField": zenthcloud$$pipelines_TimestampField$,
+        "console-pipelines_ConnectionSchema": console$$pipelines_ConnectionSchema$,
+        "console-pipelines_FieldType": console$$pipelines_FieldType$,
+        "console-pipelines_Format": console$$pipelines_Format$,
+        "console-pipelines_JsonFormat": console$$pipelines_JsonFormat$,
+        "console-pipelines_ListField": console$$pipelines_ListField$,
+        "console-pipelines_ParquetFormat": console$$pipelines_ParquetFormat$,
+        "console-pipelines_SourceField": console$$pipelines_SourceField$,
+        "console-pipelines_StructField": console$$pipelines_StructField$,
+        "console-pipelines_TimestampField": console$$pipelines_TimestampField$,
       },
     },
     outputSchema: {
@@ -147,7 +147,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "format": {
-              "$ref": "#/$defs/zenthcloud-pipelines_Format"
+              "$ref": "#/$defs/console-pipelines_Format"
             },
             "http": {
               "properties": {
@@ -187,7 +187,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "schema": {
-              "$ref": "#/$defs/zenthcloud-pipelines_ConnectionSchema"
+              "$ref": "#/$defs/console-pipelines_ConnectionSchema"
             },
             "version": {
               "type": "integer"
@@ -225,15 +225,15 @@ export const tools: readonly Tool[] = [
       ],
       "type": "object",
       $defs: {
-        "zenthcloud-pipelines_ConnectionSchema": zenthcloud$$pipelines_ConnectionSchema,
-        "zenthcloud-pipelines_FieldType": zenthcloud$$pipelines_FieldType,
-        "zenthcloud-pipelines_Format": zenthcloud$$pipelines_Format,
-        "zenthcloud-pipelines_JsonFormat": zenthcloud$$pipelines_JsonFormat,
-        "zenthcloud-pipelines_ListField": zenthcloud$$pipelines_ListField,
-        "zenthcloud-pipelines_ParquetFormat": zenthcloud$$pipelines_ParquetFormat,
-        "zenthcloud-pipelines_SourceField": zenthcloud$$pipelines_SourceField,
-        "zenthcloud-pipelines_StructField": zenthcloud$$pipelines_StructField,
-        "zenthcloud-pipelines_TimestampField": zenthcloud$$pipelines_TimestampField,
+        "console-pipelines_ConnectionSchema": console$$pipelines_ConnectionSchema,
+        "console-pipelines_FieldType": console$$pipelines_FieldType,
+        "console-pipelines_Format": console$$pipelines_Format,
+        "console-pipelines_JsonFormat": console$$pipelines_JsonFormat,
+        "console-pipelines_ListField": console$$pipelines_ListField,
+        "console-pipelines_ParquetFormat": console$$pipelines_ParquetFormat,
+        "console-pipelines_SourceField": console$$pipelines_SourceField,
+        "console-pipelines_StructField": console$$pipelines_StructField,
+        "console-pipelines_TimestampField": console$$pipelines_TimestampField,
       },
     },
     annotations: {
@@ -273,7 +273,7 @@ export const tools: readonly Tool[] = [
                     "type": "string"
                   },
                   "format": {
-                    "$ref": "#/$defs/zenthcloud-pipelines_Format"
+                    "$ref": "#/$defs/console-pipelines_Format"
                   },
                   "http": {
                     "properties": {
@@ -313,7 +313,7 @@ export const tools: readonly Tool[] = [
                     "type": "string"
                   },
                   "schema": {
-                    "$ref": "#/$defs/zenthcloud-pipelines_ConnectionSchema"
+                    "$ref": "#/$defs/console-pipelines_ConnectionSchema"
                   },
                   "version": {
                     "type": "integer"
@@ -354,15 +354,15 @@ export const tools: readonly Tool[] = [
           "4XX": null
         },
         $defs: {
-          "zenthcloud-pipelines_ConnectionSchema": zenthcloud$$pipelines_ConnectionSchema,
-          "zenthcloud-pipelines_FieldType": zenthcloud$$pipelines_FieldType,
-          "zenthcloud-pipelines_Format": zenthcloud$$pipelines_Format,
-          "zenthcloud-pipelines_JsonFormat": zenthcloud$$pipelines_JsonFormat,
-          "zenthcloud-pipelines_ListField": zenthcloud$$pipelines_ListField,
-          "zenthcloud-pipelines_ParquetFormat": zenthcloud$$pipelines_ParquetFormat,
-          "zenthcloud-pipelines_SourceField": zenthcloud$$pipelines_SourceField,
-          "zenthcloud-pipelines_StructField": zenthcloud$$pipelines_StructField,
-          "zenthcloud-pipelines_TimestampField": zenthcloud$$pipelines_TimestampField,
+          "console-pipelines_ConnectionSchema": console$$pipelines_ConnectionSchema,
+          "console-pipelines_FieldType": console$$pipelines_FieldType,
+          "console-pipelines_Format": console$$pipelines_Format,
+          "console-pipelines_JsonFormat": console$$pipelines_JsonFormat,
+          "console-pipelines_ListField": console$$pipelines_ListField,
+          "console-pipelines_ParquetFormat": console$$pipelines_ParquetFormat,
+          "console-pipelines_SourceField": console$$pipelines_SourceField,
+          "console-pipelines_StructField": console$$pipelines_StructField,
+          "console-pipelines_TimestampField": console$$pipelines_TimestampField,
         },
       },
     },
@@ -497,7 +497,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "format": {
-              "$ref": "#/$defs/zenthcloud-pipelines_Format"
+              "$ref": "#/$defs/console-pipelines_Format"
             },
             "http": {
               "properties": {
@@ -537,7 +537,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "schema": {
-              "$ref": "#/$defs/zenthcloud-pipelines_ConnectionSchema"
+              "$ref": "#/$defs/console-pipelines_ConnectionSchema"
             },
             "version": {
               "type": "integer"
@@ -575,15 +575,15 @@ export const tools: readonly Tool[] = [
       ],
       "type": "object",
       $defs: {
-        "zenthcloud-pipelines_ConnectionSchema": zenthcloud$$pipelines_ConnectionSchema,
-        "zenthcloud-pipelines_FieldType": zenthcloud$$pipelines_FieldType,
-        "zenthcloud-pipelines_Format": zenthcloud$$pipelines_Format,
-        "zenthcloud-pipelines_JsonFormat": zenthcloud$$pipelines_JsonFormat,
-        "zenthcloud-pipelines_ListField": zenthcloud$$pipelines_ListField,
-        "zenthcloud-pipelines_ParquetFormat": zenthcloud$$pipelines_ParquetFormat,
-        "zenthcloud-pipelines_SourceField": zenthcloud$$pipelines_SourceField,
-        "zenthcloud-pipelines_StructField": zenthcloud$$pipelines_StructField,
-        "zenthcloud-pipelines_TimestampField": zenthcloud$$pipelines_TimestampField,
+        "console-pipelines_ConnectionSchema": console$$pipelines_ConnectionSchema,
+        "console-pipelines_FieldType": console$$pipelines_FieldType,
+        "console-pipelines_Format": console$$pipelines_Format,
+        "console-pipelines_JsonFormat": console$$pipelines_JsonFormat,
+        "console-pipelines_ListField": console$$pipelines_ListField,
+        "console-pipelines_ParquetFormat": console$$pipelines_ParquetFormat,
+        "console-pipelines_SourceField": console$$pipelines_SourceField,
+        "console-pipelines_StructField": console$$pipelines_StructField,
+        "console-pipelines_TimestampField": console$$pipelines_TimestampField,
       },
     },
     annotations: {
@@ -623,7 +623,7 @@ export const tools: readonly Tool[] = [
                     "type": "string"
                   },
                   "format": {
-                    "$ref": "#/$defs/zenthcloud-pipelines_Format"
+                    "$ref": "#/$defs/console-pipelines_Format"
                   },
                   "http": {
                     "properties": {
@@ -663,7 +663,7 @@ export const tools: readonly Tool[] = [
                     "type": "string"
                   },
                   "schema": {
-                    "$ref": "#/$defs/zenthcloud-pipelines_ConnectionSchema"
+                    "$ref": "#/$defs/console-pipelines_ConnectionSchema"
                   },
                   "version": {
                     "type": "integer"
@@ -704,15 +704,15 @@ export const tools: readonly Tool[] = [
           "4XX": null
         },
         $defs: {
-          "zenthcloud-pipelines_ConnectionSchema": zenthcloud$$pipelines_ConnectionSchema,
-          "zenthcloud-pipelines_FieldType": zenthcloud$$pipelines_FieldType,
-          "zenthcloud-pipelines_Format": zenthcloud$$pipelines_Format,
-          "zenthcloud-pipelines_JsonFormat": zenthcloud$$pipelines_JsonFormat,
-          "zenthcloud-pipelines_ListField": zenthcloud$$pipelines_ListField,
-          "zenthcloud-pipelines_ParquetFormat": zenthcloud$$pipelines_ParquetFormat,
-          "zenthcloud-pipelines_SourceField": zenthcloud$$pipelines_SourceField,
-          "zenthcloud-pipelines_StructField": zenthcloud$$pipelines_StructField,
-          "zenthcloud-pipelines_TimestampField": zenthcloud$$pipelines_TimestampField,
+          "console-pipelines_ConnectionSchema": console$$pipelines_ConnectionSchema,
+          "console-pipelines_FieldType": console$$pipelines_FieldType,
+          "console-pipelines_Format": console$$pipelines_Format,
+          "console-pipelines_JsonFormat": console$$pipelines_JsonFormat,
+          "console-pipelines_ListField": console$$pipelines_ListField,
+          "console-pipelines_ParquetFormat": console$$pipelines_ParquetFormat,
+          "console-pipelines_SourceField": console$$pipelines_SourceField,
+          "console-pipelines_StructField": console$$pipelines_StructField,
+          "console-pipelines_TimestampField": console$$pipelines_TimestampField,
         },
       },
     },
@@ -794,7 +794,7 @@ export const tools: readonly Tool[] = [
                 "type": "string"
               },
               "format": {
-                "$ref": "#/$defs/zenthcloud-pipelines_Format"
+                "$ref": "#/$defs/console-pipelines_Format"
               },
               "http": {
                 "properties": {
@@ -834,7 +834,7 @@ export const tools: readonly Tool[] = [
                 "type": "string"
               },
               "schema": {
-                "$ref": "#/$defs/zenthcloud-pipelines_ConnectionSchema"
+                "$ref": "#/$defs/console-pipelines_ConnectionSchema"
               },
               "version": {
                 "type": "integer"
@@ -898,15 +898,15 @@ export const tools: readonly Tool[] = [
       ],
       "type": "object",
       $defs: {
-        "zenthcloud-pipelines_ConnectionSchema": zenthcloud$$pipelines_ConnectionSchema,
-        "zenthcloud-pipelines_FieldType": zenthcloud$$pipelines_FieldType,
-        "zenthcloud-pipelines_Format": zenthcloud$$pipelines_Format,
-        "zenthcloud-pipelines_JsonFormat": zenthcloud$$pipelines_JsonFormat,
-        "zenthcloud-pipelines_ListField": zenthcloud$$pipelines_ListField,
-        "zenthcloud-pipelines_ParquetFormat": zenthcloud$$pipelines_ParquetFormat,
-        "zenthcloud-pipelines_SourceField": zenthcloud$$pipelines_SourceField,
-        "zenthcloud-pipelines_StructField": zenthcloud$$pipelines_StructField,
-        "zenthcloud-pipelines_TimestampField": zenthcloud$$pipelines_TimestampField,
+        "console-pipelines_ConnectionSchema": console$$pipelines_ConnectionSchema,
+        "console-pipelines_FieldType": console$$pipelines_FieldType,
+        "console-pipelines_Format": console$$pipelines_Format,
+        "console-pipelines_JsonFormat": console$$pipelines_JsonFormat,
+        "console-pipelines_ListField": console$$pipelines_ListField,
+        "console-pipelines_ParquetFormat": console$$pipelines_ParquetFormat,
+        "console-pipelines_SourceField": console$$pipelines_SourceField,
+        "console-pipelines_StructField": console$$pipelines_StructField,
+        "console-pipelines_TimestampField": console$$pipelines_TimestampField,
       },
     },
     annotations: {
@@ -955,7 +955,7 @@ export const tools: readonly Tool[] = [
                       "type": "string"
                     },
                     "format": {
-                      "$ref": "#/$defs/zenthcloud-pipelines_Format"
+                      "$ref": "#/$defs/console-pipelines_Format"
                     },
                     "http": {
                       "properties": {
@@ -995,7 +995,7 @@ export const tools: readonly Tool[] = [
                       "type": "string"
                     },
                     "schema": {
-                      "$ref": "#/$defs/zenthcloud-pipelines_ConnectionSchema"
+                      "$ref": "#/$defs/console-pipelines_ConnectionSchema"
                     },
                     "version": {
                       "type": "integer"
@@ -1062,15 +1062,15 @@ export const tools: readonly Tool[] = [
           "4XX": null
         },
         $defs: {
-          "zenthcloud-pipelines_ConnectionSchema": zenthcloud$$pipelines_ConnectionSchema,
-          "zenthcloud-pipelines_FieldType": zenthcloud$$pipelines_FieldType,
-          "zenthcloud-pipelines_Format": zenthcloud$$pipelines_Format,
-          "zenthcloud-pipelines_JsonFormat": zenthcloud$$pipelines_JsonFormat,
-          "zenthcloud-pipelines_ListField": zenthcloud$$pipelines_ListField,
-          "zenthcloud-pipelines_ParquetFormat": zenthcloud$$pipelines_ParquetFormat,
-          "zenthcloud-pipelines_SourceField": zenthcloud$$pipelines_SourceField,
-          "zenthcloud-pipelines_StructField": zenthcloud$$pipelines_StructField,
-          "zenthcloud-pipelines_TimestampField": zenthcloud$$pipelines_TimestampField,
+          "console-pipelines_ConnectionSchema": console$$pipelines_ConnectionSchema,
+          "console-pipelines_FieldType": console$$pipelines_FieldType,
+          "console-pipelines_Format": console$$pipelines_Format,
+          "console-pipelines_JsonFormat": console$$pipelines_JsonFormat,
+          "console-pipelines_ListField": console$$pipelines_ListField,
+          "console-pipelines_ParquetFormat": console$$pipelines_ParquetFormat,
+          "console-pipelines_SourceField": console$$pipelines_SourceField,
+          "console-pipelines_StructField": console$$pipelines_StructField,
+          "console-pipelines_TimestampField": console$$pipelines_TimestampField,
         },
       },
     },
@@ -1165,7 +1165,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "format": {
-              "$ref": "#/$defs/zenthcloud-pipelines_Format"
+              "$ref": "#/$defs/console-pipelines_Format"
             },
             "http": {
               "properties": {
@@ -1205,7 +1205,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "schema": {
-              "$ref": "#/$defs/zenthcloud-pipelines_ConnectionSchema"
+              "$ref": "#/$defs/console-pipelines_ConnectionSchema"
             },
             "version": {
               "type": "integer"
@@ -1243,15 +1243,15 @@ export const tools: readonly Tool[] = [
       ],
       "type": "object",
       $defs: {
-        "zenthcloud-pipelines_ConnectionSchema": zenthcloud$$pipelines_ConnectionSchema,
-        "zenthcloud-pipelines_FieldType": zenthcloud$$pipelines_FieldType,
-        "zenthcloud-pipelines_Format": zenthcloud$$pipelines_Format,
-        "zenthcloud-pipelines_JsonFormat": zenthcloud$$pipelines_JsonFormat,
-        "zenthcloud-pipelines_ListField": zenthcloud$$pipelines_ListField,
-        "zenthcloud-pipelines_ParquetFormat": zenthcloud$$pipelines_ParquetFormat,
-        "zenthcloud-pipelines_SourceField": zenthcloud$$pipelines_SourceField,
-        "zenthcloud-pipelines_StructField": zenthcloud$$pipelines_StructField,
-        "zenthcloud-pipelines_TimestampField": zenthcloud$$pipelines_TimestampField,
+        "console-pipelines_ConnectionSchema": console$$pipelines_ConnectionSchema,
+        "console-pipelines_FieldType": console$$pipelines_FieldType,
+        "console-pipelines_Format": console$$pipelines_Format,
+        "console-pipelines_JsonFormat": console$$pipelines_JsonFormat,
+        "console-pipelines_ListField": console$$pipelines_ListField,
+        "console-pipelines_ParquetFormat": console$$pipelines_ParquetFormat,
+        "console-pipelines_SourceField": console$$pipelines_SourceField,
+        "console-pipelines_StructField": console$$pipelines_StructField,
+        "console-pipelines_TimestampField": console$$pipelines_TimestampField,
       },
     },
     annotations: {
@@ -1288,7 +1288,7 @@ export const tools: readonly Tool[] = [
                     "type": "string"
                   },
                   "format": {
-                    "$ref": "#/$defs/zenthcloud-pipelines_Format"
+                    "$ref": "#/$defs/console-pipelines_Format"
                   },
                   "http": {
                     "properties": {
@@ -1328,7 +1328,7 @@ export const tools: readonly Tool[] = [
                     "type": "string"
                   },
                   "schema": {
-                    "$ref": "#/$defs/zenthcloud-pipelines_ConnectionSchema"
+                    "$ref": "#/$defs/console-pipelines_ConnectionSchema"
                   },
                   "version": {
                     "type": "integer"
@@ -1369,15 +1369,15 @@ export const tools: readonly Tool[] = [
           "4XX": null
         },
         $defs: {
-          "zenthcloud-pipelines_ConnectionSchema": zenthcloud$$pipelines_ConnectionSchema,
-          "zenthcloud-pipelines_FieldType": zenthcloud$$pipelines_FieldType,
-          "zenthcloud-pipelines_Format": zenthcloud$$pipelines_Format,
-          "zenthcloud-pipelines_JsonFormat": zenthcloud$$pipelines_JsonFormat,
-          "zenthcloud-pipelines_ListField": zenthcloud$$pipelines_ListField,
-          "zenthcloud-pipelines_ParquetFormat": zenthcloud$$pipelines_ParquetFormat,
-          "zenthcloud-pipelines_SourceField": zenthcloud$$pipelines_SourceField,
-          "zenthcloud-pipelines_StructField": zenthcloud$$pipelines_StructField,
-          "zenthcloud-pipelines_TimestampField": zenthcloud$$pipelines_TimestampField,
+          "console-pipelines_ConnectionSchema": console$$pipelines_ConnectionSchema,
+          "console-pipelines_FieldType": console$$pipelines_FieldType,
+          "console-pipelines_Format": console$$pipelines_Format,
+          "console-pipelines_JsonFormat": console$$pipelines_JsonFormat,
+          "console-pipelines_ListField": console$$pipelines_ListField,
+          "console-pipelines_ParquetFormat": console$$pipelines_ParquetFormat,
+          "console-pipelines_SourceField": console$$pipelines_SourceField,
+          "console-pipelines_StructField": console$$pipelines_StructField,
+          "console-pipelines_TimestampField": console$$pipelines_TimestampField,
         },
       },
     },

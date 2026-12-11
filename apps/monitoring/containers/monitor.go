@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/apps/monitoring/config"
-	"github.com/skygenesisenterprise/zenthcloud/apps/monitoring/database"
+	"github.com/skygenesisenterprise/console/apps/monitoring/config"
+	"github.com/skygenesisenterprise/console/apps/monitoring/database"
 )
 
 type ContainerMonitor struct {

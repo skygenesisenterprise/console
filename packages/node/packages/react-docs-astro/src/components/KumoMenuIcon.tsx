@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { cn } from "@zenthcloud/kumo";
+import { cn } from "@console/kumo";
 
 interface KumoMenuIconProps {
   className?: string;

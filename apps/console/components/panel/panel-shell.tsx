@@ -6,7 +6,7 @@ import {
 	CaretUpDownIcon,
 	MagnifyingGlassIcon,
 } from "@phosphor-icons/react";
-import { Button, DropdownMenu, LinkProvider, Sidebar } from "@zenthcloud/react";
+import { Button, DropdownMenu, LinkProvider, Sidebar } from "@console/react";
 import { Check, X } from "lucide-react";
 import NextLink from "next/link";
 import { useRouter } from "next/router";
@@ -91,7 +91,7 @@ function PanelFooter() {
 				</span>
 				Préférences relatives aux cookies
 			</button>
-			<span>© 2026 ZenthCloud, Inc.</span>
+			<span>© 2026 Console, Inc.</span>
 		</footer>
 	);
 }
@@ -231,10 +231,10 @@ function NavigationRow({
 }
 
 /**
- * Shell of the `/{organizationId}` panel: the ZenthCloud navigation on the
+ * Shell of the `/{organizationId}` panel: the Console navigation on the
  * left, the workspace page on the right.
  *
- * It is built on the official `@zenthcloud/react` Sidebar, so the collapse
+ * It is built on the official `@console/react` Sidebar, so the collapse
  * behaviour, mobile sheet, tooltips and tokens are the design system's, not a
  * local reimplementation. The shell only decides which destinations exist for
  * this account (permissions, licence) and renders them.

@@ -1,4 +1,4 @@
-import { shouldDeploy } from "@zenthcloud/server";
+import { shouldDeploy } from "@console/server";
 import { describe, expect, it } from "vitest";
 
 describe("shouldDeploy", () => {

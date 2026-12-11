@@ -1,4 +1,4 @@
-import { zenthcloud } from "@zenthcloud/vite-plugin";
+import { console } from "@console/vite-plugin";
 
 export default {
 	run: {
@@ -13,7 +13,7 @@ export default {
 		},
 	},
 	plugins: [
-		zenthcloud({
+		console({
 			inspectorPort: false,
 			persistState: false,
 			types: { includeRuntime: false },

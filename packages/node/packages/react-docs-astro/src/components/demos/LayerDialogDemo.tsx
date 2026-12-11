@@ -7,7 +7,7 @@ import {
   Text,
   type KumoLayerDialogSize,
   type KumoLayerDialogVerticalAlign,
-} from "@zenthcloud/kumo";
+} from "@console/kumo";
 
 function LongContent() {
   return (

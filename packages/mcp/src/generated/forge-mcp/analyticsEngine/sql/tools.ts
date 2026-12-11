@@ -22,7 +22,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account identifier.",
+              "description": "Console account identifier.",
               "type": "string"
             }
           },

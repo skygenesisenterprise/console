@@ -11,7 +11,7 @@ import type {
 	CommunityContributionKind,
 	CommunityEventType,
 	CommunityHealthProfile,
-} from "@zenthcloud/server/db/schema";
+} from "@console/server/db/schema";
 
 /* -------------------------------------------------------------------------- */
 /* Attention rules                                                            */

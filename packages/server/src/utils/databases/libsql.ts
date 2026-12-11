@@ -1,4 +1,4 @@
-import type { InferResultType } from "@zenthcloud/server/types/with";
+import type { InferResultType } from "@console/server/types/with";
 import type { CreateServiceOptions, PortConfig } from "dockerode";
 import { resolveServiceNetworks } from "../../services/network";
 import {

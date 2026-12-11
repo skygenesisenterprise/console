@@ -1,5 +1,5 @@
-import type { Domain } from "@zenthcloud/server";
-import { createDomainLabels } from "@zenthcloud/server";
+import type { Domain } from "@console/server";
+import { createDomainLabels } from "@console/server";
 import { describe, expect, it } from "vitest";
 
 describe("createDomainLabels", () => {

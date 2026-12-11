@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Button, DropdownMenu } from "@zenthcloud/kumo";
+import { Button, DropdownMenu } from "@console/kumo";
 import { DesktopIcon, MoonIcon, SunIcon } from "@phosphor-icons/react";
 
 type ThemePreference = "light" | "dark" | "system";
