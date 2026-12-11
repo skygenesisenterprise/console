@@ -48,7 +48,7 @@ catalog:
   vitest: '5.1.0'
   '@vitest/browser-playwright': '5.1.0'
   '@vitest/ui': '5.1.0'
-  wrangler: '4.159.0'
+  wrangler: '4.171.1'
 
 allowBuilds:
   '@parcel/watcher': set this to true or false
