@@ -4,7 +4,7 @@ import { TRPCError } from "@trpc/server";
 import type Dockerode from "dockerode";
 import { and, eq, inArray, isNull } from "drizzle-orm";
 import type { z } from "zod";
-import { IS_CLOUD } from "../constants";
+
 import type { ApplicationNested } from "../utils/builders";
 import { getRemoteDocker } from "../utils/servers/remote-docker";
 
@@ -155,12 +155,7 @@ export const findNetworksToSync = async (
 	organizationId: string,
 	serverId: string | null,
 ) => {
-	if (IS_CLOUD && !serverId) {
-		throw new TRPCError({
-			code: "BAD_REQUEST",
-			message: "Server is required",
-		});
-	}
+	
 
 	const docker = await getRemoteDocker(serverId);
 	let dockerNetworks: DockerNetworkInfo[] = [];
@@ -226,12 +221,7 @@ export const importDockerNetworks = async (
 	serverId: string | null,
 	names: string[],
 ) => {
-	if (IS_CLOUD && !serverId) {
-		throw new TRPCError({
-			code: "BAD_REQUEST",
-			message: "Server is required",
-		});
-	}
+	
 
 	const docker = await getRemoteDocker(serverId);
 	const existing = await findNetworksByServer(organizationId, serverId);
@@ -333,14 +323,7 @@ export const createNetwork = async (
 	input: z.infer<typeof apiCreateNetwork>,
 	organizationId: string,
 ) => {
-	if (IS_CLOUD) {
-		if (!input.serverId) {
-			throw new TRPCError({
-				code: "BAD_REQUEST",
-				message: "Server is required",
-			});
-		}
-	}
+	
 
 	const created = await db.transaction(async (tx) => {
 		const [row] = await tx

@@ -193,22 +193,6 @@ export const updateApplicationStatus = async (
 	return application;
 };
 
-/**
- * Console Cloud: assign and provision the generated *.console.app hostname
- * once a deployment is live. Imported lazily because `cloud-domain` imports
- * this module; the cycle stays safe, and domain provisioning must never turn a
- * successful deployment into a failure (the ledger records the error instead).
- */
-const ensureCloudDomainAfterDeploy = async (applicationId: string) => {
-	const { ensureCloudDomainForApplication } = await import("./cloud-domain");
-	await ensureCloudDomainForApplication(applicationId).catch((error) => {
-		console.error(
-			"Cloud domain provisioning failed:",
-			redactSecrets(error instanceof Error ? error.message : String(error)),
-		);
-	});
-};
-
 export const deployApplication = async ({
 	applicationId,
 	titleLog = "Manual deployment",
@@ -287,7 +271,6 @@ export const deployApplication = async ({
 		await mechanizeDockerContainer(application);
 		await updateDeploymentStatus(deployment.deploymentId, "done");
 		await updateApplicationStatus(applicationId, "done");
-		await ensureCloudDomainAfterDeploy(applicationId);
 
 		await sendBuildSuccessNotifications({
 			projectName: application.environment.project.name,
@@ -379,7 +362,6 @@ export const rebuildApplication = async ({
 		await mechanizeDockerContainer(application);
 		await updateDeploymentStatus(deployment.deploymentId, "done");
 		await updateApplicationStatus(applicationId, "done");
-		await ensureCloudDomainAfterDeploy(applicationId);
 
 		await sendBuildSuccessNotifications({
 			projectName: application.environment.project.name,

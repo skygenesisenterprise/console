@@ -2,53 +2,21 @@ import fs from "node:fs";
 import path from "node:path";
 import Docker from "dockerode";
 
-export const IS_CLOUD = process.env.IS_CLOUD === "true";
-
 /**
- * Legacy flavour hint. Kept for compatibility during the migration to the
- * capability model (issue #75 §12); it is never the sole basis for unlocking a
- * protected product.
+ * The project has exactly two runtime modes: development and production.
+ * There is no product/edition dimension (no self/cloud/console).
  */
-export const CONSOLE_FLAVOR = process.env.CONSOLE_FLAVOR;
+export const IS_PRODUCTION = process.env.NODE_ENV === "production";
 
 /**
- * Product the instance was launched as (`self`, `cloud` or `console`).
+ * Whether scheduling (backups, volume backups, cron jobs, docker cleanup) is
+ * delegated to the external BullMQ-backed jobs service.
  *
- * This is the launcher's explicit declaration and takes precedence over the
- * legacy `CONSOLE_FLAVOR` / `IS_CLOUD` hints. It is *not* an authorization: a
- * protected product still fails closed without a signed entitlement. It answers
- * "which surface was started", which is what the console/cloud UI needs even
- * when a persisted instance identity was minted for another product.
+ * Enabled when `JOBS_URL` is set (the Docker Compose stack ships a `schedules`
+ * service); without it, scheduling runs in-process via node-schedule.
  */
-export const CONSOLE_PRODUCT = process.env.CONSOLE_PRODUCT;
-
-/**
- * Public key Console signs cloud/console entitlements with. Only the public half
- * ships here; the signing key is kept offline. Empty by default so a protected
- * product fails closed until a real key is configured.
- */
-export const CONSOLE_ENTITLEMENT_PUBLIC_KEY =
-	process.env.CONSOLE_ENTITLEMENT_PUBLIC_KEY ?? "";
-
-/** Optional path to the entitlement public key, for file-based deployments. */
-export const CONSOLE_ENTITLEMENT_PUBLIC_KEY_FILE =
-	process.env.CONSOLE_ENTITLEMENT_PUBLIC_KEY_FILE;
-
-/**
- * Development-only escape hatch for protected products (cloud/console).
- *
- * Local development must be able to boot a protected product without a real
- * Console-signed entitlement, which is only minted by Console's authority. It is
- * never a security downgrade: the check is ignored whenever NODE_ENV=production,
- * so a leaked environment variable can never unlock a protected product on a
- * real host. Opt in explicitly with CONSOLE_ALLOW_UNLICENSED_DEV=1; the dev
- * Compose service sets it automatically.
- */
-export const allowUnlicensedDevInstance = (): boolean =>
-	process.env.NODE_ENV !== "production" &&
-	["1", "true", "yes"].includes(
-		(process.env.CONSOLE_ALLOW_UNLICENSED_DEV ?? "").toLowerCase(),
-	);
+export const isExternalJobsEnabled = (): boolean =>
+	Boolean(process.env.JOBS_URL);
 
 /**
  * Image used to run managed Tor Onion Services. Kept in one place so a

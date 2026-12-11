@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { IS_CLOUD, CONSOLE_TOR_IMAGE } from "@console/server/constants";
+import { CONSOLE_TOR_IMAGE } from "@console/server/constants";
 import { db } from "@console/server/db";
 import {
 	type apiCreateOnionService,
@@ -59,7 +59,7 @@ import { findComposeById } from "./compose";
  * exactly the rights of a normal Compose service, and the target service is
  * never published on a host port.
  *
- * Managed Onion Services stay opt-in on hosted Cloud: `IS_CLOUD` refuses them
+ * Managed Onion Services stay opt-in on hosted Cloud: `false` refuses them
  * unless the operator deliberately sets `CONSOLE_ALLOW_CLOUD_ONION_SERVICES`.
  */
 
@@ -80,13 +80,7 @@ const cloudOnionServicesOptIn = () =>
  * feature fails closed there instead of shipping by default.
  */
 export const assertManagedOnionServicesEnabled = () => {
-	if (IS_CLOUD && !cloudOnionServicesOptIn()) {
-		throw new TRPCError({
-			code: "FORBIDDEN",
-			message:
-				"Managed Tor Onion Services are disabled on Console Cloud. Enable them deliberately with CONSOLE_ALLOW_CLOUD_ONION_SERVICES after a security review.",
-		});
-	}
+	
 };
 
 const assertComposeSupportsOnionServices = (compose: OnionCompose) => {

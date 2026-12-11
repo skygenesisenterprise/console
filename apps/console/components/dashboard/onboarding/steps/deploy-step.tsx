@@ -34,7 +34,6 @@ export const DeployStep = ({ environmentId, onNext, plainTitle }: Props) => {
 	const titleClassName = plainTitle
 		? "text-xl font-semibold tracking-tight"
 		: `${displayFont.className} text-4xl sm:text-5xl leading-[1.05] tracking-tight`;
-	const { data: isCloud = true } = api.settings.isCloud.useQuery();
 	const { data: webServerSettings } =
 		api.settings.getWebServerSettings.useQuery();
 	const { data: servers } = api.server.withSSHKey.useQuery();
@@ -44,7 +43,8 @@ export const DeployStep = ({ environmentId, onNext, plainTitle }: Props) => {
 	// Development bypass: never block the onboarding deploy in dev.
 	const requiresServer =
 		process.env.NODE_ENV !== "development" &&
-		(isCloud || (!!webServerSettings?.remoteServersOnly && !!serverId));
+		!!webServerSettings?.remoteServersOnly &&
+		!!serverId;
 
 	const [deploying, setDeploying] = useState<Deploying | null>(null);
 	const [starting, setStarting] = useState<string | null>(null);

@@ -126,7 +126,6 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 			enabled: open,
 		},
 	);
-	const { data: isCloud } = api.settings.isCloud.useQuery();
 	const { data: webServerSettings } =
 		api.settings.getWebServerSettings.useQuery();
 	const { data: servers } = api.server.withSSHKey.useQuery();
@@ -138,8 +137,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 	// never blocked by a missing remote server (inlined by Next.js).
 	const isDev = process.env.NODE_ENV === "development";
 	const showLocalOption =
-		isDev ||
-		(!isCloud && (!webServerSettings?.remoteServersOnly || !hasServersEarly));
+		isDev || !webServerSettings?.remoteServersOnly || !hasServersEarly;
 	const requiresServer = !showLocalOption;
 	const { data: tags, isPending: isLoadingTags } = api.compose.getTags.useQuery(
 		{ baseUrl: customBaseUrl },

@@ -1,8 +1,4 @@
-import {
-	getAccessibleServerIds,
-	IS_CLOUD,
-	transferService,
-} from "@console/server";
+import { getAccessibleServerIds, transferService } from "@console/server";
 import { checkServicePermissionAndAccess } from "@console/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
@@ -33,13 +29,7 @@ export const transferRouter = createTRPCRouter({
 						message: "You don't have access to the target server",
 					});
 				}
-			} else if (IS_CLOUD) {
-				throw new TRPCError({
-					code: "BAD_REQUEST",
-					message: "The Console server is not available as a target",
-				});
-			}
-
+			} else {
 			const queue: string[] = [];
 			let done = false;
 			const log = (line: string) => queue.push(line);
@@ -82,6 +72,7 @@ export const transferRouter = createTRPCRouter({
 				if (signal?.aborted) {
 					return;
 				}
+			}
 			}
 		}),
 });

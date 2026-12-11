@@ -1,26 +1,28 @@
+# pnpm workspace layout, mirrored from the actual repository tree.
+#
+# Workspace members:
+#   apps/*                       – api, console, schedules (apps/monitoring is a Go module)
+#   packages/*                   – server, status, trpc-openapi, discord-framework
+#   packages/node/packages/*     – @console/react packages consumed by apps/console
+#   packages/server/src/emails   – @console/emails build workspace
+#   bot                          – Discord bot
+#   docs                         – documentation site
+#
+# Vendored upstream trees keep their own install workflow and are excluded:
+#   packages/cli  – vendored CLI sources
+#   packages/mcp  – MCP server with its own wrangler/vitest setup
+#   packages/node – meta package that would duplicate the @console/react name
 packages:
   - apps/*
   - packages/*
-  - '!packages/node'
-  - '!packages/agents'
-  - '!packages/vinext'
-  - '!packages/workers-sdk'
-  - '!packages/capnweb'
-  - '!packages/capnweb/packages/*'
-  - '!packages/cli'
-  - '!packages/cli/packages/*'
-  - '!packages/mcp'
-  - '!packages/workerd'
-  - '!packages/workerd/npm/*'
-  - '!packages/node/packages/react-screenshot-worker'
-  - '!packages/workers-rs'
-  - packages/capnweb/packages/*
-  - packages/cli/packages/*
-  - packages/node/packages/*
-  - packages/workerd/npm/*
+  - bot
+  - docs
   - packages/server/src/emails
-  - web
-  - web/apps/*
+  - packages/node/packages/*
+  - '!packages/node'
+  - '!packages/cli'
+  - '!packages/mcp'
+  - '!packages/node/packages/react-screenshot-worker'
 
 linkWorkspacePackages: true
 preferWorkspacePackages: true
@@ -51,7 +53,7 @@ catalog:
   wrangler: '4.159.0'
 
 allowBuilds:
-  '@parcel/watcher': set this to true or false
+  '@parcel/watcher': true
   '@scarf/scarf': true
   '@tree-sitter-grammars/tree-sitter-yaml': true
   '@vscode/vsce-sign': true
@@ -63,33 +65,13 @@ allowBuilds:
   esbuild: true
   free-email-domains: true
   msgpackr-extract: true
-  msw: set this to true or false
   node-pty: true
   protobufjs: true
   sharp: true
   ssh2: true
   tree-sitter: true
   tree-sitter-json: true
-  workerd: set this to true or false
-
-onlyBuiltDependencies:
-  - '@scarf/scarf'
-  - '@tree-sitter-grammars/tree-sitter-yaml'
-  - '@vscode/vsce-sign'
-  - bcrypt
-  - core-js
-  - core-js-pure
-  - cpu-features
-  - electron-winstaller
-  - esbuild
-  - free-email-domains
-  - msgpackr-extract
-  - node-pty
-  - protobufjs
-  - sharp
-  - ssh2
-  - tree-sitter
-  - tree-sitter-json
+  workerd: true
 
 overrides:
   '@better-fetch/fetch': 1.3.1
@@ -101,21 +83,17 @@ overrides:
   react: 19.2.7
   react-dom: 19.2.7
   tar: '>=7.5.19 <8.0.0'
+  # The packages below declare optional peers that this workspace does not
+  # install (Prisma, Drizzle Kit, TypeScript). Removing the peer declarations
+  # replaces the deprecated `peerDependencyRules.ignoreMissing` setting.
+  'prisma:peer': '-'
+  '@prisma/client:peer': '-'
+  '@prisma/engines:peer': '-'
+  '@electric-sql/pglite:peer': '-'
+  'typescript:peer': '-'
+  'drizzle-kit:peer': '-'
 
-peerDependencyRules:
-  ignoreMissing:
-    - prisma
-    - '@prisma/client'
-    - '@prisma/engines'
-    - '@electric-sql/pglite'
-    - typescript
-    - drizzle-kit
 minimumReleaseAgeExclude:
-  - '@console/workerd-darwin-64@1.20261109.1'
-  - '@console/workerd-darwin-arm64@1.20261109.1'
-  - '@console/workerd-linux-64@1.20261109.1'
-  - '@console/workerd-linux-arm64@1.20261109.1'
-  - '@console/workerd-windows-64@1.20261109.1'
   - '@oxlint/plugins@1.93.0'
   - '@rolldown/binding-android-arm-eabi@1.2.18'
   - '@rolldown/binding-android-arm64@1.2.18'
@@ -147,3 +125,18 @@ minimumReleaseAgeExclude:
   - vite@8.3.7
   - workerd@1.20261109.1
   - wrangler@4.159.0
+
+permissions:
+  '@trpc/client':
+    skills: [client-setup, links, superjson]
+  '@trpc/next':
+    skills: [nextjs-app-router, nextjs-pages-router]
+  '@trpc/server':
+    skills: [adapter-aws-lambda, adapter-express, adapter-fastify, adapter-fetch, adapter-standalone, auth, caching, error-handling, middlewares, non-json-content-types, server-setup, server-side-calls, service-oriented-architecture, subscriptions, trpc-router, validators]
+  ai:
+    skills: true
+  dotenv:
+    skills: [dotenv, dotenvx]
+skills:
+  dirs:
+    - .agents/skills

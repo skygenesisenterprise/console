@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { execAsync, isManagedCloud, paths } from "@console/server";
+import { execAsync, paths } from "@console/server";
 
 /**
  * Validates that the container ID matches Docker's expected format.
@@ -106,9 +106,7 @@ export const parseResizeMessage = (data: string) => {
 };
 
 export const getShell = () => {
-	if (isManagedCloud()) {
-		return "NO_AVAILABLE";
-	}
+	
 	switch (os.platform()) {
 		case "win32":
 			return "powershell.exe";

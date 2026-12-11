@@ -1,14 +1,4 @@
-import {
-	findServerById,
-	getAccessibleServerIds,
-	getAllContainerStats,
-	getApplicationInfo,
-	getNodeApplications,
-	getNodeInfo,
-	getRemoteDocker,
-	getSwarmNodes,
-	IS_CLOUD,
-} from "@console/server";
+import { findServerById, getAccessibleServerIds, getAllContainerStats, getApplicationInfo, getNodeApplications, getNodeInfo, getRemoteDocker, getSwarmNodes } from "@console/server";
 import { TRPCError } from "@trpc/server";
 import type Dockerode from "dockerode";
 import { z } from "zod";
@@ -42,13 +32,7 @@ export const swarmRouter = createTRPCRouter({
 						message: "This server has no Docker SSH connection configured.",
 					});
 				}
-			} else if (IS_CLOUD) {
-				throw new TRPCError({
-					code: "BAD_REQUEST",
-					message: "Select a server to inspect its Swarm cluster.",
-				});
-			}
-
+			} else {
 			const docker = await getRemoteDocker(input.serverId);
 			const [info, version] = await Promise.all([
 				docker.info(),
@@ -233,6 +217,7 @@ export const swarmRouter = createTRPCRouter({
 				tasks,
 				controlPlaneAvailable: true,
 			};
+			}
 		}),
 
 	getNodes: withPermission("docker", "read")

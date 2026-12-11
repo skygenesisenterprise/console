@@ -1,39 +1,4 @@
-import {
-	createApplication,
-	createBackup,
-	createCompose,
-	createDomain,
-	createLibsql,
-	createMariadb,
-	createMongo,
-	createMount,
-	createMysql,
-	createPort,
-	createPostgres,
-	createPreviewDeployment,
-	createProject,
-	createRedirect,
-	createRedis,
-	createSecurity,
-	deleteProject,
-	findApplicationById,
-	findComposeById,
-	findEnvironmentById,
-	findLibsqlById,
-	findMariadbById,
-	findMongoById,
-	findMySqlById,
-	findPostgresById,
-	findProjectById,
-	findProjectQuota,
-	findRedisById,
-	findUserById,
-	getProjectQuotaUsage,
-	hasResourceLimitChange,
-	isManagedCloud,
-	updateProjectById,
-	updateUser,
-} from "@console/server";
+import { createApplication, createBackup, createCompose, createDomain, createLibsql, createMariadb, createMongo, createMount, createMysql, createPort, createPostgres, createPreviewDeployment, createProject, createRedirect, createRedis, createSecurity, deleteProject, findApplicationById, findComposeById, findEnvironmentById, findLibsqlById, findMariadbById, findMongoById, findMySqlById, findPostgresById, findProjectById, findProjectQuota, findRedisById, findUserById, getProjectQuotaUsage, hasResourceLimitChange, updateProjectById, updateUser } from "@console/server";
 import { db } from "@console/server/db";
 import {
 	addNewEnvironment,
@@ -70,15 +35,6 @@ import {
 	projects,
 	redis,
 } from "@/server/db/schema";
-import { getBillingStatus } from "@/server/utils/billing";
-
-/**
- * The Console runs on the same managed stack as Cloud (`IS_CLOUD` is true for
- * both), but as the operator surface it behaves like self-hosted: no workspace
- * billing, no license-driven server quota, no onboarding redirect. Only Cloud
- * is subject to the billing gates below.
- */
-const IS_BILLING_GATED = isManagedCloud();
 
 export const projectRouter = createTRPCRouter({
 	create: protectedProcedure
@@ -86,19 +42,6 @@ export const projectRouter = createTRPCRouter({
 		.mutation(async ({ ctx, input }) => {
 			try {
 				await checkProjectAccess(ctx, "create");
-
-				// Mode management: self-hosted and console (operator surface)
-				// always have full access. Only managed Cloud requires an
-				// active subscription (servers quota) to create projects.
-				if (IS_BILLING_GATED) {
-					const admin = await findUserById(ctx.user.ownerId);
-					if (admin.serversQuantity === 0) {
-						throw new TRPCError({
-							code: "NOT_FOUND",
-							message: "No servers available, Please subscribe to a plan",
-						});
-					}
-				}
 
 				const project = await createProject(
 					input,
@@ -679,22 +622,16 @@ export const projectRouter = createTRPCRouter({
 			.where(eq(projects.organizationId, ctx.session.activeOrganizationId));
 		const projectCount = projectCountRows[0]?.projectCount ?? 0;
 
-		const billingStatus = await getBillingStatus(ctx.user.ownerId);
 		const currentUser = await findUserById(ctx.user.id);
 
 		const isOwner = ctx.user.role === "owner";
-		const billingGatePassed = IS_BILLING_GATED
-			? !billingStatus.hasActiveAccess
-			: true;
 
 		return {
 			shouldShowOnboarding:
 				isOwner &&
 				!currentUser.onboardingCompletedAt &&
-				projectCount === 0 &&
-				billingGatePassed,
+				projectCount === 0,
 			projectCount,
-			...billingStatus,
 		};
 	}),
 

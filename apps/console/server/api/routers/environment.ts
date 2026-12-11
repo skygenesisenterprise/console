@@ -1,13 +1,4 @@
-import {
-	createEnvironment,
-	deleteEnvironment,
-	duplicateEnvironment,
-	filterEnvironmentServices,
-	findEnvironmentById,
-	findEnvironmentsByProjectId,
-	isManagedCloud,
-	updateEnvironmentById,
-} from "@console/server";
+import { createEnvironment, deleteEnvironment, duplicateEnvironment, filterEnvironmentServices, findEnvironmentById, findEnvironmentsByProjectId, updateEnvironmentById } from "@console/server";
 import { db } from "@console/server/db";
 import {
 	addNewEnvironment,
@@ -22,7 +13,6 @@ import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
 import { audit } from "@/server/api/utils/audit";
-import { assertEnvironmentLimit } from "@/server/api/utils/plan-limits";
 import {
 	apiCreateEnvironment,
 	apiDuplicateEnvironment,
@@ -41,12 +31,7 @@ export const environmentRouter = createTRPCRouter({
 				await checkEnvironmentCreationPermission(ctx, input.projectId);
 				// Mode management: plan limits only apply to managed Cloud.
 				// Self-hosted and console (operator surface) have full access.
-				if (isManagedCloud()) {
-					await assertEnvironmentLimit(
-						ctx.session.activeOrganizationId,
-						input.projectId,
-					);
-				}
+				
 
 				if (input.name === "production") {
 					throw new TRPCError({

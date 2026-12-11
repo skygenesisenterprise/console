@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { api } from "@/utils/api";
 import { useAppName } from "@/utils/hooks/use-app-name";
 import { ImpersonationBar } from "../dashboard/impersonation/impersonation-bar";
-import { HubSpotWidget } from "../shared/HubSpotWidget";
 import Page from "./side";
 
 const DASHBOARD_PAGE_TITLES: Record<string, string> = {
@@ -134,21 +133,11 @@ interface Props {
 export const DashboardLayout = ({ children, metaName }: Props) => {
 	const router = useRouter();
 	const { data: haveRootAccess } = api.user.haveRootAccess.useQuery();
-	const { data: isCloud } = api.settings.isCloud.useQuery();
 	// Each environment brands the browser tab: Console, Console Cloud or
 	// Console (a whitelabel app name overrides all three).
 	const appName = useAppName();
 	const pageTitle =
 		metaName ?? getDashboardPageTitle(router.pathname, router.query);
-	const { data: currentPlan } = api.stripe.getCurrentPlan.useQuery(undefined, {
-		enabled: isCloud === true,
-		refetchOnWindowFocus: false,
-		refetchOnMount: false,
-		refetchOnReconnect: false,
-	});
-
-	const isChatEnabled = isCloud === true && currentPlan === "startup";
-
 	const { data: onboardingStatus } = api.project.onboardingStatus.useQuery();
 	const shouldRedirectToOnboarding =
 		router.pathname !== "/dashboard/home" &&
@@ -170,9 +159,6 @@ export const DashboardLayout = ({ children, metaName }: Props) => {
 				<title>{`${pageTitle} | ${appName}`}</title>
 			</Head>
 			<Page pageTitle={pageTitle}>{children}</Page>
-			{isChatEnabled && (
-				<HubSpotWidget />
-			)}
 
 			{haveRootAccess === true && <ImpersonationBar />}
 		</>

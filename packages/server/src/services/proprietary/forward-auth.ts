@@ -1,4 +1,4 @@
-import { IS_CLOUD } from "@console/server/constants";
+
 import { db } from "@console/server/db";
 import {
 	forwardAuthSettings,
@@ -259,7 +259,7 @@ export const getForwardAuthServerStatus = async (organizationId: string) => {
 		name: string;
 		ipAddress: string | null;
 	}[] = [
-		...(IS_CLOUD
+		...(false
 			? []
 			: [
 					{

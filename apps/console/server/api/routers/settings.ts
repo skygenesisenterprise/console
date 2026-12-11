@@ -1,62 +1,4 @@
-import {
-	CLEANUP_CRON_JOB,
-	checkGPUStatus,
-	checkPortInUse,
-	checkPostgresHealth,
-	checkTraefikHealth,
-	cleanupAll,
-	cleanupAllBackground,
-	cleanupBuilders,
-	cleanupContainers,
-	cleanupImages,
-	cleanupSystem,
-	cleanupVolumes,
-	DEFAULT_UPDATE_DATA,
-	findServerById,
-	getAccessibleServerIds,
-	getConfiguredProduct,
-	getDockerDiskUsage,
-	getLogCleanupStatus,
-	getConsoleImageTag,
-	getRemoteDocker,
-	getServerIpCandidates,
-	getUpdateData,
-	getUpdateStatus,
-	getWebServerSettings,
-	IS_CLOUD,
-	isExternalJobsEnabled,
-	isManagedCloud,
-	isUpdateInstallable,
-	CONSOLE_IMAGE,
-	normalizeVersion,
-	parseRawConfig,
-	paths,
-	prepareEnvironmentVariables,
-	processLogs,
-	readConfig,
-	readConfigInPath,
-	readDirectory,
-	readEnvironmentVariables,
-	readMainConfig,
-	readMonitoringConfig,
-	readPorts,
-	recreateDirectory,
-	reloadDockerResource,
-	sendDockerCleanupNotifications,
-	setupGPUSupport,
-	spawnAsync,
-	startLogCleanup,
-	stopLogCleanup,
-	syncDomainToInternalDns,
-	updateLetsEncryptEmail,
-	updateServerById,
-	updateServerTraefik,
-	updateWebServerSettings,
-	writeConfig,
-	writeMainConfig,
-	writeTraefikConfigInPath,
-	writeTraefikSetup,
-} from "@console/server";
+import { CLEANUP_CRON_JOB, checkGPUStatus, checkPortInUse, checkPostgresHealth, checkTraefikHealth, cleanupAll, cleanupAllBackground, cleanupBuilders, cleanupContainers, cleanupImages, cleanupSystem, cleanupVolumes, DEFAULT_UPDATE_DATA, findServerById, getAccessibleServerIds, getDockerDiskUsage, getLogCleanupStatus, getConsoleImageTag, getRemoteDocker, getServerIpCandidates, getUpdateData, getUpdateStatus, getWebServerSettings, isExternalJobsEnabled, isUpdateInstallable, CONSOLE_IMAGE, normalizeVersion, parseRawConfig, paths, prepareEnvironmentVariables, processLogs, readConfig, readConfigInPath, readDirectory, readEnvironmentVariables, readMainConfig, readMonitoringConfig, readPorts, recreateDirectory, reloadDockerResource, sendDockerCleanupNotifications, setupGPUSupport, spawnAsync, startLogCleanup, stopLogCleanup, syncDomainToInternalDns, updateLetsEncryptEmail, updateServerById, updateServerTraefik, updateWebServerSettings, writeConfig, writeMainConfig, writeTraefikConfigInPath, writeTraefikSetup } from "@console/server";
 import { db } from "@console/server/db";
 import { checkPermission } from "@console/server/services/permission";
 import {
@@ -95,22 +37,9 @@ import {
 	publicProcedure,
 } from "../trpc";
 
-/**
- * Product this instance was launched as, resolved once per process.
- *
- * `IS_CLOUD` is true for both Cloud and Console, so the UI cannot tell the two
- * operator surfaces apart from that flag alone. The sidebar and page titles
- * follow how the instance was started (`make docker-dev console`), not the
- * persisted instance identity — which is authoritative for authorization but may
- * have been minted for another product.
- */
-const INSTANCE_PRODUCT = getConfiguredProduct();
-
 export const settingsRouter = createTRPCRouter({
 	getWebServerSettings: protectedProcedure.query(async () => {
-		if (isManagedCloud()) {
-			return null;
-		}
+		
 		const settings = await getWebServerSettings();
 		return settings;
 	}),
@@ -120,9 +49,7 @@ export const settingsRouter = createTRPCRouter({
 	 * on a private network. Private addresses are offered first.
 	 */
 	getWebServerIpCandidates: adminProcedure.query(async () => {
-		if (isManagedCloud()) {
-			return { current: null, addresses: [] };
-		}
+		
 		const [settings, candidates] = await Promise.all([
 			getWebServerSettings(),
 			getServerIpCandidates(),
@@ -133,9 +60,7 @@ export const settingsRouter = createTRPCRouter({
 		};
 	}),
 	getControlPlaneRuntime: adminProcedure.query(async () => {
-		if (isManagedCloud()) {
-			return null;
-		}
+		
 		const settings = await db.query.webServerSettings.findFirst({
 			orderBy: (webServerSettings, { asc }) => [
 				asc(webServerSettings.createdAt),
@@ -162,9 +87,7 @@ export const settingsRouter = createTRPCRouter({
 		};
 	}),
 	reloadServer: adminProcedure.mutation(async ({ ctx }) => {
-		if (IS_CLOUD) {
-			return true;
-		}
+		
 		await reloadDockerResource("console", undefined, packageInfo.version);
 		await audit(ctx, {
 			action: "reload",
@@ -174,9 +97,7 @@ export const settingsRouter = createTRPCRouter({
 		return true;
 	}),
 	cleanAllDeploymentQueue: adminProcedure.mutation(async ({ ctx }) => {
-		if (IS_CLOUD) {
-			return true;
-		}
+		
 		const result = cleanAllDeploymentQueue();
 		await audit(ctx, {
 			action: "update",
@@ -317,9 +238,7 @@ export const settingsRouter = createTRPCRouter({
 			return result;
 		}),
 	cleanMonitoring: adminProcedure.mutation(async ({ ctx }) => {
-		if (isManagedCloud()) {
-			return true;
-		}
+		
 		const { MONITORING_PATH } = paths();
 		await recreateDirectory(MONITORING_PATH);
 		await audit(ctx, {
@@ -330,17 +249,13 @@ export const settingsRouter = createTRPCRouter({
 		return true;
 	}),
 	getDockerDiskUsage: adminProcedure.query(async () => {
-		if (isManagedCloud()) {
-			return [];
-		}
+		
 		return getDockerDiskUsage();
 	}),
 	saveSSHPrivateKey: adminProcedure
 		.input(apiSaveSSHKey)
 		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD) {
-				return true;
-			}
+			
 			await updateWebServerSettings({
 				sshPrivateKey: input.sshPrivateKey,
 			});
@@ -354,9 +269,7 @@ export const settingsRouter = createTRPCRouter({
 	assignDomainServer: adminProcedure
 		.input(apiAssignDomain)
 		.mutation(async ({ input, ctx }) => {
-			if (isManagedCloud()) {
-				return true;
-			}
+			
 			// Only apply the fields explicitly provided; hostname assignment must
 			// not overwrite the existing HTTPS/certificate configuration.
 			const updates: Parameters<typeof updateWebServerSettings>[0] = {
@@ -416,9 +329,7 @@ export const settingsRouter = createTRPCRouter({
 			};
 		}),
 	cleanSSHPrivateKey: adminProcedure.mutation(async ({ ctx }) => {
-		if (IS_CLOUD) {
-			return true;
-		}
+		
 		await updateWebServerSettings({
 			sshPrivateKey: null,
 		});
@@ -483,7 +394,7 @@ export const settingsRouter = createTRPCRouter({
 						currentJob?.cancel();
 					}
 				}
-			} else if (!IS_CLOUD) {
+			} else {
 				const settingsUpdated = await updateWebServerSettings({
 					enableDockerCleanup: input.enableDockerCleanup,
 				});
@@ -517,12 +428,7 @@ export const settingsRouter = createTRPCRouter({
 	updateRemoteServersOnly: adminProcedure
 		.input(z.object({ remoteServersOnly: z.boolean() }))
 		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD) {
-				throw new TRPCError({
-					code: "BAD_REQUEST",
-					message: "This feature is only available for self-hosted instances",
-				});
-			}
+			
 
 			await updateWebServerSettings({
 				remoteServersOnly: input.remoteServersOnly,
@@ -539,12 +445,7 @@ export const settingsRouter = createTRPCRouter({
 	updateBuildsConcurrency: adminProcedure
 		.input(apiUpdateWebServerBuildsConcurrency)
 		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD) {
-				throw new TRPCError({
-					code: "BAD_REQUEST",
-					message: "This feature is only available for self-hosted instances",
-				});
-			}
+			
 
 			await updateWebServerSettings({
 				buildsConcurrency: input.buildsConcurrency,
@@ -561,12 +462,7 @@ export const settingsRouter = createTRPCRouter({
 	updateEnforceSSO: adminProcedure
 		.input(z.object({ enforceSSO: z.boolean() }))
 		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD) {
-				throw new TRPCError({
-					code: "BAD_REQUEST",
-					message: "This feature is only available for self-hosted instances",
-				});
-			}
+			
 
 			await updateWebServerSettings({
 				enforceSSO: input.enforceSSO,
@@ -581,9 +477,7 @@ export const settingsRouter = createTRPCRouter({
 		}),
 
 	readTraefikConfig: adminProcedure.query(() => {
-		if (IS_CLOUD) {
-			return true;
-		}
+		
 		const traefikConfig = readMainConfig();
 		return traefikConfig;
 	}),
@@ -591,9 +485,7 @@ export const settingsRouter = createTRPCRouter({
 	updateTraefikConfig: adminProcedure
 		.input(apiTraefikConfig)
 		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD) {
-				return true;
-			}
+			
 			writeMainConfig(input.traefikConfig);
 			await audit(ctx, {
 				action: "update",
@@ -604,18 +496,14 @@ export const settingsRouter = createTRPCRouter({
 		}),
 
 	readWebServerTraefikConfig: adminProcedure.query(() => {
-		if (IS_CLOUD) {
-			return true;
-		}
+		
 		const traefikConfig = readConfig("console");
 		return traefikConfig;
 	}),
 	updateWebServerTraefikConfig: adminProcedure
 		.input(apiTraefikConfig)
 		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD) {
-				return true;
-			}
+			
 			writeConfig("console", input.traefikConfig);
 			await audit(ctx, {
 				action: "update",
@@ -626,9 +514,7 @@ export const settingsRouter = createTRPCRouter({
 		}),
 
 	readMiddlewareTraefikConfig: adminProcedure.query(() => {
-		if (IS_CLOUD) {
-			return true;
-		}
+		
 		const traefikConfig = readConfig("middlewares");
 		return traefikConfig;
 	}),
@@ -636,9 +522,7 @@ export const settingsRouter = createTRPCRouter({
 	updateMiddlewareTraefikConfig: adminProcedure
 		.input(apiTraefikConfig)
 		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD) {
-				return true;
-			}
+			
 			writeConfig("middlewares", input.traefikConfig);
 			await audit(ctx, {
 				action: "update",
@@ -652,9 +536,7 @@ export const settingsRouter = createTRPCRouter({
 	 * clients. Prefer `getUpdateStatus` in the UI.
 	 */
 	getUpdateData: protectedProcedure.mutation(async () => {
-		if (IS_CLOUD) {
-			return DEFAULT_UPDATE_DATA;
-		}
+		
 
 		return await getUpdateData(packageInfo.version);
 	}),
@@ -663,16 +545,12 @@ export const settingsRouter = createTRPCRouter({
 	 * the release is actually installable (its assets are published).
 	 */
 	getUpdateStatus: protectedProcedure.query(async () => {
-		if (IS_CLOUD) {
-			return null;
-		}
+		
 
 		return await getUpdateStatus(packageInfo.version);
 	}),
 	updateServer: adminProcedure.mutation(async ({ ctx }) => {
-		if (IS_CLOUD) {
-			return true;
-		}
+		
 
 		const data = await getUpdateStatus(packageInfo.version);
 		// A release whose assets are still being published is not an update: it
@@ -1002,9 +880,7 @@ export const settingsRouter = createTRPCRouter({
 			}
 		}),
 	getIp: protectedProcedure.query(async () => {
-		if (isManagedCloud()) {
-			return "";
-		}
+		
 		const settings = await getWebServerSettings();
 		return settings?.serverIp || "";
 	}),
@@ -1018,9 +894,7 @@ export const settingsRouter = createTRPCRouter({
 			}),
 		)
 		.mutation(async ({ input, ctx }) => {
-			if (isManagedCloud()) {
-				return true;
-			}
+			
 			const settings = await updateWebServerSettings({
 				serverIp: input.serverIp,
 			});
@@ -1164,12 +1038,7 @@ export const settingsRouter = createTRPCRouter({
 		})
 		.input(apiReadStatsLogs)
 		.query(async ({ input }) => {
-			if (IS_CLOUD) {
-				return {
-					data: [],
-					totalCount: 0,
-				};
-			}
+			
 			const rawConfig = await readMonitoringConfig(
 				!!input.dateRange?.start && !!input.dateRange?.end,
 			);
@@ -1207,9 +1076,7 @@ export const settingsRouter = createTRPCRouter({
 				.optional(),
 		)
 		.query(async ({ input }) => {
-			if (IS_CLOUD) {
-				return [];
-			}
+			
 			const rawConfig = await readMonitoringConfig(
 				!!input?.dateRange?.start || !!input?.dateRange?.end,
 			);
@@ -1217,9 +1084,7 @@ export const settingsRouter = createTRPCRouter({
 			return processedLogs || [];
 		}),
 	haveActivateRequests: protectedProcedure.query(async () => {
-		if (IS_CLOUD) {
-			return true;
-		}
+		
 		const config = readMainConfig();
 
 		if (!config) return false;
@@ -1238,9 +1103,7 @@ export const settingsRouter = createTRPCRouter({
 			}),
 		)
 		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD) {
-				return true;
-			}
+			
 			const mainConfig = readMainConfig();
 			if (!mainConfig) return false;
 
@@ -1271,12 +1134,6 @@ export const settingsRouter = createTRPCRouter({
 			});
 			return true;
 		}),
-	isCloud: publicProcedure.query(async () => {
-		return IS_CLOUD;
-	}),
-	getProduct: publicProcedure.query(async () => {
-		return INSTANCE_PRODUCT;
-	}),
 	isUserSubscribed: protectedProcedure.query(async ({ ctx }) => {
 		const haveServers = await db.query.server.findMany({
 			where: eq(server.organizationId, ctx.session?.activeOrganizationId || ""),
@@ -1300,16 +1157,11 @@ export const settingsRouter = createTRPCRouter({
 	}),
 	checkInfrastructureHealth: adminProcedure.query(async () => {
 		// Managed Cloud does not run this control plane, so there is nothing to
-		// probe there. The Console runs the self-hosted stack (`isManagedCloud()`
+		// probe there. The Console runs the self-hosted stack (`false`
 		// is false for it) and must therefore probe for real: returning a
 		// hardcoded "healthy" would turn a collection failure into a green state
 		// on the operator homepage.
-		if (isManagedCloud()) {
-			return {
-				postgres: { status: "healthy" as const },
-				traefik: { status: "healthy" as const },
-			};
-		}
+		
 
 		const [postgres, traefik] = await Promise.all([
 			checkPostgresHealth(),
@@ -1325,9 +1177,7 @@ export const settingsRouter = createTRPCRouter({
 			}),
 		)
 		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD && !input.serverId) {
-				throw new Error("Select a server to enable the GPU Setup");
-			}
+			
 
 			try {
 				await setupGPUSupport(input.serverId);
@@ -1349,21 +1199,7 @@ export const settingsRouter = createTRPCRouter({
 			}),
 		)
 		.query(async ({ input }) => {
-			if (IS_CLOUD && !input.serverId) {
-				return {
-					driverInstalled: false,
-					driverVersion: undefined,
-					gpuModel: undefined,
-					runtimeInstalled: false,
-					runtimeConfigured: false,
-					cudaSupport: undefined,
-					cudaVersion: undefined,
-					memoryInfo: undefined,
-					availableGPUs: 0,
-					swarmEnabled: false,
-					gpuResources: 0,
-				};
-			}
+			
 
 			try {
 				return await checkGPUStatus(input.serverId || "");
@@ -1391,12 +1227,7 @@ export const settingsRouter = createTRPCRouter({
 		)
 		.mutation(async ({ input, ctx }) => {
 			try {
-				if (IS_CLOUD && !input.serverId) {
-					throw new TRPCError({
-						code: "UNAUTHORIZED",
-						message: "Please set a serverId to update Traefik ports",
-					});
-				}
+				
 				const env = await readEnvironmentVariables(
 					"console-traefik",
 					input?.serverId,
@@ -1457,9 +1288,7 @@ export const settingsRouter = createTRPCRouter({
 			}),
 		)
 		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD) {
-				return true;
-			}
+			
 			let result: boolean;
 			if (input.cronExpression) {
 				result = await startLogCleanup(input.cronExpression);
@@ -1479,9 +1308,7 @@ export const settingsRouter = createTRPCRouter({
 	}),
 
 	getConsoleCloudIps: adminProcedure.query(async () => {
-		if (!IS_CLOUD) {
-			return [];
-		}
+					return [];
 		const ips = process.env.CONSOLE_CLOUD_IPS?.split(",");
 		return ips;
 	}),

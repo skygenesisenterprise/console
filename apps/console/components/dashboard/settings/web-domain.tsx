@@ -63,7 +63,7 @@ export const WebDomain = () => {
 		})
 			.then(async (result) => {
 				await refetch();
-				const internalDns = result === true ? null : result?.internalDns;
+				const internalDns = result?.internalDns ?? null;
 				if (internalDns?.status === "no-provider") {
 					toast.warning(
 						"Domain saved, but no console Internal DNS provider is configured",

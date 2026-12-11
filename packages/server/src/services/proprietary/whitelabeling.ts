@@ -1,4 +1,4 @@
-import { IS_CLOUD } from "@console/server/constants";
+
 import { getWebServerSettings } from "@console/server/services/web-server-settings";
 
 export interface PublicWhitelabelingConfig {
@@ -23,9 +23,7 @@ export interface PublicWhitelabelingConfig {
  */
 export const getPublicWhitelabelingConfig =
 	async (): Promise<PublicWhitelabelingConfig | null> => {
-		if (IS_CLOUD) {
-			return null;
-		}
+		
 		const settings = await getWebServerSettings();
 		const config = settings?.whitelabelingConfig;
 		if (!config) return null;

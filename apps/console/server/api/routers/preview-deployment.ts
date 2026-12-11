@@ -1,10 +1,4 @@
-import {
-	findApplicationById,
-	findPreviewDeploymentById,
-	findPreviewDeploymentsByApplicationId,
-	IS_CLOUD,
-	removePreviewDeployment,
-} from "@console/server";
+import { findApplicationById, findPreviewDeploymentById, findPreviewDeploymentsByApplicationId, removePreviewDeployment } from "@console/server";
 import { checkServicePermissionAndAccess } from "@console/server/services/permission";
 import { z } from "zod";
 import { audit } from "@/server/api/utils/audit";
@@ -89,17 +83,7 @@ export const previewDeploymentRouter = createTRPCRouter({
 				serverId: application.serverId ?? undefined,
 			};
 
-			if (IS_CLOUD && application.serverId) {
-				deploy(jobData).catch((error) => {
-					console.error("Background deployment failed:", error);
-				});
-				await audit(ctx, {
-					action: "redeploy",
-					resourceType: "previewDeployment",
-					resourceId: input.previewDeploymentId,
-				});
-				return true;
-			}
+			
 			await myQueue.add(
 				"deployments",
 				{ ...jobData },

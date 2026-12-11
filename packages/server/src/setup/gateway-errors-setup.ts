@@ -86,7 +86,6 @@ export const buildGatewayErrorsEnv = (
 		CONSOLE_GATEWAY_BRAND_NAME: config.brandName,
 		CONSOLE_GATEWAY_LOCALE: config.locale,
 		CONSOLE_GATEWAY_PORT: String(GATEWAY_ERRORS_INTERNAL_PORT),
-		IS_CLOUD: config.isCloud ? "true" : "false",
 	};
 	if (config.docsUrl) values.CONSOLE_GATEWAY_DOCS_URL = config.docsUrl;
 	if (config.statusUrl) values.CONSOLE_GATEWAY_STATUS_URL = config.statusUrl;

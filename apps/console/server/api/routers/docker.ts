@@ -1,27 +1,4 @@
-import {
-	containerKill,
-	containerRemove,
-	containerRestart,
-	containerStart,
-	containerStop,
-	deleteContainerFile,
-	findServerById,
-	getConfig,
-	getContainers,
-	getContainersByAppLabel,
-	getContainersByAppNameMatch,
-	getDockerEvents,
-	getAccessibleServerIds,
-	getServerHealth as getServerHealthData,
-	getRemoteDocker,
-	IS_CLOUD,
-	getServiceContainersByAppName,
-	getStackContainersByAppName,
-	listContainerFiles,
-	readContainerFile,
-	uploadFileToContainer,
-	writeContainerFile,
-} from "@console/server";
+import { containerKill, containerRemove, containerRestart, containerStart, containerStop, deleteContainerFile, findServerById, getConfig, getContainers, getContainersByAppLabel, getContainersByAppNameMatch, getDockerEvents, getAccessibleServerIds, getServerHealth as getServerHealthData, getRemoteDocker, getServiceContainersByAppName, getStackContainersByAppName, listContainerFiles, readContainerFile, uploadFileToContainer, writeContainerFile } from "@console/server";
 import { db } from "@console/server/db";
 import { checkPermission } from "@console/server/services/permission";
 import { TRPCError } from "@trpc/server";
@@ -134,7 +111,7 @@ export const dockerRouter = createTRPCRouter({
 			orderBy: desc(server.createdAt),
 		});
 		const targets = [
-			...(!IS_CLOUD
+			...(!false
 				? [{ serverId: null, name: "Console instance", local: true }]
 				: []),
 			...configuredServers

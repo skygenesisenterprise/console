@@ -1,14 +1,4 @@
-import {
-	createDeployment,
-	findCicdDeploymentByDeploymentId,
-	findCicdDeploymentByExternalId,
-	getCicdDeploymentView,
-	IS_CLOUD,
-	QUEUED_GITHUB_STATUS,
-	readDeploymentLogs,
-	resolveCicdTarget,
-	toGithubDeploymentStatus,
-} from "@console/server";
+import { createDeployment, findCicdDeploymentByDeploymentId, findCicdDeploymentByExternalId, getCicdDeploymentView, QUEUED_GITHUB_STATUS, readDeploymentLogs, resolveCicdTarget, toGithubDeploymentStatus } from "@console/server";
 import { db } from "@console/server/db";
 import {
 	apiCicdDeploy,
@@ -412,11 +402,7 @@ export const cicdRouter = createTRPCRouter({
 
 			// In the cloud the build runs on the customer's server through the
 			// server API, self-hosted through the local queue.
-			if (IS_CLOUD && target.serverId) {
-				await deploy(job);
-			} else {
-				await myQueue.add("deployments", job);
-			}
+							await myQueue.add("deployments", job);
 
 			await audit(ctx, {
 				action: "create",
@@ -618,11 +604,7 @@ export const cicdRouter = createTRPCRouter({
 				commitSha: source.commitSha,
 			};
 
-			if (IS_CLOUD && application.serverId) {
-				await deploy(job);
-			} else {
-				await myQueue.add("deployments", job);
-			}
+							await myQueue.add("deployments", job);
 
 			await audit(ctx, {
 				action: "create",

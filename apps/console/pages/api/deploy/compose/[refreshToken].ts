@@ -1,11 +1,10 @@
-import { IS_CLOUD, shouldDeploy } from "@console/server";
+import { shouldDeploy } from "@console/server";
 import { db } from "@console/server/db";
 import { eq } from "drizzle-orm";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { compose } from "@/server/db/schema";
 import type { DeploymentJob } from "@/server/queues/queue-types";
 import { myQueue } from "@/server/queues/queueSetup";
-import { deploy } from "@/server/utils/deploy";
 import {
 	extractBranchName,
 	extractCommitMessage,
@@ -192,13 +191,7 @@ export default async function handler(
 				server: !!composeResult.serverId,
 			};
 
-			if (IS_CLOUD && composeResult.serverId) {
-				jobData.serverId = composeResult.serverId;
-				deploy(jobData).catch((error) => {
-					console.error("Background deployment failed:", error);
-				});
-			} else {
-				await myQueue.add(
+							await myQueue.add(
 					"deployments",
 					{ ...jobData },
 					{
@@ -206,7 +199,6 @@ export default async function handler(
 						removeOnFail: true,
 					},
 				);
-			}
 		} catch (error) {
 			logWebhookError("Error deploying Compose:", error);
 			res.status(400).json({ message: "Error deploying Compose" });

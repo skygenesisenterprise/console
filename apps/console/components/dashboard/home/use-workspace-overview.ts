@@ -25,7 +25,6 @@ export type HomeDeployment = HomeActivity["recent"][number];
 export type HomeServer = inferRouterOutputs<AppRouter>["server"]["all"][number];
 export type OperationalEvent =
 	inferRouterOutputs<AppRouter>["operationalEvent"]["list"]["recent"][number];
-export type HomeUsage = inferRouterOutputs<AppRouter>["stripe"]["getUsage"];
 
 const REFRESH_INTERVAL = 60_000;
 

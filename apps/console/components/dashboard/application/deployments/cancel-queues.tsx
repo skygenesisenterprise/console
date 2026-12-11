@@ -23,15 +23,6 @@ export const CancelQueues = ({ id, type }: Props) => {
 	const applicationMutation = api.application.cleanQueues.useMutation();
 	const composeMutation = api.compose.cleanQueues.useMutation();
 	const { mutateAsync, isPending } = type === "application" ? applicationMutation : composeMutation;
-	const { data: isCloud } = api.settings.isCloud.useQuery();
-	const { data: product } = api.settings.getProduct.useQuery();
-	// The console shares the cloud runtime (IS_CLOUD=true) but keeps the
-	// self-hosted feature set: only a managed Cloud hides this action.
-	const isManagedCloud = !!isCloud && !!product && product !== "console";
-
-	if (isManagedCloud) {
-		return null;
-	}
 
 	return (
 		<AlertDialog>

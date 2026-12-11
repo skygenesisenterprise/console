@@ -34,8 +34,8 @@ import {
  *
  * This is the organization-wide product surface served under `/{organizationId}` —
  * not the infrastructure dashboard under `/dashboard`. The two surfaces share
- * the same navigation *concepts* (destinations, placements, environment and
- * licence gating) but not the same tree, because they expose different
+ * the same navigation *concepts* (destinations, placements and permission
+ * gating) but not the same tree, because they expose different
  * products.
  *
  * Responsibilities are split the same way as in the dashboard navigation:
@@ -43,16 +43,6 @@ import {
  * - the shell (`panel-shell.tsx`) only renders the resolved tree;
  * - the server (`lib/organization-page.ts`) remains authoritative for access.
  */
-
-export type NavigationEnvironment = "self" | "cloud";
-
-export type LicenseTier = "free" | "pro" | "enterprise";
-
-const LICENSE_RANK: Record<LicenseTier, number> = {
-	free: 0,
-	pro: 1,
-	enterprise: 2,
-};
 
 /** Structural shape of a permission map (`api.user.getPermissions`). */
 export type PermissionMap = Record<
@@ -180,40 +170,9 @@ const NAVIGATION_DESTINATIONS = {
 
 type NavigationDestinationId = keyof typeof NAVIGATION_DESTINATIONS;
 
-/**
- * Cloud entitlement matrix: the minimum licence required to render a
- * destination. Only the managed Cloud product is gated; a self-hosted instance
- * is unlicensed and keeps its whole tree.
- *
- * Navigation visibility is presentation only: direct URL access stays protected
- * by membership and permission checks on the server.
- */
-export const CLOUD_DESTINATION_MIN_LICENSE = {
-	home: "free",
-	history: "free",
-	domains: "free",
-	observability: "free",
-	infrastructure: "free",
-	telecom: "free",
-	compute: "free",
-	storage: "pro",
-	media: "pro",
-	realtime: "pro",
-	development: "free",
-	applicationSecurity: "pro",
-	zeroTrust: "enterprise",
-	networks: "free",
-	threats: "enterprise",
-	delivery: "free",
-	account: "free",
-} satisfies Record<NavigationDestinationId, LicenseTier>;
-
-/** A destination as placed in a section. Environments default to all. */
+/** A destination as placed in a section. */
 export type NavigationPlacement = {
 	destination: NavigationDestinationId;
-	environments?: readonly NavigationEnvironment[];
-	/** Overrides the shared entitlement for this placement. */
-	minLicense?: LicenseTier;
 };
 
 export type NavigationSectionDefinition = {
@@ -221,7 +180,6 @@ export type NavigationSectionDefinition = {
 	/** Omitted when the entries need no heading, as for the primary group. */
 	label?: string;
 	items: readonly NavigationPlacement[];
-	environments?: readonly NavigationEnvironment[];
 };
 
 /**
@@ -339,7 +297,6 @@ export type PanelNavigationItem = {
 	expandable: boolean;
 	/** Optional pill rendered next to the label. */
 	badge?: string;
-	minLicense?: LicenseTier;
 	subMenuLabel?: string;
 	/** Entries of the destination's own sub-menu, rendered when expanded. */
 	children?: PanelNavigationChild[];
@@ -377,24 +334,6 @@ function readPermission(permissions: unknown, requirement: string): boolean {
 	const actions = (permissions as Record<string, unknown>)[resource];
 	if (!actions || typeof actions !== "object") return false;
 	return (actions as Record<string, unknown>)[action] === true;
-}
-
-function passesLicense(
-	minimum: LicenseTier | undefined,
-	license: LicenseTier | null,
-): boolean {
-	if (!minimum) return true;
-	// An unresolved licence counts as Free: the navigation is presentation
-	// only, and hiding every gated destination would turn a slow entitlement
-	// load into an empty menu.
-	return LICENSE_RANK[license ?? "free"] >= LICENSE_RANK[minimum];
-}
-
-function isInEnvironment(
-	environments: readonly NavigationEnvironment[] | undefined,
-	environment: NavigationEnvironment,
-): boolean {
-	return !environments || environments.includes(environment);
 }
 
 function resolveDomainChildren(organizationId: string): PanelNavigationChild[] {
@@ -594,16 +533,10 @@ function resolvePlacement(
 	placement: NavigationPlacement,
 	opts: {
 		organizationId: string;
-		environment: NavigationEnvironment;
 		permissions?: unknown;
-		license: LicenseTier | null;
 		recentPages?: readonly RecentNavigationPage[];
 	},
 ): PanelNavigationItem | undefined {
-	if (!isInEnvironment(placement.environments, opts.environment)) {
-		return undefined;
-	}
-
 	const destination: NavigationDestination =
 		NAVIGATION_DESTINATIONS[placement.destination];
 
@@ -613,13 +546,6 @@ function resolvePlacement(
 	) {
 		return undefined;
 	}
-
-	const minLicense =
-		placement.minLicense ??
-		(opts.environment === "cloud"
-			? CLOUD_DESTINATION_MIN_LICENSE[placement.destination]
-			: undefined);
-	if (!passesLicense(minLicense, opts.license)) return undefined;
 
 	return {
 		id: placement.destination,
@@ -632,7 +558,6 @@ function resolvePlacement(
 		expandable:
 			placement.destination !== "home" && placement.destination !== "telecom",
 		badge: destination.badge,
-		minLicense,
 		subMenuLabel: destination.subMenuLabel,
 		children: resolveDestinationChildren(
 			opts.organizationId,
@@ -644,23 +569,17 @@ function resolvePlacement(
 
 export function createNavigation(opts: {
 	organizationId: string;
-	environment: NavigationEnvironment;
 	permissions?: unknown;
-	license?: LicenseTier | null;
 	recentPages?: readonly RecentNavigationPage[];
 }): PanelNavigation {
 	const context = {
 		organizationId: opts.organizationId,
-		environment: opts.environment,
 		permissions: opts.permissions,
-		license: opts.license ?? null,
 		recentPages: opts.recentPages,
 	};
 
 	const sections: PanelNavigationSection[] = [];
 	for (const section of NAVIGATION_SECTIONS) {
-		if (!isInEnvironment(section.environments, opts.environment)) continue;
-
 		const items: PanelNavigationItem[] = [];
 		for (const placement of section.items) {
 			const item = resolvePlacement(placement, context);
@@ -1088,7 +1007,6 @@ export function resolveContextualNavigation(opts: {
 				),
 				implemented: child.implemented === true,
 			})),
-			minLicense: undefined,
 		})),
 	};
 }
@@ -2446,9 +2364,7 @@ function startsWithSegments(
  */
 export function resolveWorkspaceNavigation(opts: {
 	organizationId: string;
-	environment: NavigationEnvironment;
 	permissions?: unknown;
-	license?: LicenseTier | null;
 	pathname: string;
 	recentPages?: readonly RecentNavigationPage[];
 }): WorkspaceNavigation {

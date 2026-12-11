@@ -1,7 +1,6 @@
 import { createWriteStream } from "node:fs";
 import path from "node:path";
 import { paths } from "@console/server/constants";
-import { isManagedCloud } from "@console/server/services/instance-identity";
 import type { Schedule } from "@console/server/db/schema/schedule";
 import {
 	createDeploymentSchedule,
@@ -114,14 +113,6 @@ export const runCommand = async (scheduleId: string) => {
 				});
 
 				try {
-					if (isManagedCloud()) {
-						writeStream.write(
-							"This feature is not available in the cloud version.",
-						);
-						writeStream.end();
-						await updateDeploymentStatus(deployment.deploymentId, "error");
-						return { ...deployment, status: "error" as const };
-					}
 					writeStream.write(
 						`docker exec ${containerId} ${shellType} -c ${command}\n`,
 					);

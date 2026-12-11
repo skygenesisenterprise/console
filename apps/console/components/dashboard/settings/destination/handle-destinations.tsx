@@ -72,7 +72,6 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 	const [open, setOpen] = useState(false);
 	const utils = api.useUtils();
 	const { data: servers } = api.server.withSSHKey.useQuery();
-	const { data: isCloud } = api.settings.isCloud.useQuery();
 
 	const updateMutation = api.destination.update.useMutation();
 	const createMutation = api.destination.create.useMutation();
@@ -181,11 +180,6 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 			toast.error("Please fill all required fields", {
 				description: errorFields,
 			});
-			return;
-		}
-
-		if (isCloud && !serverId) {
-			toast.error("Please select a server");
 			return;
 		}
 
@@ -434,63 +428,11 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 
 					<DialogFooter
 						className={cn(
-							isCloud ? "flex-col!" : "flex-row",
+							"flex-row",
 							"flex w-full  justify-between! gap-4",
 						)}
 					>
-						{isCloud ? (
-							<div className="flex flex-col gap-4 border p-2 rounded-lg">
-								<span className="text-sm text-muted-foreground">
-									Select a server to test the destination. If you don't have a
-									server choose the default one.
-								</span>
-								<FormField
-									control={form.control}
-									name="serverId"
-									render={({ field }) => (
-										<FormItem>
-											<FormLabel>Server (Optional)</FormLabel>
-											<FormControl>
-												<Select
-													onValueChange={field.onChange}
-													defaultValue={field.value}
-												>
-													<SelectTrigger className="w-full">
-														<SelectValue placeholder="Select a server" />
-													</SelectTrigger>
-													<SelectContent>
-														<SelectGroup>
-															<SelectLabel>Servers</SelectLabel>
-															{servers?.map((server) => (
-																<SelectItem
-																	key={server.serverId}
-																	value={server.serverId}
-																>
-																	{server.name}
-																</SelectItem>
-															))}
-															<SelectItem value={"none"}>None</SelectItem>
-														</SelectGroup>
-													</SelectContent>
-												</Select>
-											</FormControl>
-
-											<FormMessage />
-										</FormItem>
-									)}
-								/>
-								<Button
-									type="button"
-									variant={"secondary"}
-									isLoading={isPendingConnection}
-									onClick={async () => {
-										await handleTestConnection(form.getValues("serverId"));
-									}}
-								>
-									Test Connection
-								</Button>
-							</div>
-						) : (
+						
 							<Button
 								isLoading={isPendingConnection}
 								type="button"
@@ -501,7 +443,6 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 							>
 								Test connection
 							</Button>
-						)}
 
 						<Button
 							isLoading={isPending}

@@ -1,12 +1,10 @@
 "use client";
 
 import type { inferRouterOutputs } from "@trpc/server";
-import { ArrowRight, ListTodo, Loader2, XCircle } from "lucide-react";
+import { ArrowRight, ListTodo, Loader2 } from "lucide-react";
 import Link from "next/link";
-import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { DialogAction } from "@/components/shared/dialog-action";
 import {
 	Table,
 	TableBody,
@@ -73,21 +71,6 @@ export function ShowQueueTable(props: { embedded?: boolean }) {
 		undefined,
 		{ refetchInterval: 3000 },
 	);
-	const { data: isCloud } = api.settings.isCloud.useQuery();
-	const utils = api.useUtils();
-	const {
-		mutateAsync: cancelApplicationDeployment,
-		isPending: isCancellingApp,
-	} = api.application.cancelDeployment.useMutation({
-		onSuccess: () => void utils.deployment.queueList.invalidate(),
-	});
-	const {
-		mutateAsync: cancelComposeDeployment,
-		isPending: isCancellingCompose,
-	} = api.compose.cancelDeployment.useMutation({
-		onSuccess: () => void utils.deployment.queueList.invalidate(),
-	});
-	const isCancelling = isCancellingApp || isCancellingCompose;
 
 	return (
 		<div className="px-0">
@@ -159,58 +142,7 @@ export function ShowQueueTable(props: { embedded?: boolean }) {
 															—
 														</span>
 													)}
-													{isCloud &&
-														row.state === "active" &&
-														(d?.applicationId != null ||
-															d?.composeId != null) && (
-															<DialogAction
-																title="Cancel deployment job?"
-																description="This requests cancellation of the active deployment job. The service may remain in its current state."
-																onClick={() => {
-																	void (async () => {
-																		try {
-																			const appId =
-																				typeof d.applicationId === "string"
-																					? d.applicationId
-																					: undefined;
-																			const compId =
-																				typeof d.composeId === "string"
-																					? d.composeId
-																					: undefined;
-																			if (appId) {
-																				await cancelApplicationDeployment({
-																					applicationId: appId,
-																				});
-																			} else if (compId) {
-																				await cancelComposeDeployment({
-																					composeId: compId,
-																				});
-																			}
-																			toast.success(
-																				"Deployment cancellation requested",
-																			);
-																		} catch (error) {
-																			toast.error(
-																				error instanceof Error
-																					? error.message
-																					: "Unable to cancel deployment",
-																			);
-																		}
-																	})();
-																}}
-															>
-																<Button
-																	variant="ghost"
-																	size="sm"
-																	className="text-destructive hover:text-destructive"
-																	disabled={isCancelling}
-																>
-																	<XCircle className="mr-1 size-4" />
-																	Cancel
-																</Button>
-															</DialogAction>
-														)}
-												</div>
+																									</div>
 											</TableCell>
 										</TableRow>
 									);

@@ -32,7 +32,7 @@ export const sendDockerCleanupNotifications = async (
 		),
 		with: {
 			email: true,
-			console: true,
+			discord: true,
 			telegram: true,
 			slack: true,
 			resend: true,
@@ -50,7 +50,7 @@ export const sendDockerCleanupNotifications = async (
 		const {
 			email,
 			resend,
-			console,
+			discord,
 			telegram,
 			slack,
 			gotify,
@@ -84,11 +84,11 @@ export const sendDockerCleanupNotifications = async (
 				}
 			}
 
-			if (console) {
+			if (discord) {
 				const decorate = (decoration: string, text: string) =>
-					`${console.decoration ? decoration : ""} ${text}`.trim();
+					`${discord.decoration ? decoration : ""} ${text}`.trim();
 
-				await sendDiscordNotification(console, {
+				await sendDiscordNotification(discord, {
 					title: decorate(">", "`✅` Docker Cleanup"),
 					color: 0x57f287,
 					fields: [

@@ -1,15 +1,4 @@
-import {
-	createVolumeBackup,
-	findVolumeBackupById,
-	IS_CLOUD,
-	isExternalJobsEnabled,
-	removeVolumeBackup,
-	removeVolumeBackupJob,
-	restoreVolume,
-	runVolumeBackup,
-	scheduleVolumeBackup,
-	updateVolumeBackup,
-} from "@console/server";
+import { createVolumeBackup, findVolumeBackupById, isExternalJobsEnabled, removeVolumeBackup, removeVolumeBackupJob, restoreVolume, runVolumeBackup, scheduleVolumeBackup, updateVolumeBackup } from "@console/server";
 import { db } from "@console/server/db";
 import {
 	createVolumeBackupSchema,
@@ -30,7 +19,6 @@ import { observable } from "@trpc/server/observable";
 import { desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { audit } from "@/server/api/utils/audit";
-import { assertVolumeBackupLimit } from "@/server/api/utils/plan-limits";
 import { removeJob, schedule, updateJob } from "@/server/utils/backup";
 import { createTRPCRouter, protectedProcedure, withPermission } from "../trpc";
 
@@ -101,15 +89,7 @@ export const volumeBackupsRouter = createTRPCRouter({
 					volumeBackup: ["create"],
 				});
 			}
-			if (IS_CLOUD && serviceType && serviceId) {
-				const existingVolumeBackups = await db.query.volumeBackups.findMany({
-					where: eq(volumeBackups[`${serviceType}Id`], serviceId),
-				});
-				await assertVolumeBackupLimit(
-					ctx.session.activeOrganizationId,
-					existingVolumeBackups.length,
-				);
-			}
+			
 			const newVolumeBackup = await createVolumeBackup(input);
 
 			if (newVolumeBackup?.enabled) {

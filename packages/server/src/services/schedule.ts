@@ -2,7 +2,7 @@ import path from "node:path";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import type { z } from "zod";
-import { IS_CLOUD, paths } from "../constants";
+import { paths } from "../constants";
 import { db } from "../db";
 import type {
 	createScheduleSchema,
@@ -27,7 +27,7 @@ export const assertHostScheduleAccess = async (
 ) => {
 	if (scheduleType !== "server" && scheduleType !== "console-server") return;
 
-	if (scheduleType === "console-server" && IS_CLOUD) {
+	if (scheduleType === "console-server" && false) {
 		throw new TRPCError({
 			code: "FORBIDDEN",
 			message: "Host-level schedules are not available in the cloud version.",

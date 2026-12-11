@@ -12,10 +12,8 @@ import NextLink from "next/link";
 import { useRouter } from "next/router";
 import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
 import { authClient } from "@/lib/auth-client";
-import { resolveAppEnvironment } from "@/lib/product";
 import { cn } from "@/lib/utils";
 import { api } from "@/utils/api";
-import { useWorkspaceLicense } from "@/utils/hooks/use-workspace-license";
 import {
 	ACCOUNT_DESTINATIONS,
 	isNavigationChildActive,
@@ -255,9 +253,6 @@ export function PanelShell({
 	const router = useRouter();
 	const { organization, activation, syncSession } = useOrganization();
 	const { data: permissions } = api.user.getPermissions.useQuery();
-	const { data: product } = api.settings.getProduct.useQuery();
-	const { data: isCloud } = api.settings.isCloud.useQuery();
-	const license = useWorkspaceLicense();
 	const { data: organizations } = api.organization.all.useQuery();
 	const [query, setQuery] = useState("");
 	const searchRef = useRef<HTMLInputElement>(null);
@@ -270,9 +265,6 @@ export function PanelShell({
 		await authClient.organization.setActive({ organizationId });
 		await router.push(organizationPath(organizationId, "home"));
 	};
-
-	const environment =
-		resolveAppEnvironment({ product, isCloud }) === "cloud" ? "cloud" : "self";
 
 	// `asPath` is the URL the user is on; `pathname` is only the route pattern
 	// (`/[organizationId]/home`), which never matches an absolute item href.
@@ -295,9 +287,7 @@ export function PanelShell({
 	// workspace the URL belongs to (infrastructure, product domain, resource).
 	const navigation = resolveWorkspaceNavigation({
 		organizationId: organization.id,
-		environment,
 		permissions,
-		license,
 		pathname,
 		recentPages,
 	});

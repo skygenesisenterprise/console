@@ -53,7 +53,7 @@ export const AssignNetworks = ({ id, type }: Props) => {
 		service,
 		serverId,
 		networkIds,
-		detachconsoleNetwork,
+		detachConsoleNetwork,
 		isolatedNetwork,
 		updateAsync,
 		isUpdating,
@@ -73,9 +73,9 @@ export const AssignNetworks = ({ id, type }: Props) => {
 
 	useEffect(() => {
 		setSelected(networkIds ?? []);
-		setDetached(detachconsoleNetwork ?? false);
+		setDetached(detachConsoleNetwork ?? false);
 		setIsolated(isolatedNetwork ?? false);
-	}, [networkIds, detachconsoleNetwork, isolatedNetwork]);
+	}, [networkIds, detachConsoleNetwork, isolatedNetwork]);
 
 	const availableNetworks = (networks ?? []).filter(
 		(n) => n.driver === "overlay",
@@ -86,7 +86,7 @@ export const AssignNetworks = ({ id, type }: Props) => {
 	const isDirty =
 		selected.length !== (networkIds?.length ?? 0) ||
 		selected.some((networkId) => !networkIds?.includes(networkId)) ||
-		detached !== detachconsoleNetwork ||
+		detached !== detachConsoleNetwork ||
 		(type === "application" && isolated !== isolatedNetwork);
 
 	const toggle = (networkId: string) => {
@@ -101,7 +101,7 @@ export const AssignNetworks = ({ id, type }: Props) => {
 		try {
 			await updateAsync({
 				networkIds: selected,
-				detachconsoleNetwork: detached,
+				detachConsoleNetwork: detached,
 				// Only applications can own a dedicated network today.
 				...(type === "application" && { isolatedNetwork: isolated }),
 			});
@@ -374,7 +374,7 @@ const useServiceNetworks = (id: string, type: ServiceType) => {
 		service,
 		serverId: service?.serverId ?? null,
 		networkIds: service?.networkIds ?? [],
-		detachconsoleNetwork: service?.detachconsoleNetwork ?? false,
+		detachConsoleNetwork: service?.detachConsoleNetwork ?? false,
 		isolatedNetwork:
 			(service as { isolatedNetwork?: boolean } | undefined)?.isolatedNetwork ??
 			false,
@@ -386,6 +386,6 @@ const useServiceNetworks = (id: string, type: ServiceType) => {
 
 type SavePayload = {
 	networkIds: string[];
-	detachconsoleNetwork: boolean;
+	detachConsoleNetwork: boolean;
 	isolatedNetwork?: boolean;
 };

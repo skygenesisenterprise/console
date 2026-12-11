@@ -1,9 +1,4 @@
-import {
-	IS_CLOUD,
-	isExternalJobsEnabled,
-	removeScheduleJob,
-	scheduleJob,
-} from "@console/server";
+import { isExternalJobsEnabled, removeScheduleJob, scheduleJob } from "@console/server";
 import { db } from "@console/server/db";
 import { deployments } from "@console/server/db/schema/deployment";
 import {
@@ -29,7 +24,6 @@ import { TRPCError } from "@trpc/server";
 import { asc, desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { audit } from "@/server/api/utils/audit";
-import { assertScheduledJobLimit } from "@/server/api/utils/plan-limits";
 import { removeJob, schedule, updateJob } from "@/server/utils/backup";
 import { createTRPCRouter, protectedProcedure } from "../trpc";
 
@@ -44,23 +38,11 @@ export const scheduleRouter = createTRPCRouter({
 				await checkServicePermissionAndAccess(ctx, serviceId, {
 					schedule: ["create"],
 				});
-				if (IS_CLOUD) {
-					await assertScheduledJobLimit(
-						ctx.session.activeOrganizationId,
-						input.applicationId ? "application" : "compose",
-						serviceId,
-					);
-				}
+				
 			} else {
 				await checkPermission(ctx, { schedule: ["create"] });
 
-				if (IS_CLOUD && input.scheduleType === "server" && input.serverId) {
-					await assertScheduledJobLimit(
-						ctx.session.activeOrganizationId,
-						"server",
-						input.serverId,
-					);
-				}
+				
 			}
 			const newSchedule = await createSchedule({
 				...input,
@@ -95,16 +77,7 @@ export const scheduleRouter = createTRPCRouter({
 		.mutation(async ({ input, ctx }) => {
 			const existingSchedule = await findScheduleById(input.scheduleId);
 
-			if (
-				IS_CLOUD &&
-				input.scheduleType &&
-				input.scheduleType !== existingSchedule.scheduleType
-			) {
-				throw new TRPCError({
-					code: "FORBIDDEN",
-					message: "Changing scheduleType is not allowed in the cloud version.",
-				});
-			}
+			
 
 			await assertHostScheduleAccess(
 				ctx,

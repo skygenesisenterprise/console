@@ -54,11 +54,10 @@ export const DeploymentTargetSelector = ({
 }: Props) => {
 	const { data: servers, isPending: serversPending } =
 		api.server.withSSHKey.useQuery();
-	const { data: isCloud } = api.settings.isCloud.useQuery();
 	const { data: webServerSettings } =
 		api.settings.getWebServerSettings.useQuery();
 	const effectiveAllowLocal =
-		allowLocal && !isCloud && !webServerSettings?.remoteServersOnly;
+		allowLocal && !webServerSettings?.remoteServersOnly;
 	const utils = api.useUtils();
 	const applicationUpdate = api.application.update.useMutation();
 	const composeUpdate = api.compose.update.useMutation();

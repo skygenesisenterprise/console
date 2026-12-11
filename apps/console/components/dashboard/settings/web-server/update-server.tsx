@@ -60,7 +60,7 @@ export const UpdateServer = ({
 	const [isChecking, setIsChecking] = useState(false);
 	const { refetch: refetchUpdateStatus } =
 		api.settings.getUpdateStatus.useQuery(undefined, { enabled: false });
-	const { data: consoleVersion } = api.settings.getconsoleVersion.useQuery();
+	const { data: consoleVersion } = api.settings.getConsoleVersion.useQuery();
 	const { data: releaseTag } = api.settings.getReleaseTag.useQuery();
 	const [isOpenInternal, setIsOpenInternal] = useState(false);
 

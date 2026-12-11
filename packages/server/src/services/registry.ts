@@ -9,7 +9,7 @@ import {
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import type { z } from "zod";
-import { IS_CLOUD } from "../constants";
+
 import { findVaultSecretById } from "./vault-provider";
 
 export type Registry = typeof registry.$inferSelect;
@@ -81,13 +81,11 @@ export const removeRegistry = async (registryId: string) => {
 
 		// Only the local host keeps a `docker login` session from an earlier
 		// deployment; the record itself holds no credential to clean up.
-		if (!IS_CLOUD) {
-			await execAsync(`docker logout ${shEscape(response.registryUrl)}`).catch(
+					await execAsync(`docker logout ${shEscape(response.registryUrl)}`).catch(
 				() => {
 					// A registry that was never logged in has nothing to revoke.
 				},
 			);
-		}
 
 		return response;
 	} catch (error) {

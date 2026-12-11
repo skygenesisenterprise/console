@@ -1,21 +1,10 @@
-import {
-	checkUserRepositoryPermissions,
-	createPreviewDeployment,
-	createSecurityBlockedComment,
-	findGithubById,
-	findPreviewDeploymentByApplicationId,
-	findPreviewDeploymentsByPullRequestId,
-	IS_CLOUD,
-	removePreviewDeployment,
-	shouldDeploy,
-} from "@console/server";
+import { checkUserRepositoryPermissions, createPreviewDeployment, createSecurityBlockedComment, findGithubById, findPreviewDeploymentByApplicationId, findPreviewDeploymentsByPullRequestId, removePreviewDeployment, shouldDeploy } from "@console/server";
 import { db } from "@console/server/db";
 import { and, eq } from "drizzle-orm";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { applications, compose, github } from "@/server/db/schema";
 import type { DeploymentJob } from "@/server/queues/queue-types";
 import { myQueue } from "@/server/queues/queueSetup";
-import { deploy } from "@/server/utils/deploy";
 import {
 	claimGithubDelivery,
 	completeGithubDelivery,
@@ -276,13 +265,7 @@ export default async function handler(
 					server: !!app.serverId,
 				};
 
-				if (IS_CLOUD && app.serverId) {
-					jobData.serverId = app.serverId;
-					deploy(jobData).catch((error) => {
-						console.error("Background deployment failed:", error);
-					});
-					continue;
-				}
+				
 				await myQueue.add(
 					"deployments",
 					{ ...jobData },
@@ -315,13 +298,7 @@ export default async function handler(
 					server: !!composeApp.serverId,
 				};
 
-				if (IS_CLOUD && composeApp.serverId) {
-					jobData.serverId = composeApp.serverId;
-					deploy(jobData).catch((error) => {
-						console.error("Background deployment failed:", error);
-					});
-					continue;
-				}
+				
 
 				await myQueue.add(
 					"deployments",
@@ -398,13 +375,7 @@ export default async function handler(
 					continue;
 				}
 
-				if (IS_CLOUD && app.serverId) {
-					jobData.serverId = app.serverId;
-					deploy(jobData).catch((error) => {
-						console.error("Background deployment failed:", error);
-					});
-					continue;
-				}
+				
 				await myQueue.add(
 					"deployments",
 					{ ...jobData },
@@ -445,13 +416,7 @@ export default async function handler(
 				if (!shouldDeployPaths) {
 					continue;
 				}
-				if (IS_CLOUD && composeApp.serverId) {
-					jobData.serverId = composeApp.serverId;
-					deploy(jobData).catch((error) => {
-						console.error("Background deployment failed:", error);
-					});
-					continue;
-				}
+				
 
 				await myQueue.add(
 					"deployments",
@@ -660,13 +625,7 @@ export default async function handler(
 				};
 
 				if (previewDeploymentId) {
-					if (IS_CLOUD && app.serverId) {
-						jobData.serverId = app.serverId;
-						deploy(jobData).catch((error) => {
-							console.error("Background deployment failed:", error);
-						});
-						continue;
-					}
+					
 					await myQueue.add(
 						"deployments",
 						{ ...jobData },

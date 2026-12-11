@@ -2,7 +2,7 @@ import { createWriteStream } from "node:fs";
 import { mkdtemp, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { IS_CLOUD, paths } from "@console/server/constants";
+import { paths } from "@console/server/constants";
 import {
 	ENCRYPTION_KEY_BACKUP_FILE,
 	exportEncryptionKeys,
@@ -28,9 +28,7 @@ function formatBytes(bytes?: number) {
 }
 
 export const runWebServerBackup = async (backup: BackupSchedule) => {
-	if (IS_CLOUD) {
-		return;
-	}
+	
 
 	const deployment = await createDeploymentBackup({
 		backupId: backup.backupId,

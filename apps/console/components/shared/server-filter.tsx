@@ -32,8 +32,6 @@ export const ServerFilter = ({ children, emptyAction }: Props) => {
 	const router = useRouter();
 	const { data: servers, isLoading: isLoadingServers } =
 		api.server.withSSHKey.useQuery();
-	const { data: isCloud, isLoading: isLoadingCloud } =
-		api.settings.isCloud.useQuery();
 	const { data: permissions } = api.user.getPermissions.useQuery();
 
 	const queryServerId =
@@ -44,12 +42,7 @@ export const ServerFilter = ({ children, emptyAction }: Props) => {
 	const selectedServer = servers?.find(
 		(server) => server.serverId === queryServerId,
 	);
-	// Cloud has no local Console server, so fall back to the first remote server
-	const serverId = selectedServer
-		? selectedServer.serverId
-		: isCloud
-			? servers?.[0]?.serverId
-			: undefined;
+	const serverId = selectedServer?.serverId;
 
 	const setServerId = (value: string) => {
 		const { serverId: _current, ...query } = router.query;
@@ -63,7 +56,7 @@ export const ServerFilter = ({ children, emptyAction }: Props) => {
 		);
 	};
 
-	if (isLoadingServers || isLoadingCloud) {
+	if (isLoadingServers) {
 		return (
 			<Card className="bg-sidebar p-2.5 rounded-xl w-full">
 				<div className="rounded-xl bg-background shadow-md flex flex-col gap-2 items-center justify-center min-h-[60vh]">
@@ -71,35 +64,6 @@ export const ServerFilter = ({ children, emptyAction }: Props) => {
 						Loading...
 					</span>
 					<Loader2 className="animate-spin size-8 text-muted-foreground" />
-				</div>
-			</Card>
-		);
-	}
-
-	if (isCloud && !servers?.length) {
-		return (
-			<Card className="bg-sidebar p-2.5 rounded-xl w-full">
-				<div className="rounded-xl bg-background shadow-md flex flex-col items-center justify-center gap-5 min-h-[60vh] border border-dashed px-4">
-					<div className="flex items-center justify-center size-16 rounded-full bg-muted">
-						<ServerIcon className="size-8 text-muted-foreground" />
-					</div>
-					<div className="flex flex-col items-center gap-1.5 text-center max-w-md">
-						<span className="text-lg font-medium">No servers yet</span>
-						<span className="text-sm text-muted-foreground">
-							{permissions?.server.create
-								? "This section works on your remote servers. Add your first server to start managing it from here."
-								: "This section works on your remote servers. Ask an administrator to add a server to your organization."}
-						</span>
-					</div>
-					{emptyAction ??
-						(permissions?.server.create && (
-							<Button asChild>
-								<Link href="/dashboard/settings/servers">
-									<PlusIcon className="size-4" />
-									Add Server
-								</Link>
-							</Button>
-						))}
 				</div>
 			</Card>
 		);
@@ -128,19 +92,17 @@ export const ServerFilter = ({ children, emptyAction }: Props) => {
 						<SelectContent>
 							<SelectGroup>
 								<SelectLabel>Servers</SelectLabel>
-								{!isCloud && (
-									<SelectItem value={CONSOLE_SERVER}>
-										<div className="flex items-center gap-2">
-											<span>Console Server</span>
-											<Badge
-												variant="secondary"
-												className="text-[10px] px-1.5 py-0"
-											>
-												Local
-											</Badge>
-										</div>
-									</SelectItem>
-								)}
+								<SelectItem value={CONSOLE_SERVER}>
+									<div className="flex items-center gap-2">
+										<span>Console Server</span>
+										<Badge
+											variant="secondary"
+											className="text-[10px] px-1.5 py-0"
+										>
+											Local
+										</Badge>
+									</div>
+								</SelectItem>
 								{servers.map((server) => (
 									<SelectItem key={server.serverId} value={server.serverId}>
 										<div className="flex items-center gap-2">

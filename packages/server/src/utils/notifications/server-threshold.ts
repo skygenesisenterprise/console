@@ -66,7 +66,7 @@ export const sendServerThresholdNotifications = async (
 		),
 		with: {
 			email: true,
-			console: true,
+			discord: true,
 			telegram: true,
 			slack: true,
 			resend: true,
@@ -86,7 +86,7 @@ export const sendServerThresholdNotifications = async (
 	for (const notification of notificationList) {
 		const {
 			email,
-			console,
+			discord,
 			telegram,
 			slack,
 			resend,
@@ -158,11 +158,11 @@ export const sendServerThresholdNotifications = async (
 				);
 			}
 
-			if (console) {
+			if (discord) {
 				const decorate = (decoration: string, text: string) =>
-					`${console.decoration ? decoration : ""} ${text}`.trim();
+					`${discord.decoration ? decoration : ""} ${text}`.trim();
 
-				await sendDiscordNotification(console, {
+				await sendDiscordNotification(discord, {
 					title: decorate(">", `\`⚠️\` Server ${payload.Type} Alert`),
 					color: typeColor,
 					fields: [

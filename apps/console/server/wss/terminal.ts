@@ -1,10 +1,5 @@
 import type http from "node:http";
-import {
-	execAsync,
-	findServerById,
-	isManagedCloud,
-	validateRequest,
-} from "@console/server";
+import { execAsync, findServerById, validateRequest } from "@console/server";
 import { publicIpv4, publicIpv6 } from "public-ip";
 import { Client, type ConnectConfig } from "ssh2";
 import { WebSocketServer } from "ws";
@@ -113,11 +108,7 @@ export const setupTerminalWebSocketServer = (
 		const isLocalServer = serverId === "local";
 
 		if (isLocalServer) {
-			if (isManagedCloud()) {
-				ws.send("This feature is not available in the cloud version.");
-				ws.close();
-				return;
-			}
+			
 			const port = Number(url.searchParams.get("port"));
 			const username = url.searchParams.get("username");
 

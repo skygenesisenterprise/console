@@ -1,29 +1,4 @@
-import {
-	createServer,
-	defaultCommand,
-	deleteServer,
-	findServerById,
-	findServersByUserId,
-	findUserById,
-	generateSSHKey,
-	getAccessibleServerIds,
-	getPublicIpWithFallback,
-	getServicesByServerId,
-	haveActiveServices,
-	IS_CLOUD,
-	isManagedCloud,
-	provisionSshKey,
-	redactServerSshKey,
-	removeDeploymentsByServerId,
-	removeSshKeyWithPassword,
-	SshError,
-	serverAudit,
-	serverSetup,
-	serverValidate,
-	setupMonitoring,
-	updateServerById,
-	verifySshKeyConnection,
-} from "@console/server";
+import { createServer, defaultCommand, deleteServer, findServerById, findServersByUserId, findUserById, generateSSHKey, getAccessibleServerIds, getPublicIpWithFallback, getServicesByServerId, haveActiveServices, provisionSshKey, redactServerSshKey, removeDeploymentsByServerId, removeSshKeyWithPassword, SshError, serverAudit, serverSetup, serverValidate, setupMonitoring, updateServerById, verifySshKeyConnection } from "@console/server";
 import { db } from "@console/server/db";
 import { findMemberByUserId } from "@console/server/services/permission";
 import { getWebServerSettings } from "@console/server/services/web-server-settings";
@@ -31,7 +6,6 @@ import { TRPCError } from "@trpc/server";
 import { observable } from "@trpc/server/observable";
 import { and, desc, eq, getTableColumns, isNotNull, sql } from "drizzle-orm";
 import { z } from "zod";
-import { updateServersBasedOnQuantity } from "@/pages/api/stripe/webhook";
 import {
 	createTRPCRouter,
 	protectedProcedure,
@@ -144,12 +118,7 @@ export const serverRouter = createTRPCRouter({
 			try {
 				const user = await findUserById(ctx.user.ownerId);
 				const servers = await findServersByUserId(user.id);
-				if (IS_CLOUD && servers.length >= user.serversQuantity) {
-					throw new TRPCError({
-						code: "BAD_REQUEST",
-						message: "You cannot create more servers",
-					});
-				}
+				
 				const project = await createServer(
 					input,
 					ctx.session.activeOrganizationId,
@@ -191,12 +160,7 @@ export const serverRouter = createTRPCRouter({
 			const { sshPassword, ...serverInput } = input;
 			const user = await findUserById(ctx.user.ownerId);
 			const servers = await findServersByUserId(user.id);
-			if (IS_CLOUD && servers.length >= user.serversQuantity) {
-				throw new TRPCError({
-					code: "BAD_REQUEST",
-					message: "You cannot create more servers",
-				});
-			}
+			
 
 			const keyPair = await generateSSHKey("ed25519");
 			let publicKeyInstalled = false;
@@ -438,7 +402,7 @@ export const serverRouter = createTRPCRouter({
 
 		const result = await db.query.server.findMany({
 			orderBy: desc(server.createdAt),
-			where: IS_CLOUD
+			where: false
 				? and(
 						isNotNull(server.sshKeyId),
 						eq(server.organizationId, ctx.session.activeOrganizationId),
@@ -458,7 +422,7 @@ export const serverRouter = createTRPCRouter({
 
 		const result = await db.query.server.findMany({
 			orderBy: desc(server.createdAt),
-			where: IS_CLOUD
+			where: false
 				? and(
 						isNotNull(server.sshKeyId),
 						eq(server.organizationId, ctx.session.activeOrganizationId),
@@ -833,11 +797,7 @@ export const serverRouter = createTRPCRouter({
 				await removeDeploymentsByServerId(currentServer);
 				await deleteServer(input.serverId);
 
-				if (IS_CLOUD) {
-					const admin = await findUserById(ctx.user.ownerId);
-
-					await updateServersBasedOnQuantity(admin.id, admin.serversQuantity);
-				}
+				
 
 				return redactServerSshKey(currentServer);
 			} catch (error) {
@@ -898,9 +858,7 @@ export const serverRouter = createTRPCRouter({
 			});
 		}),
 	publicIp: protectedProcedure.query(async () => {
-		if (isManagedCloud()) {
-			return "";
-		}
+		
 		const ip = await getPublicIpWithFallback();
 		return ip;
 	}),

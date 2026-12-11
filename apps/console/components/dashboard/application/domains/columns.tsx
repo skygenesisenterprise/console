@@ -73,7 +73,6 @@ export const toOnionDomainRow = (
 	applicationId: null,
 	previewDeploymentId: null,
 	certificateType: "none",
-	cloudManaged: false,
 	internalPath: "/",
 	stripPath: false,
 	middlewares: [],

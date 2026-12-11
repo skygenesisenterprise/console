@@ -151,7 +151,6 @@ function MemberDetails({
 }
 
 export const ShowUsers = () => {
-	const { data: isCloud } = api.settings.isCloud.useQuery();
 	const {
 		data: members = [],
 		isPending,
@@ -205,7 +204,7 @@ export const ShowUsers = () => {
 
 	const handleRemove = async (member: Member, unlink: boolean) => {
 		try {
-			if (unlink && !isCloud) {
+			if (unlink) {
 				const organizationCount = await utils.user.checkUserOrganizations.fetch(
 					{
 						userId: member.user.id,
@@ -223,17 +222,8 @@ export const ShowUsers = () => {
 				}
 			}
 
-			if (unlink && isCloud) {
-				const { error: unlinkError } =
-					await authClient.organization.removeMember({
-						memberIdOrEmail: member.id,
-					});
-				if (unlinkError) throw new Error(unlinkError.message);
-				toast.success("User unlinked successfully");
-			} else {
-				await removeUser({ userId: member.user.id });
-				toast.success("User deleted successfully");
-			}
+			await removeUser({ userId: member.user.id });
+			toast.success("User deleted successfully");
 			await refetch();
 		} catch (removeError) {
 			toast.error(
@@ -259,7 +249,7 @@ export const ShowUsers = () => {
 					</CardDescription>
 				</div>
 				<div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-					{permissions?.member.create && !isCloud && (
+					{permissions?.member.create && (
 						<AddInvitation
 							triggerLabel="Create user"
 							initialMode="credentials"
@@ -371,7 +361,6 @@ export const ShowUsers = () => {
 											currentUserId={session?.user?.id}
 											canUpdateMembers={permissions?.member.update ?? false}
 											canDeleteMembers={permissions?.member.delete ?? false}
-											isCloud={!!isCloud}
 											isRemoving={isRemoving}
 											onDetails={setSelectedMember}
 											onRoleUpdated={() => refetch()}
@@ -415,7 +404,6 @@ export const ShowUsers = () => {
 										currentUserId={session?.user?.id}
 										canUpdateMembers={permissions?.member.update ?? false}
 										canDeleteMembers={permissions?.member.delete ?? false}
-										isCloud={!!isCloud}
 										isRemoving={isRemoving}
 										onDetails={setSelectedMember}
 										onRoleUpdated={() => refetch()}
@@ -465,7 +453,6 @@ function MemberRow({
 	currentUserId: string | undefined;
 	canUpdateMembers: boolean;
 	canDeleteMembers: boolean;
-	isCloud: boolean;
 	isRemoving: boolean;
 	onDetails: (member: Member) => void;
 	onRoleUpdated: () => void;
@@ -518,7 +505,6 @@ function MemberActions({
 	currentUserId,
 	canUpdateMembers,
 	canDeleteMembers,
-	isCloud,
 	isRemoving,
 	onDetails,
 	onRoleUpdated,
@@ -530,7 +516,6 @@ function MemberActions({
 	currentUserId: string | undefined;
 	canUpdateMembers: boolean;
 	canDeleteMembers: boolean;
-	isCloud: boolean;
 	isRemoving: boolean;
 	onDetails: (member: Member) => void;
 	onRoleUpdated: () => void;
@@ -554,8 +539,7 @@ function MemberActions({
 		(currentUserRole === "owner" ||
 			(currentUserRole === "admin" && member.role !== "admin") ||
 			(canDeleteMembers && !isStaticAdminOrOwner));
-	const canDelete = canRemove && !isCloud;
-	const canUnlink = canRemove && isCloud;
+	const canDelete = canRemove;
 
 	return (
 		<DropdownMenu>
@@ -589,7 +573,7 @@ function MemberActions({
 						onSuccess={onManageAccess}
 					/>
 				)}
-				{(canDelete || canUnlink) && <DropdownMenuSeparator />}
+				{canDelete && <DropdownMenuSeparator />}
 				{canDelete && (
 					<DialogAction
 						title="Delete User"
@@ -603,22 +587,6 @@ function MemberActions({
 							onSelect={(event) => event.preventDefault()}
 						>
 							Delete user
-						</DropdownMenuItem>
-					</DialogAction>
-				)}
-				{canUnlink && (
-					<DialogAction
-						title="Unlink User"
-						description="Are you sure you want to unlink this user from the organization?"
-						type="destructive"
-						disabled={isRemoving}
-						onClick={() => onRemove(true)}
-					>
-						<DropdownMenuItem
-							className="w-full cursor-pointer text-destructive focus:text-destructive"
-							onSelect={(event) => event.preventDefault()}
-						>
-							Unlink user
 						</DropdownMenuItem>
 					</DialogAction>
 				)}

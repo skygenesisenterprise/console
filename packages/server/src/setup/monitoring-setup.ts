@@ -2,7 +2,6 @@ import { findServerById } from "@console/server/services/server";
 import { getWebServerSettings } from "@console/server/services/web-server-settings";
 import type { CreateServiceOptions } from "dockerode";
 import { getConsoleImageTag } from "../services/settings";
-import { isManagedCloud } from "../services/instance-identity";
 import { pullImage, pullRemoteImage } from "../utils/docker/utils";
 import { execAsync, execAsyncRemote } from "../utils/process/execAsync";
 import { getRemoteDocker } from "../utils/servers/remote-docker";
@@ -11,9 +10,8 @@ const getMonitoringImage = () => {
 	let imageName = "console/monitoring:latest";
 
 	if (
-		(getConsoleImageTag() !== "latest" ||
-			process.env.NODE_ENV === "development") &&
-		!isManagedCloud()
+		getConsoleImageTag() !== "latest" ||
+		process.env.NODE_ENV === "development"
 	) {
 		imageName = "console/monitoring:canary";
 	}

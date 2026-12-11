@@ -1,17 +1,4 @@
-import {
-	certificateCoversHostname,
-	createCertificate,
-	findCertificateById,
-	findCertificatesByOrganization,
-	findPublicCertificateById,
-	getCertificateChainDetails,
-	IS_CLOUD,
-	parseCertificate,
-	removeCertificateById,
-	toPublicCertificate,
-	updateCertificate,
-	validateCertificate,
-} from "@console/server";
+import { certificateCoversHostname, createCertificate, findCertificateById, findCertificatesByOrganization, findPublicCertificateById, getCertificateChainDetails, parseCertificate, removeCertificateById, toPublicCertificate, updateCertificate, validateCertificate } from "@console/server";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { createTRPCRouter, withPermission } from "@/server/api/trpc";
@@ -62,12 +49,7 @@ export const certificateRouter = createTRPCRouter({
 	create: withPermission("certificate", "create")
 		.input(apiCreateCertificate)
 		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD && !input.serverId) {
-				throw new TRPCError({
-					code: "UNAUTHORIZED",
-					message: "Please set a server to create a certificate",
-				});
-			}
+			
 
 			assertValidCertificate(input.certificateData, input.privateKey);
 

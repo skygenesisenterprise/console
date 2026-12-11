@@ -1,41 +1,4 @@
-import {
-	clearOldDeployments,
-	createApplication,
-	createDomain,
-	deleteAllMiddlewares,
-	findApplicationById,
-	findEnvironmentById,
-	findPreviewDeploymentsByApplicationId,
-	findProjectById,
-	generateTraefikMeDomain,
-	getAccessibleServerIds,
-	getApplicationStats,
-	getContainerLogs,
-	getWebServerSettings,
-	IS_CLOUD,
-	isManagedCloud,
-	validateBuildServer,
-	validateDeploymentTarget,
-	mechanizeDockerContainer,
-	readConfig,
-	readRemoteConfig,
-	removeDeployments,
-	removeDirectoryCode,
-	removeMonitoringDirectory,
-	removePreviewDeployment,
-	removeService,
-	removeTraefikConfig,
-	startService,
-	startServiceRemote,
-	stopService,
-	stopServiceRemote,
-	unzipDrop,
-	updateApplication,
-	updateApplicationStatus,
-	updateDeploymentStatus,
-	writeConfig,
-	writeConfigRemote,
-} from "@console/server";
+import { clearOldDeployments, createApplication, createDomain, deleteAllMiddlewares, findApplicationById, findEnvironmentById, findPreviewDeploymentsByApplicationId, findProjectById, generateTraefikMeDomain, getAccessibleServerIds, getApplicationStats, getContainerLogs, getWebServerSettings, validateBuildServer, validateDeploymentTarget, mechanizeDockerContainer, readConfig, readRemoteConfig, removeDeployments, removeDirectoryCode, removeMonitoringDirectory, removePreviewDeployment, removeService, removeTraefikConfig, startService, startServiceRemote, stopService, stopServiceRemote, unzipDrop, updateApplication, updateApplicationStatus, updateDeploymentStatus, writeConfig, writeConfigRemote } from "@console/server";
 import { db } from "@console/server/db";
 import { canEditDeployGitSource } from "@console/server/services/git-provider";
 import {
@@ -87,10 +50,10 @@ import { cancelDeployment, deploy } from "@/server/utils/deploy";
 
 /**
  * Managed Cloud-only behaviour. The Console shares the Cloud runtime
- * (`IS_CLOUD`) but, as the operator surface, keeps the self-hosted feature set
+ * (`false`) but, as the operator surface, keeps the self-hosted feature set
  * — container monitoring included.
  */
-const IS_MANAGED_CLOUD = isManagedCloud();
+const IS_MANAGED_CLOUD = false;
 
 export const applicationRouter = createTRPCRouter({
 	create: protectedProcedure
@@ -104,7 +67,7 @@ export const applicationRouter = createTRPCRouter({
 
 				const webServerSettings = await getWebServerSettings();
 				if (
-					(IS_CLOUD || webServerSettings?.remoteServersOnly) &&
+					webServerSettings?.remoteServersOnly &&
 					!input.serverId
 				) {
 					throw new TRPCError({
@@ -170,12 +133,7 @@ export const applicationRouter = createTRPCRouter({
 				});
 			}
 
-			if (IS_CLOUD && !input.serverId) {
-				throw new TRPCError({
-					code: "BAD_REQUEST",
-					message: "You need to use a server to create an application",
-				});
-			}
+			
 
 			if (input.serverId) {
 				const accessibleIds = await getAccessibleServerIds(ctx.session);
@@ -236,17 +194,11 @@ export const applicationRouter = createTRPCRouter({
 				serverId: input.serverId,
 			};
 
-			if (IS_CLOUD && input.serverId) {
-				deploy(jobData).catch((error) => {
-					console.error("Background deployment failed:", error);
-				});
-			} else {
-				await myQueue.add(
+							await myQueue.add(
 					"deployments",
 					{ ...jobData },
 					{ removeOnComplete: true, removeOnFail: true },
 				);
-			}
 
 			await audit(ctx, {
 				action: "deploy",
@@ -373,9 +325,7 @@ export const applicationRouter = createTRPCRouter({
 				.where(eq(applications.applicationId, input.applicationId))
 				.returning();
 
-			if (!IS_CLOUD) {
-				await cleanQueuesByApplication(input.applicationId);
-			}
+							await cleanQueuesByApplication(input.applicationId);
 
 			const cleanupOperations = [
 				async () => await deleteAllMiddlewares(application),
@@ -481,18 +431,7 @@ export const applicationRouter = createTRPCRouter({
 				serverId: application.serverId ?? undefined,
 			};
 
-			if (IS_CLOUD && application.serverId) {
-				deploy(jobData).catch((error) => {
-					console.error("Background deployment failed:", error);
-				});
-				await audit(ctx, {
-					action: "rebuild",
-					resourceType: "application",
-					resourceId: application.applicationId,
-					resourceName: application.appName,
-				});
-				return true;
-			}
+			
 			await myQueue.add(
 				"deployments",
 				{ ...jobData },
@@ -795,7 +734,7 @@ export const applicationRouter = createTRPCRouter({
 			if (input.serverId !== undefined) {
 					const webServerSettings = await getWebServerSettings();
 					const allowLocal = !(
-						IS_CLOUD || webServerSettings?.remoteServersOnly
+						webServerSettings?.remoteServersOnly
 					);
 					if (!allowLocal && !input.serverId) {
 						throw new TRPCError({
@@ -886,18 +825,7 @@ export const applicationRouter = createTRPCRouter({
 				server: !!application.serverId,
 				serverId: application.serverId ?? undefined,
 			};
-			if (IS_CLOUD && application.serverId) {
-				deploy(jobData).catch((error) => {
-					console.error("Background deployment failed:", error);
-				});
-				await audit(ctx, {
-					action: "deploy",
-					resourceType: "application",
-					resourceId: application.applicationId,
-					resourceName: application.appName,
-				});
-				return true;
-			}
+			
 			await myQueue.add(
 				"deployments",
 				{ ...jobData },
@@ -1005,12 +933,7 @@ export const applicationRouter = createTRPCRouter({
 				server: !!app.serverId,
 				serverId: app.serverId ?? undefined,
 			};
-			if (IS_CLOUD && app.serverId) {
-				deploy(jobData).catch((error) => {
-					console.error("Background deployment failed:", error);
-				});
-				return true;
-			}
+			
 
 			await myQueue.add(
 				"deployments",
@@ -1121,41 +1044,7 @@ export const applicationRouter = createTRPCRouter({
 			});
 			const application = await findApplicationById(input.applicationId);
 
-			if (IS_CLOUD && application.serverId) {
-				try {
-					await updateApplicationStatus(input.applicationId, "idle");
-
-					if (application.deployments[0]) {
-						await updateDeploymentStatus(
-							application.deployments[0].deploymentId,
-							"done",
-						);
-					}
-
-					await cancelDeployment({
-						applicationId: input.applicationId,
-						applicationType: "application",
-					});
-					await audit(ctx, {
-						action: "stop",
-						resourceType: "application",
-						resourceId: application.applicationId,
-						resourceName: application.appName,
-					});
-					return {
-						success: true,
-						message: "Deployment cancellation requested",
-					};
-				} catch (error) {
-					throw new TRPCError({
-						code: "INTERNAL_SERVER_ERROR",
-						message:
-							error instanceof Error
-								? error.message
-								: "Failed to cancel deployment",
-					});
-				}
-			}
+			
 
 			throw new TRPCError({
 				code: "BAD_REQUEST",

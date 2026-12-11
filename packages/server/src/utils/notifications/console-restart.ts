@@ -27,7 +27,7 @@ export const sendConsoleRestartNotifications = async () => {
 			where: eq(notifications.consoleRestart, true),
 			with: {
 				email: true,
-				console: true,
+				discord: true,
 				telegram: true,
 				slack: true,
 				resend: true,
@@ -45,7 +45,7 @@ export const sendConsoleRestartNotifications = async () => {
 			const {
 				email,
 				resend,
-				console,
+				discord,
 				telegram,
 				slack,
 				gotify,
@@ -80,11 +80,11 @@ export const sendConsoleRestartNotifications = async () => {
 					}
 				}
 
-				if (console) {
+				if (discord) {
 					const decorate = (decoration: string, text: string) =>
-						`${console.decoration ? decoration : ""} ${text}`.trim();
+						`${discord.decoration ? decoration : ""} ${text}`.trim();
 
-					await sendDiscordNotification(console, {
+					await sendDiscordNotification(discord, {
 						title: decorate(">", "`✅` Console Server Restarted"),
 						color: 0x57f287,
 						fields: [

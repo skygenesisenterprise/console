@@ -1,28 +1,4 @@
-import {
-	checkPortInUse,
-	createMount,
-	createMysql,
-	deployMySql,
-	execAsync,
-	execAsyncRemote,
-	findBackupsByDbId,
-	findEnvironmentById,
-	findMySqlById,
-	findProjectById,
-	getAccessibleServerIds,
-	getContainerLogs,
-	getServiceContainer,
-	getWebServerSettings,
-	IS_CLOUD,
-	rebuildDatabase,
-	removeMySqlById,
-	removeService,
-	startService,
-	startServiceRemote,
-	stopService,
-	stopServiceRemote,
-	updateMySqlById,
-} from "@console/server";
+import { checkPortInUse, createMount, createMysql, deployMySql, execAsync, execAsyncRemote, findBackupsByDbId, findEnvironmentById, findMySqlById, findProjectById, getAccessibleServerIds, getContainerLogs, getServiceContainer, getWebServerSettings, rebuildDatabase, removeMySqlById, removeService, startService, startServiceRemote, stopService, stopServiceRemote, updateMySqlById } from "@console/server";
 import { db } from "@console/server/db";
 import {
 	addNewService,
@@ -67,7 +43,7 @@ export const mysqlRouter = createTRPCRouter({
 
 				const webServerSettings = await getWebServerSettings();
 				if (
-					(IS_CLOUD || webServerSettings?.remoteServersOnly) &&
+					webServerSettings?.remoteServersOnly &&
 					!input.serverId
 				) {
 					throw new TRPCError({

@@ -79,7 +79,7 @@ export const notificationSchema = z.discriminatedUnion("type", [
 		.merge(notificationBaseSchema),
 	z
 		.object({
-			type: z.literal("console"),
+			type: z.literal("discord"),
 			webhookUrl: z.string().min(1, { message: "Webhook URL is required" }),
 			decoration: z.boolean().default(true),
 		})
@@ -192,7 +192,7 @@ export const notificationsMap = {
 		icon: <TelegramIcon />,
 		label: "Telegram",
 	},
-	console: {
+	discord: {
 		icon: <DiscordIcon />,
 		label: "Discord",
 	},
@@ -243,7 +243,6 @@ interface Props {
 export const HandleNotifications = ({ notificationId }: Props) => {
 	const utils = api.useUtils();
 	const [visible, setVisible] = useState(false);
-	const { data: isCloud } = api.settings.isCloud.useQuery();
 
 	const { data: notification } = api.notification.one.useQuery(
 		{
@@ -381,7 +380,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 					dockerCleanup: notification.dockerCleanup,
 					serverThreshold: notification.serverThreshold,
 				});
-			} else if (notification.notificationType === "console") {
+			} else if (notification.notificationType === "discord") {
 				form.reset({
 					appBuildError: notification.appBuildError,
 					appDeploy: notification.appDeploy,
@@ -390,8 +389,8 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 					consoleBackup: notification.consoleBackup,
 					volumeBackup: notification.volumeBackup,
 					type: notification.notificationType,
-					webhookUrl: notification.console?.webhookUrl,
-					decoration: notification.console?.decoration ?? undefined,
+					webhookUrl: notification.discord?.webhookUrl,
+					decoration: notification.discord?.decoration ?? undefined,
 					name: notification.name,
 					dockerCleanup: notification.dockerCleanup,
 					serverThreshold: notification.serverThreshold,
@@ -558,7 +557,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 	const activeMutation = {
 		slack: slackMutation,
 		telegram: telegramMutation,
-		console: discordMutation,
+		discord: discordMutation,
 		email: emailMutation,
 		resend: resendMutation,
 		gotify: gotifyMutation,
@@ -615,7 +614,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				telegramId: notification?.telegramId || "",
 				serverThreshold: serverThreshold,
 			});
-		} else if (data.type === "console") {
+		} else if (data.type === "discord") {
 			promise = discordMutation.mutateAsync({
 				appBuildError: appBuildError,
 				appDeploy: appDeploy,
@@ -628,7 +627,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				name: data.name,
 				dockerCleanup: dockerCleanup,
 				notificationId: notificationId || "",
-				consoleId: notification?.consoleId || "",
+				discordId: notification?.discordId || "",
 				serverThreshold: serverThreshold,
 			});
 		} else if (data.type === "email") {
@@ -1029,7 +1028,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 									</>
 								)}
 
-								{type === "console" && (
+								{type === "discord" && (
 									<>
 										<FormField
 											control={form.control}
@@ -1039,7 +1038,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 													<FormLabel>Webhook URL</FormLabel>
 													<FormControl>
 														<Input
-															placeholder="https://console.com/api/webhooks/123456789/ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+															placeholder="https://discord.com/api/webhooks/123456789/ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 															{...field}
 														/>
 													</FormControl>
@@ -1887,9 +1886,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs gap-2">
 											<div className="space-y-0.5">
-												<FormLabel>console Backup</FormLabel>
+												<FormLabel>Console Backup</FormLabel>
 												<FormDescription>
-													Trigger the action when a console backup is created.
+													Trigger the action when a Console backup is created.
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -1944,16 +1943,15 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 									)}
 								/>
 
-								{!isCloud && (
-									<FormField
+								<FormField
 										control={form.control}
 										name="consoleRestart"
 										render={({ field }) => (
 											<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs gap-2">
 												<div className="space-y-0.5">
-													<FormLabel>console Restart</FormLabel>
+													<FormLabel>Console Restart</FormLabel>
 													<FormDescription>
-														Trigger the action when console is restarted.
+														Trigger the action when Console is restarted.
 													</FormDescription>
 												</div>
 												<FormControl>
@@ -1965,32 +1963,8 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											</FormItem>
 										)}
 									/>
-								)}
 
-								{isCloud && (
-									<FormField
-										control={form.control}
-										name="serverThreshold"
-										render={({ field }) => (
-											<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs gap-2">
-												<div className="space-y-0.5">
-													<FormLabel>Server Threshold</FormLabel>
-													<FormDescription>
-														Trigger the action when the server threshold is
-														reached.
-													</FormDescription>
-												</div>
-												<FormControl>
-													<Switch
-														checked={field.value}
-														onCheckedChange={field.onChange}
-													/>
-												</FormControl>
-											</FormItem>
-										)}
-									/>
-								)}
-							</div>
+								</div>
 						</div>
 					</form>
 
@@ -2030,7 +2004,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											chatId: data.chatId,
 											messageThreadId: data.messageThreadId || "",
 										});
-									} else if (data.type === "console") {
+									} else if (data.type === "discord") {
 										await testDiscordConnection({
 											webhookUrl: data.webhookUrl,
 											decoration: data.decoration,

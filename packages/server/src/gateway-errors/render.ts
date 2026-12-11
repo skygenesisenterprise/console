@@ -116,7 +116,7 @@ export const renderGatewayErrorPage = ({
 	);
 	const iso = formatTimestamp(timestamp);
 	const displayTimestamp = formatDisplayTimestamp(iso);
-	const environmentLabel = config.isCloud ? "Cloud" : "Self-hosted";
+	const environmentLabel = "Console";
 	const docsLink = docsHref(config, error) ?? config.docsUrl;
 	const learnMoreHref = docsLink ?? config.supportUrl ?? null;
 

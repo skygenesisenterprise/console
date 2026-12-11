@@ -1,13 +1,5 @@
 import type http from "node:http";
-import {
-	docker,
-	execAsync,
-	getHostSystemStats,
-	getLastAdvancedStatsFile,
-	isManagedCloud,
-	recordAdvancedStats,
-	validateRequest,
-} from "@console/server";
+import { docker, execAsync, getHostSystemStats, getLastAdvancedStatsFile, recordAdvancedStats, validateRequest } from "@console/server";
 import { quote } from "shell-quote";
 import { WebSocketServer } from "ws";
 import { canAccessDockerOverWss } from "./authorize";
@@ -83,11 +75,7 @@ export const setupDockerStatsMonitoringSocketServer = (
 	wssTerm.on("connection", async (ws, req) => {
 		const url = new URL(req.url || "", `http://${req.headers.host}`);
 
-		if (isManagedCloud()) {
-			ws.send("This feature is not available in the cloud version.");
-			ws.close();
-			return;
-		}
+		
 		const appName = url.searchParams.get("appName");
 		const appType = (url.searchParams.get("appType") || "application") as
 			| "application"

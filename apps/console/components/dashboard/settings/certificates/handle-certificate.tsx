@@ -68,8 +68,6 @@ const looksPem = (value: string, label: string) =>
 export const HandleCertificate = ({ certificateId }: Props) => {
 	const [open, setOpen] = useState(false);
 	const utils = api.useUtils();
-
-	const { data: isCloud } = api.settings.isCloud.useQuery();
 	const { data: servers } = api.server.withSSHKey.useQuery();
 	const hasServers = servers && servers.length > 0;
 	const shouldShowServerDropdown = hasServers && !certificateId; // Hide on edit
@@ -285,7 +283,7 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 											<Tooltip>
 												<TooltipTrigger asChild>
 													<FormLabel className="break-all w-fit flex flex-row gap-1 items-center">
-														Select a Server {!isCloud && "(Optional)"}
+														Select a Server (Optional)
 														<HelpCircle className="size-4 text-muted-foreground" />
 													</FormLabel>
 												</TooltipTrigger>
@@ -294,19 +292,14 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 
 										<Select
 											onValueChange={field.onChange}
-											defaultValue={
-												field.value || (!isCloud ? "console" : undefined)
-											}
+											defaultValue={field.value || "console"}
 										>
 											<SelectTrigger>
-												<SelectValue
-													placeholder={!isCloud ? "console" : "Select a Server"}
-												/>
+												<SelectValue placeholder="console" />
 											</SelectTrigger>
 											<SelectContent>
 												<SelectGroup>
-													{!isCloud && (
-														<SelectItem value="console">
+													<SelectItem value="console">
 															<span className="flex items-center gap-2 justify-between w-full">
 																<span>console</span>
 																<span className="text-muted-foreground text-xs self-center">
@@ -314,7 +307,6 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 																</span>
 															</span>
 														</SelectItem>
-													)}
 													{servers?.map((server) => (
 														<SelectItem
 															key={server.serverId}
@@ -329,7 +321,7 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 														</SelectItem>
 													))}
 													<SelectLabel>
-														Servers ({servers?.length + (!isCloud ? 1 : 0)})
+														Servers ({servers?.length + 1})
 													</SelectLabel>
 												</SelectGroup>
 											</SelectContent>

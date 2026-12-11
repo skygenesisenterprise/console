@@ -1,34 +1,4 @@
-import {
-	createBackup,
-	findBackupById,
-	findBackupsByDbId,
-	findComposeByBackupId,
-	findComposeById,
-	findLibsqlByBackupId,
-	findLibsqlById,
-	findMariadbByBackupId,
-	findMariadbById,
-	findMongoByBackupId,
-	findMongoById,
-	findMySqlByBackupId,
-	findMySqlById,
-	findPostgresByBackupId,
-	findPostgresById,
-	findServerById,
-	IS_CLOUD,
-	isExternalJobsEnabled,
-	keepLatestNBackups,
-	removeBackupById,
-	removeScheduleBackup,
-	runLibsqlBackup,
-	runMariadbBackup,
-	runMongoBackup,
-	runMySqlBackup,
-	runPostgresBackup,
-	runWebServerBackup,
-	scheduleBackup,
-	updateBackupById,
-} from "@console/server";
+import { createBackup, findBackupById, findBackupsByDbId, findComposeByBackupId, findComposeById, findLibsqlByBackupId, findLibsqlById, findMariadbByBackupId, findMariadbById, findMongoByBackupId, findMongoById, findMySqlByBackupId, findMySqlById, findPostgresByBackupId, findPostgresById, findServerById, isExternalJobsEnabled, keepLatestNBackups, removeBackupById, removeScheduleBackup, runLibsqlBackup, runMariadbBackup, runMongoBackup, runMySqlBackup, runPostgresBackup, runWebServerBackup, scheduleBackup, updateBackupById } from "@console/server";
 import { findDestinationById } from "@console/server/services/destination";
 import { checkServicePermissionAndAccess } from "@console/server/services/permission";
 import { runComposeBackup } from "@console/server/utils/backups/compose";
@@ -58,7 +28,6 @@ import {
 	withPermission,
 } from "@/server/api/trpc";
 import { audit } from "@/server/api/utils/audit";
-import { assertDatabaseBackupLimit } from "@/server/api/utils/plan-limits";
 import {
 	apiCreateBackup,
 	apiFindOneBackup,
@@ -98,21 +67,7 @@ export const backupRouter = createTRPCRouter({
 					});
 				}
 
-				if (IS_CLOUD) {
-					const dbType = (
-						["postgres", "mysql", "mariadb", "mongo", "libsql"] as const
-					).find((type) => input[`${type}Id`]);
-					if (dbType) {
-						const existingBackups = await findBackupsByDbId(
-							input[`${dbType}Id`]!,
-							dbType,
-						);
-						await assertDatabaseBackupLimit(
-							ctx.session.activeOrganizationId,
-							existingBackups.length,
-						);
-					}
-				}
+				
 
 				const newBackup = await createBackup(input);
 				const backup = await findBackupById(newBackup.backupId);

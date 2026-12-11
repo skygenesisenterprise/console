@@ -76,14 +76,6 @@ export interface HomeActivityPanel {
 	items: HomeActivityItem[];
 }
 
-/** One observed consumption against a plan limit (`null` = unlimited). */
-export interface HomeUsageRow {
-	resource: string;
-	label: string;
-	used: number;
-	limit: number | null;
-}
-
 /*
  * Input contracts of the home data builders.
  *
@@ -154,7 +146,3 @@ export interface OperationalEventFeedLike {
 	recent: OperationalEventLike[];
 }
 
-/** Observed consumption and plan limits (`stripe.getUsage`). */
-export interface PlanUsageLike {
-	resources: HomeUsageRow[];
-}

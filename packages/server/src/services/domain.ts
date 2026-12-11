@@ -9,7 +9,7 @@ import { execAsyncRemote } from "@console/server/utils/process/execAsync";
 import { manageDomain } from "@console/server/utils/traefik/domain";
 import { getPublicIpWithFallback } from "@console/server/wss/utils";
 import { TRPCError } from "@trpc/server";
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import type { z } from "zod";
 import { type apiCreateDomain, domains } from "../db/schema";
 import { type DomainScope, getDomainRequirements } from "../utils/domain-scope";
@@ -101,13 +101,7 @@ export const findDomainById = async (domainId: string) => {
 
 export const findDomainsByApplicationId = async (applicationId: string) => {
 	const domainsArray = await db.query.domains.findMany({
-		// Cloud-managed hostnames are surfaced separately with their provisioning
-		// status; keeping them out of the custom-domain list prevents users from
-		// editing the host and breaking the stable generated URL.
-		where: and(
-			eq(domains.applicationId, applicationId),
-			eq(domains.cloudManaged, false),
-		),
+		where: eq(domains.applicationId, applicationId),
 		with: {
 			application: {
 				columns: { applicationId: true, appName: true, name: true },

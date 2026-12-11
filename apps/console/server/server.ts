@@ -3,7 +3,7 @@ import {
 	createDefaultMiddlewares,
 	createDefaultServerTraefikConfig,
 	createDefaultTraefikConfig,
-	IS_CLOUD,
+	IS_PRODUCTION,
 	initCancelDeployments,
 	initCronJobs,
 	initializeNetwork,
@@ -16,7 +16,6 @@ import {
 	startCommunitySync,
 	startInternalDnsServer,
 	startTrafficCollector,
-	validateInstallation,
 	writeGatewayErrorsConfig,
 } from "@console/server";
 import { config } from "dotenv";
@@ -38,13 +37,11 @@ const dev = process.env.NODE_ENV !== "production";
 // This prevents race conditions with the install script and, in development,
 // makes sure the Compose-managed Traefik service has a config file to read from
 // the shared config path (CONSOLE_CONFIG_PATH).
-if (!IS_CLOUD) {
-	setupDirectories();
-	createDefaultTraefikConfig();
-	createDefaultServerTraefikConfig();
-	createDefaultMiddlewares();
-	console.log("✅ initialization complete");
-}
+setupDirectories();
+createDefaultTraefikConfig();
+createDefaultServerTraefikConfig();
+createDefaultMiddlewares();
+console.log("✅ initialization complete");
 
 /**
  * Deployments attach their services (and Traefik) to the shared
@@ -60,27 +57,6 @@ const ensureConsoleNetwork = async () => {
 		console.error("Failed to initialize console-network", error);
 	}
 };
-
-// Surface the instance identity state at startup: a missing, expired or
-// unauthorized identity must produce a clear diagnostic rather than a silent
-// boot (issue #75 §6). Self-hosted installs bootstrap it locally (install.sh or
-// the container entrypoint); cloud/console need a signed entitlement.
-const installation = validateInstallation();
-for (const diagnostic of installation.diagnostics) {
-	const line = `[identity] ${diagnostic.code}: ${diagnostic.message}`;
-	if (diagnostic.severity === "error") {
-		console.error(line);
-	} else if (diagnostic.severity === "warning") {
-		console.warn(line);
-	} else {
-		console.log(line);
-	}
-}
-if (!installation.healthy) {
-	console.error(
-		"[identity] this installation is not fully authorized; see the diagnostics above",
-	);
-}
 
 // Next 16 defaults the dev bundler to Turbopack even for a custom server
 // (createServer sets TURBOPACK=auto when nothing is selected). On the Pages
@@ -161,9 +137,7 @@ void app.prepare().then(async () => {
 		setupDockerContainerLogsWebSocketServer(server);
 		setupDockerContainerTerminalWebSocketServer(server);
 		setupTerminalWebSocketServer(server);
-		if (!IS_CLOUD) {
-			setupDockerStatsMonitoringSocketServer(server);
-		}
+		setupDockerStatsMonitoringSocketServer(server);
 
 		server.listen(PORT, HOST);
 		console.log(`Server Started on: http://${HOST}:${PORT}`);
@@ -176,12 +150,10 @@ void app.prepare().then(async () => {
 		// showing data the scheduler forgot to update; it is a no-op when no
 		// source is configured.
 		await startCommunitySync();
-		if (!IS_CLOUD) {
-			await ensureConsoleNetwork();
-			await setupGatewayErrors();
-			await writeGatewayErrorsConfig();
-		}
-		if (process.env.NODE_ENV === "production" && !IS_CLOUD) {
+		await ensureConsoleNetwork();
+		await setupGatewayErrors();
+		await writeGatewayErrorsConfig();
+		if (IS_PRODUCTION) {
 			createDefaultMiddlewares();
 			await initCronJobs();
 			await initSchedules();
@@ -193,15 +165,11 @@ void app.prepare().then(async () => {
 			await sendConsoleRestartNotifications();
 		}
 
-		// Same condition as the queue backend: the local worker must run
-		// whenever jobs are queued locally (including dev runs with
-		// IS_CLOUD=true), otherwise Deploy acknowledges the job and nothing
-		// ever executes.
-		if (!IS_CLOUD || process.env.NODE_ENV !== "production") {
-			console.log("Starting Deployment Worker");
-			const { startDeploymentWorker } = await import("./queues/queueSetup");
-			await startDeploymentWorker();
-		}
+		// The local worker must run whenever jobs are queued locally, otherwise
+		// Deploy acknowledges the job and nothing ever executes.
+		console.log("Starting Deployment Worker");
+		const { startDeploymentWorker } = await import("./queues/queueSetup");
+		await startDeploymentWorker();
 	} catch (e) {
 		console.error("Main Server Error", e);
 	}

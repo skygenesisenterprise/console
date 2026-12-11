@@ -21,8 +21,6 @@ interface Props {
  * (`serverId` provided) or the local web server (omitted). Not shown in cloud.
  */
 export const BuildsConcurrency = ({ serverId, label }: Props) => {
-	const { data: isCloud } = api.settings.isCloud.useQuery();
-
 	const serverQuery = api.server.one.useQuery(
 		{ serverId: serverId ?? "" },
 		{ enabled: !!serverId },
@@ -49,9 +47,6 @@ export const BuildsConcurrency = ({ serverId, label }: Props) => {
 			setValue(String(current));
 		}
 	}, [current]);
-
-	// Concurrent builds are a self-hosted feature; not shown in cloud.
-	if (isCloud) return null;
 
 	const clamp = (n: number) => Math.min(MAX_CONCURRENCY, Math.max(1, n));
 

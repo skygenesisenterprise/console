@@ -1,46 +1,4 @@
-import {
-	createCustomNotification,
-	createDiscordNotification,
-	createEmailNotification,
-	createGotifyNotification,
-	createLarkNotification,
-	createMattermostNotification,
-	createNtfyNotification,
-	createPushoverNotification,
-	createResendNotification,
-	createSlackNotification,
-	createTeamsNotification,
-	createTelegramNotification,
-	findNotificationById,
-	getWebServerSettings,
-	IS_CLOUD,
-	removeNotificationById,
-	sendCustomNotification,
-	sendDiscordNotification,
-	sendEmailNotification,
-	sendGotifyNotification,
-	sendLarkNotification,
-	sendMattermostNotification,
-	sendNtfyNotification,
-	sendPushoverNotification,
-	sendResendNotification,
-	sendServerThresholdNotifications,
-	sendSlackNotification,
-	sendTeamsNotification,
-	sendTelegramNotification,
-	updateCustomNotification,
-	updateDiscordNotification,
-	updateEmailNotification,
-	updateGotifyNotification,
-	updateLarkNotification,
-	updateMattermostNotification,
-	updateNtfyNotification,
-	updatePushoverNotification,
-	updateResendNotification,
-	updateSlackNotification,
-	updateTeamsNotification,
-	updateTelegramNotification,
-} from "@console/server";
+import { createCustomNotification, createDiscordNotification, createEmailNotification, createGotifyNotification, createLarkNotification, createMattermostNotification, createNtfyNotification, createPushoverNotification, createResendNotification, createSlackNotification, createTeamsNotification, createTelegramNotification, findNotificationById, getWebServerSettings, removeNotificationById, sendCustomNotification, sendDiscordNotification, sendEmailNotification, sendGotifyNotification, sendLarkNotification, sendMattermostNotification, sendNtfyNotification, sendPushoverNotification, sendResendNotification, sendServerThresholdNotifications, sendSlackNotification, sendTeamsNotification, sendTelegramNotification, updateCustomNotification, updateDiscordNotification, updateEmailNotification, updateGotifyNotification, updateLarkNotification, updateMattermostNotification, updateNtfyNotification, updatePushoverNotification, updateResendNotification, updateSlackNotification, updateTeamsNotification, updateTelegramNotification } from "@console/server";
 import { db } from "@console/server/db";
 import { TRPCError } from "@trpc/server";
 import { desc, eq, sql } from "drizzle-orm";
@@ -474,7 +432,7 @@ export const notificationRouter = createTRPCRouter({
 			with: {
 				slack: true,
 				telegram: true,
-				console: true,
+				discord: true,
 				email: true,
 				resend: true,
 				gotify: true,
@@ -576,15 +534,7 @@ export const notificationRouter = createTRPCRouter({
 		.mutation(async ({ input, ctx }) => {
 			try {
 				const notification = await findNotificationById(input.notificationId);
-				if (
-					IS_CLOUD &&
-					notification.organizationId !== ctx.session.activeOrganizationId
-				) {
-					throw new TRPCError({
-						code: "UNAUTHORIZED",
-						message: "You are not authorized to update this notification",
-					});
-				}
+				
 				const result = await updateGotifyNotification({
 					...input,
 					organizationId: ctx.session.activeOrganizationId,
@@ -641,15 +591,7 @@ export const notificationRouter = createTRPCRouter({
 		.mutation(async ({ input, ctx }) => {
 			try {
 				const notification = await findNotificationById(input.notificationId);
-				if (
-					IS_CLOUD &&
-					notification.organizationId !== ctx.session.activeOrganizationId
-				) {
-					throw new TRPCError({
-						code: "UNAUTHORIZED",
-						message: "You are not authorized to update this notification",
-					});
-				}
+				
 				const result = await updateNtfyNotification({
 					...input,
 					organizationId: ctx.session.activeOrganizationId,
@@ -714,15 +656,7 @@ export const notificationRouter = createTRPCRouter({
 		.mutation(async ({ input, ctx }) => {
 			try {
 				const notification = await findNotificationById(input.notificationId);
-				if (
-					IS_CLOUD &&
-					notification.organizationId !== ctx.session.activeOrganizationId
-				) {
-					throw new TRPCError({
-						code: "UNAUTHORIZED",
-						message: "You are not authorized to update this notification",
-					});
-				}
+				
 				const result = await updateMattermostNotification({
 					...input,
 					organizationId: ctx.session.activeOrganizationId,
@@ -841,15 +775,7 @@ export const notificationRouter = createTRPCRouter({
 		.mutation(async ({ input, ctx }) => {
 			try {
 				const notification = await findNotificationById(input.notificationId);
-				if (
-					IS_CLOUD &&
-					notification.organizationId !== ctx.session.activeOrganizationId
-				) {
-					throw new TRPCError({
-						code: "UNAUTHORIZED",
-						message: "You are not authorized to update this notification",
-					});
-				}
+				
 				const result = await updateLarkNotification({
 					...input,
 					organizationId: ctx.session.activeOrganizationId,
@@ -907,15 +833,7 @@ export const notificationRouter = createTRPCRouter({
 		.mutation(async ({ input, ctx }) => {
 			try {
 				const notification = await findNotificationById(input.notificationId);
-				if (
-					IS_CLOUD &&
-					notification.organizationId !== ctx.session.activeOrganizationId
-				) {
-					throw new TRPCError({
-						code: "UNAUTHORIZED",
-						message: "You are not authorized to update this notification",
-					});
-				}
+				
 				const result = await updateTeamsNotification({
 					...input,
 					organizationId: ctx.session.activeOrganizationId,
@@ -974,15 +892,7 @@ export const notificationRouter = createTRPCRouter({
 		.mutation(async ({ input, ctx }) => {
 			try {
 				const notification = await findNotificationById(input.notificationId);
-				if (
-					IS_CLOUD &&
-					notification.organizationId !== ctx.session.activeOrganizationId
-				) {
-					throw new TRPCError({
-						code: "UNAUTHORIZED",
-						message: "You are not authorized to update this notification",
-					});
-				}
+				
 				const result = await updatePushoverNotification({
 					...input,
 					organizationId: ctx.session.activeOrganizationId,

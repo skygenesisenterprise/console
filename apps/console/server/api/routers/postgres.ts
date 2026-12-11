@@ -1,29 +1,4 @@
-import {
-	checkPortInUse,
-	createMount,
-	createPostgres,
-	deployPostgres,
-	execAsync,
-	execAsyncRemote,
-	findBackupsByDbId,
-	findEnvironmentById,
-	findPostgresById,
-	findProjectById,
-	getAccessibleServerIds,
-	getContainerLogs,
-	getMountPath,
-	getServiceContainer,
-	getWebServerSettings,
-	IS_CLOUD,
-	rebuildDatabase,
-	removePostgresById,
-	removeService,
-	startService,
-	startServiceRemote,
-	stopService,
-	stopServiceRemote,
-	updatePostgresById,
-} from "@console/server";
+import { checkPortInUse, createMount, createPostgres, deployPostgres, execAsync, execAsyncRemote, findBackupsByDbId, findEnvironmentById, findPostgresById, findProjectById, getAccessibleServerIds, getContainerLogs, getMountPath, getServiceContainer, getWebServerSettings, rebuildDatabase, removePostgresById, removeService, startService, startServiceRemote, stopService, stopServiceRemote, updatePostgresById } from "@console/server";
 import { db } from "@console/server/db";
 import {
 	addNewService,
@@ -68,7 +43,7 @@ export const postgresRouter = createTRPCRouter({
 
 				const webServerSettings = await getWebServerSettings();
 				if (
-					(IS_CLOUD || webServerSettings?.remoteServersOnly) &&
+					webServerSettings?.remoteServersOnly &&
 					!input.serverId
 				) {
 					throw new TRPCError({

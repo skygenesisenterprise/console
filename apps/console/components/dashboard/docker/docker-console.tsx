@@ -46,9 +46,7 @@ export const DockerConsole = () => {
 	const [isRefreshing, setIsRefreshing] = useState(false);
 	const { data: permissions } = api.user.getPermissions.useQuery();
 	const serversQuery = api.server.withSSHKey.useQuery();
-	const cloudQuery = api.settings.isCloud.useQuery();
 	const servers = serversQuery.data;
-	const isCloud = cloudQuery.data;
 
 	const requestedServerId =
 		typeof router.query.serverId === "string"
@@ -57,27 +55,21 @@ export const DockerConsole = () => {
 	const selectedServer = servers?.find(
 		(server) => server.serverId === requestedServerId,
 	);
-	const targetCount = (servers?.length ?? 0) + Number(isCloud === false);
+	const targetCount = (servers?.length ?? 0) + 1;
 	const selectedTarget =
 		requestedServerId === "local"
 			? "local"
 			: (selectedServer?.serverId ??
-				(targetCount === 1
-					? isCloud === false
-						? "local"
-						: (servers?.[0]?.serverId ?? "all")
-					: "all"));
+				(targetCount === 1 ? "local" : (servers?.[0]?.serverId ?? "all")));
 
 	const targets = useMemo<EngineTarget[]>(() => {
 		const list: EngineTarget[] = [];
-		if (isCloud === false) {
-			list.push({
-				id: "local",
-				serverId: undefined,
-				serverName: "Notploy instance",
-				local: true,
-			});
-		}
+		list.push({
+			id: "local",
+			serverId: undefined,
+			serverName: "Console instance",
+			local: true,
+		});
 		for (const server of servers ?? []) {
 			list.push({
 				id: server.serverId,
@@ -87,7 +79,7 @@ export const DockerConsole = () => {
 			});
 		}
 		return list;
-	}, [isCloud, servers]);
+	}, [servers]);
 
 	const visibleTargets =
 		selectedTarget === "all"
@@ -121,9 +113,9 @@ export const DockerConsole = () => {
 		}
 	};
 
-	const isLoading = serversQuery.isPending || cloudQuery.isPending;
-	const isError = serversQuery.isError || cloudQuery.isError;
-	const errorMessage = serversQuery.error?.message ?? cloudQuery.error?.message;
+	const isLoading = serversQuery.isPending;
+	const isError = serversQuery.isError;
+	const errorMessage = serversQuery.error?.message;
 	const canCreateServer = !!permissions?.server.create;
 
 	return (
@@ -148,11 +140,6 @@ export const DockerConsole = () => {
 								</SelectTrigger>
 								<SelectContent>
 									<SelectItem value="all">All engines</SelectItem>
-									{isCloud === false && (
-										<SelectItem value="local">
-											Notploy instance (Local)
-										</SelectItem>
-									)}
 									{servers?.map((server) => (
 										<SelectItem key={server.serverId} value={server.serverId}>
 											{server.name}
@@ -178,14 +165,13 @@ export const DockerConsole = () => {
 						message={errorMessage ?? "Could not load Docker engines."}
 						onRetry={() => {
 							void serversQuery.refetch();
-							void cloudQuery.refetch();
 						}}
 					/>
 				) : targetCount === 0 ? (
 					<ConsoleEmpty
 						icon={ServerIcon}
 						title="No Docker Engine available"
-						description="Add a server to connect Notploy to a Docker Engine."
+						description="Add a server to connect Console to a Docker Engine."
 					>
 						{canCreateServer && (
 							<Button asChild>
@@ -201,18 +187,14 @@ export const DockerConsole = () => {
 								label="Remote engines"
 								value={servers?.length ?? 0}
 								detail={
-									isCloud === false
-										? "Includes the local Notploy engine"
-										: "All engines are remote"
+									"Includes the local Console engine"
 								}
 							/>
 							<SummaryMetric
-								label="Notploy instance"
-								value={isCloud === false ? "Local" : "Remote"}
+								label="Console instance"
+								value="Local"
 								detail={
-									isCloud === false
-										? "Docker socket of this instance"
-										: "No local engine on cloud"
+									"Docker socket of this instance"
 								}
 							/>
 							<SummaryMetric
@@ -221,7 +203,7 @@ export const DockerConsole = () => {
 									selectedTarget === "all"
 										? "All engines"
 										: selectedTarget === "local"
-											? "Notploy instance"
+											? "Console instance"
 											: (selectedServer?.name ?? "Docker Engine")
 								}
 								detail={

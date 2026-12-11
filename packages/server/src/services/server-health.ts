@@ -11,7 +11,7 @@ import {
 } from "@console/server/utils/process/execAsync";
 import { TRPCError } from "@trpc/server";
 import { and, eq, isNull } from "drizzle-orm";
-import { IS_CLOUD } from "../constants";
+
 import { getRemoteDocker } from "../utils/servers/remote-docker";
 
 export interface NetworkIpUsage {
@@ -285,12 +285,7 @@ export const getServerHealth = async (
 	serverId?: string,
 	sinceHours = 24,
 ): Promise<ServerHealthResult> => {
-	if (IS_CLOUD && !serverId) {
-		throw new TRPCError({
-			code: "BAD_REQUEST",
-			message: "Server is required",
-		});
-	}
+	
 
 	const hours = Math.max(
 		1,

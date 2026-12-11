@@ -19,7 +19,6 @@ describe("buildGatewayErrorsEnv", () => {
 			CONSOLE_GATEWAY_STATUS_URL: "https://status.example.com",
 			CONSOLE_GATEWAY_SUPPORT_URL: "javascript:alert(1)",
 			CONSOLE_GATEWAY_LOCALE: "fr",
-			IS_CLOUD: "true",
 		});
 
 		expect(env).toContain("CONSOLE_GATEWAY_BRAND_NAME=Acme");
@@ -31,7 +30,6 @@ describe("buildGatewayErrorsEnv", () => {
 		);
 		expect(env).toContain("CONSOLE_GATEWAY_LOCALE=fr");
 		expect(env).toContain("CONSOLE_GATEWAY_PORT=8080");
-		expect(env).toContain("IS_CLOUD=true");
 		expect(env.some((value) => value.startsWith("CONSOLE_GATEWAY_SUPPORT_URL="))).toBe(
 			false,
 		);
@@ -41,7 +39,6 @@ describe("buildGatewayErrorsEnv", () => {
 		const env = buildGatewayErrorsEnv({});
 		expect(env).toContain("CONSOLE_GATEWAY_BRAND_NAME=Console");
 		expect(env).toContain("CONSOLE_GATEWAY_LOCALE=en");
-		expect(env).toContain("IS_CLOUD=false");
 	});
 });
 

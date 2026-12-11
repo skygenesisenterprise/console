@@ -148,8 +148,6 @@ export const HandleObjectStorage = ({
 	const [isOpen, setIsOpen] = useState(false);
 
 	const { data: descriptors } = api.objectStorage.descriptors.useQuery();
-	const { data: isCloud } = api.settings.isCloud.useQuery();
-	const { data: servers } = api.server.withSSHKey.useQuery();
 
 	const { data: provider } = api.objectStorage.provider.useQuery(
 		{ objectStorageProviderId: objectStorageProviderId || "" },
@@ -523,37 +521,6 @@ export const HandleObjectStorage = ({
 										"Leave empty to use the default console storage path.",
 								})}
 							</>
-						)}
-
-						{isCloud && (
-							<FormField
-								control={form.control}
-								name="serverId"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>Server (required to test)</FormLabel>
-										<Select onValueChange={field.onChange} value={field.value}>
-											<SelectTrigger className="w-full">
-												<SelectValue placeholder="Select a server" />
-											</SelectTrigger>
-											<SelectContent>
-												<SelectGroup>
-													<SelectLabel>Servers</SelectLabel>
-													{servers?.map((server) => (
-														<SelectItem
-															key={server.serverId}
-															value={server.serverId}
-														>
-															{server.name}
-														</SelectItem>
-													))}
-												</SelectGroup>
-											</SelectContent>
-										</Select>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
 						)}
 
 						<DialogFooter className="flex w-full flex-row justify-between gap-2 sm:justify-between">

@@ -11,7 +11,6 @@ const config = getGatewayErrorPageConfig({
 	CONSOLE_GATEWAY_DOCS_URL: "https://docs.example.com/",
 	CONSOLE_GATEWAY_STATUS_URL: "https://status.example.com",
 	CONSOLE_GATEWAY_SUPPORT_URL: "https://support.example.com",
-	IS_CLOUD: "true",
 });
 
 describe("safeHttpUrl", () => {
@@ -33,13 +32,12 @@ describe("safeHttpUrl", () => {
 });
 
 describe("getGatewayErrorPageConfig", () => {
-	test("reads brand, links, locale and cloud flag", () => {
+	test("reads brand, links and locale", () => {
 		expect(config.brandName).toBe("Acme Cloud");
 		expect(config.docsUrl).toBe("https://docs.example.com/");
 		expect(config.statusUrl).toBe("https://status.example.com/");
 		expect(config.supportUrl).toBe("https://support.example.com/");
 		expect(config.locale).toBe("en");
-		expect(config.isCloud).toBe(true);
 	});
 
 	test("falls back to safe defaults", () => {
@@ -49,7 +47,6 @@ describe("getGatewayErrorPageConfig", () => {
 		expect(fallback.statusUrl).toBeNull();
 		expect(fallback.supportUrl).toBeNull();
 		expect(fallback.locale).toBe("en");
-		expect(fallback.isCloud).toBe(false);
 	});
 
 	test("rejects invalid links and locales", () => {
@@ -147,21 +144,14 @@ describe("renderGatewayErrorPage", () => {
 		expect(html).not.toContain("<a ");
 	});
 
-	test("shows the environment in the connection status table", () => {
-		const cloud = renderGatewayErrorPage({
+	test("shows the product name in the connection status table", () => {
+		const html = renderGatewayErrorPage({
 			error: GATEWAY_ERRORS["NP-1002"],
 			requestId: "np_0123456789abcdef0123456789abcdef",
 			timestamp: new Date("2026-01-01T00:00:00Z"),
-			config: { ...config, brandName: "Acme", isCloud: true },
-		});
-		const selfHosted = renderGatewayErrorPage({
-			error: GATEWAY_ERRORS["NP-1002"],
-			requestId: "np_0123456789abcdef0123456789abcdef",
-			timestamp: new Date("2026-01-01T00:00:00Z"),
-			config: { ...config, brandName: "Acme", isCloud: false },
+			config: { ...config, brandName: "Acme" },
 		});
 
-		expect(cloud).toContain('<p class="status-label">Cloud</p>');
-		expect(selfHosted).toContain('<p class="status-label">Self-hosted</p>');
+		expect(html).toContain('<p class="status-label">Console</p>');
 	});
 });

@@ -1,13 +1,4 @@
-import {
-	createDestination,
-	createDestinationFromObjectStorageBucket,
-	execAsync,
-	execAsyncRemote,
-	findDestinationById,
-	IS_CLOUD,
-	removeDestinationById,
-	updateDestinationById,
-} from "@console/server";
+import { createDestination, createDestinationFromObjectStorageBucket, execAsync, execAsyncRemote, findDestinationById, removeDestinationById, updateDestinationById } from "@console/server";
 import { db } from "@console/server/db";
 import { TRPCError } from "@trpc/server";
 import { desc, eq } from "drizzle-orm";
@@ -81,18 +72,9 @@ export const destinationRouter = createTRPCRouter({
 				const rcloneDestination = `:s3:${bucket}`;
 				const rcloneCommand = `rclone ls ${rcloneFlags.join(" ")} ${quote([rcloneDestination])}`;
 
-				if (IS_CLOUD && !input.serverId) {
-					throw new TRPCError({
-						code: "NOT_FOUND",
-						message: "Server not found",
-					});
-				}
+				
 
-				if (IS_CLOUD) {
-					await execAsyncRemote(input.serverId || "", rcloneCommand);
-				} else {
-					await execAsync(rcloneCommand);
-				}
+									await execAsync(rcloneCommand);
 			} catch (error) {
 				throw new TRPCError({
 					code: "BAD_REQUEST",

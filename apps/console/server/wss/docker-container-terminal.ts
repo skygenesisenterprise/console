@@ -1,9 +1,5 @@
 import type http from "node:http";
-import {
-	findServerById,
-	isManagedCloud,
-	validateRequest,
-} from "@console/server";
+import { findServerById, validateRequest } from "@console/server";
 import { spawn } from "node-pty";
 import { Client } from "ssh2";
 import { WebSocketServer } from "ws";
@@ -172,11 +168,7 @@ export const setupDockerContainerTerminalWebSocketServer = (
 						privateKey: server.sshKey?.privateKey,
 					});
 			} else {
-				if (isManagedCloud()) {
-					ws.send("This feature is not available in the cloud version.");
-					ws.close();
-					return;
-				}
+				
 				const ptyProcess = spawn(
 					"docker",
 					["exec", "-it", "-w", "/", containerId, shell],

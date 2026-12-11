@@ -1,4 +1,4 @@
-import { getRedis, IS_CLOUD, isRedisEnabled } from "@console/server";
+import { getRedis, isRedisEnabled } from "@console/server";
 import { db } from "@console/server/db";
 import {
 	execAsync,
@@ -13,10 +13,9 @@ import type { DeploymentJob } from "./queue-types";
 /**
  * Deployment queue.
  *
- * Self-hosted uses the in-memory, per-group FIFO queue by default, or a
- * Redis/BullMQ backend when `REDIS_URL` is configured (the Compose stack ships
- * a `redis` service). Cloud runs deployments directly in the background, so it
- * gets a no-op.
+ * Uses the in-memory, per-group FIFO queue by default, or a Redis/BullMQ
+ * backend when `REDIS_URL` is configured (the Compose stack ships a `redis`
+ * service).
  */
 
 interface DeploymentQueue {
@@ -34,16 +33,6 @@ interface DeploymentQueue {
 	) => number | Promise<number>;
 	clearWaiting: () => number | Promise<number>;
 }
-
-const createNoopQueue = (): DeploymentQueue => ({
-	add: () => Promise.resolve({ id: "noop" }),
-	getJobs: () => Promise.resolve([]),
-	close: () => Promise.resolve(),
-	on: () => {},
-	run: () => Promise.resolve(),
-	removeWaiting: () => 0,
-	clearWaiting: () => 0,
-});
 
 const createInMemoryQueue = (): DeploymentQueue => {
 	const queue = new InMemoryQueue({
@@ -109,17 +98,10 @@ const globalForQueue = globalThis as unknown as {
 	__consoleDeploymentQueue?: DeploymentQueue;
 };
 
-// Managed Cloud production delegates deployments to an external service, so
-// the queue is a no-op there. Everywhere else — including development runs
-// with IS_CLOUD=true — a real local worker processes deployments. Without
-// this, Deploy would acknowledge the queued job and never run anything.
-const useNoopQueue = IS_CLOUD && process.env.NODE_ENV === "production";
 if (!globalForQueue.__consoleDeploymentQueue) {
-	globalForQueue.__consoleDeploymentQueue = !useNoopQueue
-		? isRedisEnabled()
-			? createBullMqQueue()
-			: createInMemoryQueue()
-		: createNoopQueue();
+	globalForQueue.__consoleDeploymentQueue = isRedisEnabled()
+		? createBullMqQueue()
+		: createInMemoryQueue();
 }
 
 const myQueue: DeploymentQueue = globalForQueue.__consoleDeploymentQueue;
@@ -139,12 +121,10 @@ export const getJobsByComposeId = async (composeId: string) => {
 	return jobs.filter((job) => (job.data as any)?.composeId === composeId);
 };
 
-if (!IS_CLOUD) {
-	process.on("SIGTERM", () => {
-		myQueue.close();
-		process.exit(0);
-	});
-}
+process.on("SIGTERM", () => {
+	myQueue.close();
+	process.exit(0);
+});
 
 export const cleanQueuesByApplication = async (applicationId: string) => {
 	const removed = await myQueue.removeWaiting(

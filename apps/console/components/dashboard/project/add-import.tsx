@@ -90,7 +90,6 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 	const [templateInfo, setTemplateInfo] = useState<TemplateInfo | null>(null);
 
 	const slug = slugify(projectName);
-	const { data: isCloud } = api.settings.isCloud.useQuery();
 	const { data: servers } = api.server.withSSHKey.useQuery();
 	const shouldShowServerDropdown = !!(servers && servers.length > 0);
 
@@ -226,7 +225,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 												<Tooltip>
 													<TooltipTrigger asChild>
 														<FormLabel className="break-all w-fit flex flex-row gap-1 items-center">
-															Select a Server {!isCloud ? "(Optional)" : ""}
+															Select a Server (Optional)
 															<HelpCircle className="size-4 text-muted-foreground" />
 														</FormLabel>
 													</TooltipTrigger>
@@ -245,29 +244,21 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 											</TooltipProvider>
 											<Select
 												onValueChange={field.onChange}
-												defaultValue={
-													field.value || (!isCloud ? "console" : undefined)
-												}
+												defaultValue={field.value || "console"}
 											>
 												<SelectTrigger>
-													<SelectValue
-														placeholder={
-															!isCloud ? "console" : "Select a Server"
-														}
-													/>
+													<SelectValue placeholder="console" />
 												</SelectTrigger>
 												<SelectContent>
 													<SelectGroup>
-														{!isCloud && (
-															<SelectItem value="console">
-																<span className="flex items-center gap-2 justify-between w-full">
-																	<span>console</span>
-																	<span className="text-muted-foreground text-xs self-center">
-																		Default
-																	</span>
+														<SelectItem value="console">
+															<span className="flex items-center gap-2 justify-between w-full">
+																<span>console</span>
+																<span className="text-muted-foreground text-xs self-center">
+																	Default
 																</span>
-															</SelectItem>
-														)}
+															</span>
+														</SelectItem>
 														{servers?.map((server) => (
 															<SelectItem
 																key={server.serverId}
@@ -283,7 +274,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 														))}
 														<SelectLabel>
 															Servers (
-															{(servers?.length ?? 0) + (!isCloud ? 1 : 0)})
+															{(servers?.length ?? 0) + 1})
 														</SelectLabel>
 													</SelectGroup>
 												</SelectContent>

@@ -1,17 +1,4 @@
-import {
-	createNetwork,
-	findNetworkById,
-	findNetworksToSync,
-	findServerById,
-	getAccessibleServerIds,
-	getRemoteDocker,
-	IS_CLOUD,
-	importDockerNetworks,
-	inspectNetwork,
-	recreateNetwork,
-	removeNetwork,
-	resyncNetwork,
-} from "@console/server";
+import { createNetwork, findNetworkById, findNetworksToSync, findServerById, getAccessibleServerIds, getRemoteDocker, importDockerNetworks, inspectNetwork, recreateNetwork, removeNetwork, resyncNetwork } from "@console/server";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
@@ -34,12 +21,7 @@ const assertServerAccess = async (
 	serverId?: string | null,
 ) => {
 	if (!serverId) {
-		if (IS_CLOUD) {
-			throw new TRPCError({
-				code: "BAD_REQUEST",
-				message: "Select a server to inspect its Docker networks.",
-			});
-		}
+		
 		return;
 	}
 

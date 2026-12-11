@@ -53,7 +53,6 @@ interface Props {
 
 export const TransferService = ({ id, type, serverId }: Props) => {
 	const utils = api.useUtils();
-	const { data: isCloud } = api.settings.isCloud.useQuery();
 	const { data: servers } = api.server.withSSHKey.useQuery();
 	const [isOpen, setIsOpen] = useState(false);
 	const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -65,7 +64,7 @@ export const TransferService = ({ id, type, serverId }: Props) => {
 	} | null>(null);
 
 	const targets = [
-		...(!isCloud && serverId
+		...(serverId
 			? [{ serverId: LOCAL_SERVER, name: "console Server" }]
 			: []),
 		...(servers ?? []).filter((server) => server.serverId !== serverId),

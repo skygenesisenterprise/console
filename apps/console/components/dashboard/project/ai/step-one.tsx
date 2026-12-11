@@ -25,7 +25,6 @@ const examples = [
 export const StepOne = ({ setTemplateInfo, templateInfo }: any) => {
 	// Get servers from the API
 	const { data: servers } = api.server.withSSHKey.useQuery();
-	const { data: isCloud } = api.settings.isCloud.useQuery();
 	const hasServers = servers && servers.length > 0;
 	// Show dropdown logic based on cloud environment
 	// Cloud: show only if there are remote servers (no console option)
@@ -59,10 +58,7 @@ export const StepOne = ({ setTemplateInfo, templateInfo }: any) => {
 								Select the server where you want to deploy (optional)
 							</Label>
 							<Select
-								value={
-									templateInfo.server?.serverId ||
-									(!isCloud ? "console" : undefined)
-								}
+								value={templateInfo.server?.serverId || "console"}
 								onValueChange={(value) => {
 									if (value === "console") {
 										setTemplateInfo({
@@ -81,29 +77,25 @@ export const StepOne = ({ setTemplateInfo, templateInfo }: any) => {
 								}}
 							>
 								<SelectTrigger className="w-full">
-									<SelectValue
-										placeholder={!isCloud ? "console" : "Select a Server"}
-									/>
+									<SelectValue placeholder="console" />
 								</SelectTrigger>
 								<SelectContent>
 									<SelectGroup>
-										{!isCloud && (
-											<SelectItem value="console">
-												<span className="flex items-center gap-2 justify-between w-full">
-													<span>console</span>
-													<span className="text-muted-foreground text-xs self-center">
-														Default
-													</span>
+										<SelectItem value="console">
+											<span className="flex items-center gap-2 justify-between w-full">
+												<span>console</span>
+												<span className="text-muted-foreground text-xs self-center">
+													Default
 												</span>
-											</SelectItem>
-										)}
+											</span>
+										</SelectItem>
 										{servers?.map((server) => (
 											<SelectItem key={server.serverId} value={server.serverId}>
 												{server.name}
 											</SelectItem>
 										))}
 										<SelectLabel>
-											Servers ({servers?.length + (!isCloud ? 1 : 0)})
+											Servers ({servers?.length + 1})
 										</SelectLabel>
 									</SelectGroup>
 								</SelectContent>

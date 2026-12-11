@@ -4,7 +4,6 @@ export interface GatewayErrorPageConfig {
 	statusUrl: string | null;
 	supportUrl: string | null;
 	locale: string;
-	isCloud: boolean;
 }
 
 const MAX_BRAND_NAME_LENGTH = 64;
@@ -39,8 +38,6 @@ export const getGatewayErrorPageConfig = (
 			MAX_BRAND_NAME_LENGTH,
 		) ?? "Console";
 	const locale = readString(env.CONSOLE_GATEWAY_LOCALE);
-	const isCloud =
-		env.IS_CLOUD === "true" || env.CONSOLE_PRODUCT === "cloud";
 
 	return {
 		brandName: brandName || "Console",
@@ -48,6 +45,5 @@ export const getGatewayErrorPageConfig = (
 		statusUrl: safeHttpUrl(env.CONSOLE_GATEWAY_STATUS_URL),
 		supportUrl: safeHttpUrl(env.CONSOLE_GATEWAY_SUPPORT_URL),
 		locale: locale && LOCALE_PATTERN.test(locale) ? locale : "en",
-		isCloud,
 	};
 };

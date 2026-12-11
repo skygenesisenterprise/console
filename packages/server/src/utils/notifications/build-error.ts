@@ -50,7 +50,7 @@ export const sendBuildErrorNotifications = async ({
 		),
 		with: {
 			email: true,
-			console: true,
+			discord: true,
 			telegram: true,
 			slack: true,
 			resend: true,
@@ -68,7 +68,7 @@ export const sendBuildErrorNotifications = async ({
 		const {
 			email,
 			resend,
-			console,
+			discord,
 			telegram,
 			slack,
 			gotify,
@@ -109,13 +109,13 @@ export const sendBuildErrorNotifications = async ({
 				}
 			}
 
-			if (console) {
+			if (discord) {
 				const decorate = (decoration: string, text: string) =>
-					`${console.decoration ? decoration : ""} ${text}`.trim();
+					`${discord.decoration ? decoration : ""} ${text}`.trim();
 
 				const limitCharacter = 800;
 				const truncatedErrorMessage = errorMessage.substring(0, limitCharacter);
-				await sendDiscordNotification(console, {
+				await sendDiscordNotification(discord, {
 					title: decorate(">", "`⚠️` Build Failed"),
 					color: 0xed4245,
 					fields: [

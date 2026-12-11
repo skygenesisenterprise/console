@@ -6,7 +6,6 @@ import { backupRouter } from "./routers/backup";
 import { bitbucketRouter } from "./routers/bitbucket";
 import { certificateRouter } from "./routers/certificate";
 import { cicdRouter } from "./routers/cicd";
-import { cloudDomainRouter } from "./routers/cloud-domain";
 import { clusterRouter } from "./routers/cluster";
 import { communityRouter } from "./routers/community";
 import { composeRouter } from "./routers/compose";
@@ -60,7 +59,6 @@ import { serviceRouter } from "./routers/service";
 import { settingsRouter } from "./routers/settings";
 import { sshRouter } from "./routers/ssh-key";
 import { statusRouter } from "./routers/status";
-import { stripeRouter } from "./routers/stripe";
 import { swarmRouter } from "./routers/swarm";
 import { tagRouter } from "./routers/tag";
 import { trafficRouter } from "./routers/traffic";
@@ -93,7 +91,6 @@ export const appRouter = createTRPCRouter({
 	dockerDiskUsage: dockerDiskUsageRouter,
 	dockerImage: dockerImageRouter,
 	dockerVolume: dockerVolumeRouter,
-	cloudDomain: cloudDomainRouter,
 	domain: domainRouter,
 	gitea: giteaRouter,
 	gitProvider: gitProviderRouter,
@@ -123,7 +120,6 @@ export const appRouter = createTRPCRouter({
 	settings: settingsRouter,
 	status: statusRouter,
 	sshKey: sshRouter,
-	stripe: stripeRouter,
 	swarm: swarmRouter,
 	user: userRouter,
 	vaultProvider: vaultProviderRouter,

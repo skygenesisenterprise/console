@@ -1,28 +1,4 @@
-import {
-	checkPortInUse,
-	createMongo,
-	createMount,
-	deployMongo,
-	execAsync,
-	execAsyncRemote,
-	findBackupsByDbId,
-	findEnvironmentById,
-	findMongoById,
-	findProjectById,
-	getAccessibleServerIds,
-	getContainerLogs,
-	getServiceContainer,
-	getWebServerSettings,
-	IS_CLOUD,
-	rebuildDatabase,
-	removeMongoById,
-	removeService,
-	startService,
-	startServiceRemote,
-	stopService,
-	stopServiceRemote,
-	updateMongoById,
-} from "@console/server";
+import { checkPortInUse, createMongo, createMount, deployMongo, execAsync, execAsyncRemote, findBackupsByDbId, findEnvironmentById, findMongoById, findProjectById, getAccessibleServerIds, getContainerLogs, getServiceContainer, getWebServerSettings, rebuildDatabase, removeMongoById, removeService, startService, startServiceRemote, stopService, stopServiceRemote, updateMongoById } from "@console/server";
 import { db } from "@console/server/db";
 import {
 	addNewService,
@@ -66,7 +42,7 @@ export const mongoRouter = createTRPCRouter({
 
 				const webServerSettings = await getWebServerSettings();
 				if (
-					(IS_CLOUD || webServerSettings?.remoteServersOnly) &&
+					webServerSettings?.remoteServersOnly &&
 					!input.serverId
 				) {
 					throw new TRPCError({

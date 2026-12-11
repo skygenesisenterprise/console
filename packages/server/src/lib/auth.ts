@@ -8,7 +8,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { admin, organization, twoFactor } from "better-auth/plugins";
 import { and, desc, eq } from "drizzle-orm";
-import { IS_CLOUD } from "../constants";
+
 import { db } from "../db";
 import * as schema from "../db/schema";
 import {
@@ -36,9 +36,7 @@ import { webauthnTwoFactor } from "./plugins/webauthn-two-factor";
 
 const resolveTrustedOrigins = async (opts?: { request?: Request }) => {
 	try {
-		if (IS_CLOUD) {
-			return await getTrustedOrigins();
-		}
+		
 		const [trustedOrigins, settings] = await Promise.all([
 			getTrustedOrigins(),
 			getWebServerSettings(),
@@ -122,13 +120,13 @@ const createBetterAuth = () =>
 			"/organization/create",
 			"/organization/update",
 			"/organization/delete",
-			...(!IS_CLOUD ? ["/verify-email"] : []),
+			...(!false ? ["/verify-email"] : []),
 		],
 		secret: betterAuthSecret,
 		onAPIError: {
 			errorURL: "/",
 		},
-		...(!IS_CLOUD
+		...(!false
 			? {
 					advanced: {
 						useSecureCookies: false,
@@ -197,7 +195,7 @@ const createBetterAuth = () =>
 					ctx.path === "/webauthn-2fa/generate-options" ||
 					ctx.path === "/webauthn-2fa/verify";
 
-				if (!IS_CLOUD && isBlockedAuthPath) {
+				if (!false && isBlockedAuthPath) {
 					const settings = await getWebServerSettings();
 					if (settings?.enforceSSO) {
 						throw new APIError("FORBIDDEN", {
@@ -213,20 +211,14 @@ const createBetterAuth = () =>
 			autoSignInAfterVerification: true,
 			sendOnSignIn: true,
 			sendVerificationEmail: async ({ user, url }) => {
-				if (IS_CLOUD) {
-					await sendVerificationEmail({
-						userName: user.name || "User",
-						email: user.email,
-						verificationUrl: url,
-					});
-				}
+				
 			},
 		},
 		emailAndPassword: {
 			enabled: true,
-			autoSignIn: !IS_CLOUD,
+			autoSignIn: !false,
 			requireEmailVerification:
-				IS_CLOUD && process.env.NODE_ENV === "production",
+				false && process.env.NODE_ENV === "production",
 			password: {
 				async hash(password) {
 					return bcrypt.hashSync(password, 10);
@@ -252,8 +244,7 @@ const createBetterAuth = () =>
 						if (context?.path.includes("/scim")) {
 							return { data: { emailVerified: true } };
 						}
-						if (!IS_CLOUD) {
-							const xConsoleToken =
+													const xConsoleToken =
 								context?.request?.headers?.get("x-console-token");
 							if (xConsoleToken) {
 								let invitation: Awaited<ReturnType<typeof getUserByToken>>;
@@ -297,7 +288,6 @@ const createBetterAuth = () =>
 									});
 								}
 							}
-						}
 					},
 					after: async (user, context) => {
 						const isSSORequest = context?.path.includes("/sso");
@@ -307,36 +297,13 @@ const createBetterAuth = () =>
 							where: eq(schema.member.role, "owner"),
 						});
 
-						if (!IS_CLOUD && !isAdminPresent) {
+						if (!false && !isAdminPresent) {
 							await updateWebServerSettings({
 								serverIp: await getPublicIpWithFallback(),
 							});
 						}
 
-						if (IS_CLOUD) {
-							try {
-								const hutk = getHubSpotUTK(
-									context?.request?.headers?.get("cookie") || undefined,
-								);
-								// Cast to include additional fields
-								const userWithFields = user as typeof user & {
-									lastName?: string;
-								};
-								const hubspotSuccess = await submitToHubSpot(
-									{
-										email: user.email,
-										firstName: user.name || "", // name is mapped to firstName column
-										lastName: userWithFields.lastName || "",
-									},
-									hutk,
-								);
-								if (!hubspotSuccess) {
-									console.error("Failed to submit to HubSpot");
-								}
-							} catch (error) {
-								console.error("Error submitting to HubSpot", error);
-							}
-						}
+						
 
 						// Directory sign-in provisions its own org membership in the
 						// `/sign-in/ldap` endpoint, so skip the SSO org bootstrap here.
@@ -537,7 +504,7 @@ const createBetterAuth = () =>
 			// maps to the admin plugin's `banned` field and is rejected without it.
 			// adminRoles: [] keeps every /admin/* endpoint locked on self-hosted.
 			admin(
-				IS_CLOUD
+				false
 					? { adminUserIds: [process.env.USER_ADMIN_ID as string] }
 					: { adminRoles: [] },
 			),

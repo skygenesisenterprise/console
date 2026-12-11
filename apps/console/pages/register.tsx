@@ -1,9 +1,7 @@
 import { standardSchemaResolver as zodResolver } from "@hookform/resolvers/standard-schema";
 import {
-	DiscordLogoIcon,
 	EyeIcon,
 	EyeSlashIcon,
-	GithubLogoIcon,
 	GlobeIcon,
 	WarningCircleIcon,
 } from "@phosphor-icons/react";
@@ -15,9 +13,7 @@ import {
 	Link as KumoLink,
 	Text,
 } from "@console/react";
-import { IS_CLOUD, isAdminPresent } from "@console/server";
-import { validateRequest } from "@console/server/lib/auth";
-import { readOnboardingStatus } from "@console/server/services/onboarding";
+import { isAdminPresent } from "@console/server";
 import type { GetServerSidePropsContext } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
@@ -25,7 +21,6 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
-import { pushToDataLayer } from "@/lib/analytics";
 import { authClient } from "@/lib/auth-client";
 import { appRouter } from "@/server/api/root";
 import { generateServerSideHelper } from "@/utils/create-server-helpers";
@@ -46,61 +41,9 @@ const RegisterSchema = z
 
 type RegisterForm = z.infer<typeof RegisterSchema>;
 
-const REGISTER_PATH = "/register";
 const LOGIN_PATH = "/login";
 /** The organization step owns onboarding after the user account exists. */
 const CREATE_ACCOUNT_PATH = "/create-account";
-
-function GoogleMark({ className = "size-4" }: { className?: string }) {
-	return (
-		<svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
-			<path
-				fill="#4285F4"
-				d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-			/>
-			<path
-				fill="#34A853"
-				d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-			/>
-			<path
-				fill="#FBBC05"
-				d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-			/>
-			<path
-				fill="#EA4335"
-				d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-			/>
-		</svg>
-	);
-}
-
-function MicrosoftMark({ className = "size-4" }: { className?: string }) {
-	return (
-		<svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
-			<path fill="#F25022" d="M2 2h9.5v9.5H2z" />
-			<path fill="#7FBA00" d="M12.5 2H22v9.5h-9.5z" />
-			<path fill="#00A4EF" d="M2 12.5h9.5V22H2z" />
-			<path fill="#FFB900" d="M12.5 12.5H22V22h-9.5z" />
-		</svg>
-	);
-}
-
-function OrDivider() {
-	return (
-		<div className="my-6 flex items-center gap-4" aria-hidden="true">
-			<span className="h-px flex-1 bg-zenth-line" />
-			<Text
-				variant="secondary"
-				size="xs"
-				as="span"
-				DANGEROUS_className="font-medium tracking-[0.1em] uppercase"
-			>
-				or
-			</Text>
-			<span className="h-px flex-1 bg-zenth-line" />
-		</div>
-	);
-}
 
 /** Text link built on the design-system Link (no app-specific styling). */
 function AuthLink({
@@ -126,18 +69,9 @@ function AuthLink({
 	);
 }
 
-interface Props {
-	IS_CLOUD: boolean;
-}
-
-type SocialProvider = "google" | "github" | "discord" | "microsoft";
-
-export default function RegisterPage({ IS_CLOUD }: Props) {
+export default function RegisterPage() {
 	const router = useRouter();
 	const [isRegisterLoading, setIsRegisterLoading] = useState(false);
-	const [socialLoading, setSocialLoading] = useState<SocialProvider | null>(
-		null,
-	);
 	const [error, setError] = useState<string | null>(null);
 	const [showPassword, setShowPassword] = useState(false);
 	const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -174,34 +108,6 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [router.query.error]);
 
-	const onSocialSignUp = async (provider: SocialProvider) => {
-		setSocialLoading(provider);
-		try {
-			const { error } = await authClient.signIn.social({
-				provider,
-				// Existing accounts finish on the sign-in page, new accounts continue
-				// to the organization step.
-				callbackURL: LOGIN_PATH,
-				newUserCallbackURL: CREATE_ACCOUNT_PATH,
-				errorCallbackURL: REGISTER_PATH,
-			});
-			if (error) {
-				const message = error.message || `Could not sign up with ${provider}`;
-				toast.error(message);
-				setError(message);
-			}
-		} catch (caught) {
-			const message =
-				caught instanceof Error
-					? caught.message
-					: `Could not sign up with ${provider}`;
-			toast.error(message);
-			setError(message);
-		} finally {
-			setSocialLoading(null);
-		}
-	};
-
 	const onSubmit = async (values: RegisterForm) => {
 		setIsRegisterLoading(true);
 		setError(null);
@@ -221,13 +127,9 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 				return;
 			}
 
-			if (IS_CLOUD) {
-				pushToDataLayer("sign_up", { method: "email" });
-			}
-
-			// Cloud installations disable `autoSignIn` on sign-up, so the account
-			// exists without a session yet. Open it explicitly before onboarding:
-			// without one, /create-account would send the new account to /login.
+			// The account may be created without a session when email verification
+			// is required. Open it explicitly before onboarding: without a session,
+			// /create-account would send the new account back to /login.
 			const { data: signedIn } = await authClient.getSession();
 			if (!signedIn?.session) {
 				const { error: signInError } = await authClient.signIn.email({
@@ -266,59 +168,10 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 
 	const registerPanel = (
 		<>
-			{IS_CLOUD && (
-				<div className="mt-6 grid grid-cols-2 gap-2">
-					<Button
-						variant="outline"
-						size="lg"
-						className="w-full justify-center"
-						loading={socialLoading === "google"}
-						disabled={socialLoading !== null}
-						onClick={() => onSocialSignUp("google")}
-					>
-						<GoogleMark />
-						Google
-					</Button>
-					<Button
-						variant="outline"
-						size="lg"
-						className="w-full justify-center"
-						icon={GithubLogoIcon}
-						loading={socialLoading === "github"}
-						disabled={socialLoading !== null}
-						onClick={() => onSocialSignUp("github")}
-					>
-						GitHub
-					</Button>
-					<Button
-						variant="outline"
-						size="lg"
-						className="w-full justify-center"
-						icon={DiscordLogoIcon}
-						loading={socialLoading === "discord"}
-						disabled={socialLoading !== null}
-						onClick={() => onSocialSignUp("discord")}
-					>
-						Discord
-					</Button>
-					<Button
-						variant="outline"
-						size="lg"
-						className="w-full justify-center"
-						loading={socialLoading === "microsoft"}
-						disabled={socialLoading !== null}
-						onClick={() => onSocialSignUp("microsoft")}
-					>
-						<MicrosoftMark />
-						Microsoft
-					</Button>
-				</div>
-			)}
-			{IS_CLOUD && <OrDivider />}
 			<form
 				method="post"
 				onSubmit={registerForm.handleSubmit(onSubmit)}
-				className={IS_CLOUD ? "mt-6 space-y-5" : "mt-8 space-y-5"}
+				className="mt-8 space-y-5"
 				id="register-form"
 			>
 				<Field
@@ -509,33 +362,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 	// correctly on the server (no flash of default branding).
 	await helpers.whitelabeling.getPublic.prefetch();
 
-	if (IS_CLOUD) {
-		try {
-			const { user, session } = await validateRequest(context.req);
-			if (user) {
-				// The active organization stored on the session may have been
-				// deleted since: persisted memberships decide the destination.
-				const status = await readOnboardingStatus(
-					user.id,
-					session?.activeOrganizationId,
-				);
-				return {
-					redirect: {
-						permanent: false,
-						destination: status.destination ?? CREATE_ACCOUNT_PATH,
-					},
-				};
-			}
-		} catch {}
-
-		return {
-			props: {
-				trpcState: helpers.dehydrate(),
-				IS_CLOUD: true,
-			},
-		};
-	}
-
 	const hasAdmin = await isAdminPresent();
 
 	if (hasAdmin) {
@@ -550,7 +376,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 	return {
 		props: {
 			trpcState: helpers.dehydrate(),
-			IS_CLOUD: false,
 		},
 	};
 }

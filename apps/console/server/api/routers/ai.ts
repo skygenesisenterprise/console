@@ -1,4 +1,4 @@
-import { IS_CLOUD } from "@console/server/constants";
+
 import {
 	apiCreateAi,
 	apiSaveAiCustomProviders,
@@ -218,7 +218,7 @@ export const aiRouter = createTRPCRouter({
 						apiKey: aiSettings.apiKey,
 					},
 					model: aiSettings.model,
-					allowPrivateNetworks: !IS_CLOUD,
+					allowPrivateNetworks: !false,
 					prompt: `You are a DevOps engineer analyzing ${contextLabel} logs. Analyze the following logs and provide:
 
 1. **Summary**: A brief summary of what's happening
@@ -285,12 +285,7 @@ ${input.logs}`,
 			const project = await findProjectById(environment.projectId);
 			await checkServiceAccess(ctx, environment.projectId, "create");
 
-			if (IS_CLOUD && !input.serverId) {
-				throw new TRPCError({
-					code: "UNAUTHORIZED",
-					message: "You need to use a server to create a compose",
-				});
-			}
+			
 
 			const projectName = slugify(`${project.name} ${input.id}`);
 

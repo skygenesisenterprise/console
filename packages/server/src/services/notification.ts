@@ -25,7 +25,7 @@ import {
 	type apiUpdateTeams,
 	type apiUpdateTelegram,
 	custom,
-	console,
+	discord,
 	email,
 	gotify,
 	lark,
@@ -240,7 +240,7 @@ export const createDiscordNotification = async (
 ) => {
 	await db.transaction(async (tx) => {
 		const newDiscord = await tx
-			.insert(console)
+			.insert(discord)
 			.values({
 				webhookUrl: input.webhookUrl,
 				decoration: input.decoration,
@@ -251,14 +251,14 @@ export const createDiscordNotification = async (
 		if (!newDiscord) {
 			throw new TRPCError({
 				code: "BAD_REQUEST",
-				message: "Error input: Inserting console",
+				message: "Error input: Inserting Discord",
 			});
 		}
 
 		const newDestination = await tx
 			.insert(notifications)
 			.values({
-				consoleId: newDiscord.consoleId,
+				discordId: newDiscord.discordId,
 				name: input.name,
 				appDeploy: input.appDeploy,
 				appBuildError: input.appBuildError,
@@ -267,7 +267,7 @@ export const createDiscordNotification = async (
 				volumeBackup: input.volumeBackup,
 				consoleRestart: input.consoleRestart,
 				dockerCleanup: input.dockerCleanup,
-				notificationType: "console",
+				notificationType: "discord",
 				organizationId: organizationId,
 				serverThreshold: input.serverThreshold,
 			})
@@ -315,12 +315,12 @@ export const updateDiscordNotification = async (
 		}
 
 		await tx
-			.update(console)
+			.update(discord)
 			.set({
 				webhookUrl: input.webhookUrl,
 				decoration: input.decoration,
 			})
-			.where(eq(console.consoleId, input.consoleId))
+			.where(eq(discord.discordId, input.discordId))
 			.returning()
 			.then((value) => value[0]);
 
@@ -816,7 +816,7 @@ export const findNotificationById = async (notificationId: string) => {
 		with: {
 			slack: true,
 			telegram: true,
-			console: true,
+			discord: true,
 			email: true,
 			resend: true,
 			gotify: true,

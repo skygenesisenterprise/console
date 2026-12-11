@@ -20,7 +20,7 @@ import {
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
-import { IS_CLOUD } from "../constants";
+
 import { findServerById } from "./server";
 import { getWebServerSettings } from "./web-server-settings";
 
@@ -189,7 +189,7 @@ export const saveCustomAiProviders = async (
 	const seen = new Set<string>();
 	const normalized = providers.map((provider) => {
 		const apiUrl = normalizeApiUrl(provider.apiUrl);
-		validateAiEndpointUrl(apiUrl, { allowPrivateNetworks: !IS_CLOUD });
+		validateAiEndpointUrl(apiUrl, { allowPrivateNetworks: !false });
 		if (seen.has(apiUrl)) {
 			throw new TRPCError({
 				code: "BAD_REQUEST",
@@ -253,7 +253,7 @@ export const saveAiSettings = async (
 		});
 	}
 
-	validateAiEndpointUrl(apiUrl, { allowPrivateNetworks: !IS_CLOUD });
+	validateAiEndpointUrl(apiUrl, { allowPrivateNetworks: !false });
 
 	const customProviders = await getCustomAiProviders(organizationId);
 	if (customProviders.length > 0) {
@@ -354,7 +354,7 @@ export const getAiModelsForSetting = async ({
 			apiUrl: resolvedUrl,
 			apiKey: apiKey?.trim() || existing?.apiKey || "",
 		},
-		{ allowPrivateNetworks: !IS_CLOUD },
+		{ allowPrivateNetworks: !false },
 	);
 };
 
@@ -381,7 +381,7 @@ export const testAiConnectionForSetting = async ({
 				apiKey: apiKey?.trim() || existing?.apiKey || "",
 			},
 			model,
-			allowPrivateNetworks: !IS_CLOUD,
+			allowPrivateNetworks: !false,
 		});
 
 		if (existing) {
@@ -461,10 +461,8 @@ export const suggestVariants = async ({
 		}
 
 		let ip = "";
-		if (!IS_CLOUD) {
-			const settings = await getWebServerSettings();
+					const settings = await getWebServerSettings();
 			ip = settings?.serverIp || "";
-		}
 
 		if (serverId) {
 			const server = await findServerById(serverId);
@@ -517,7 +515,7 @@ export const suggestVariants = async ({
 			},
 			model: aiSettings.model,
 			schema: fullSchema,
-			allowPrivateNetworks: !IS_CLOUD,
+			allowPrivateNetworks: !false,
 			prompt: `
 		    Act as advanced DevOps engineer. Analyze the user's request and generate up to 3 deployment suggestions, each with a complete docker compose configuration.
 

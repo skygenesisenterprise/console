@@ -56,7 +56,6 @@ const STEPS = [
  * talks to the origin it is given.
  */
 export const ShowConnectEditor = () => {
-	const { data: isCloud } = api.settings.isCloud.useQuery();
 	const [origin, setOrigin] = useState("");
 
 	useEffect(() => {
@@ -89,9 +88,7 @@ export const ShowConnectEditor = () => {
 			</CardHeader>
 			<CardContent className="space-y-4 border-t pt-5">
 				<div className="flex items-center gap-2 text-sm text-muted-foreground">
-					<Badge variant="secondary">
-						{isCloud ? "Console Cloud" : "Self-hosted"}
-					</Badge>
+					<Badge variant="secondary">Console</Badge>
 					<span>
 						The extension connects to this instance over the same API as the CLI
 						and SDK, using an API key from the list below.

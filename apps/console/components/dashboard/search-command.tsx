@@ -59,7 +59,6 @@ export const SearchCommand = () => {
 	const { data } = api.project.all.useQuery(undefined, {
 		enabled: !!session,
 	});
-	const { data: isCloud } = api.settings.isCloud.useQuery();
 
 	React.useEffect(() => {
 		const down = (e: KeyboardEvent) => {
@@ -181,9 +180,7 @@ export const SearchCommand = () => {
 						>
 							Deployments
 						</CommandItem>
-						{!isCloud && (
-							<>
-								<CommandItem
+						<CommandItem
 									onSelect={() => {
 										router.push("/dashboard/monitoring");
 										setOpen(false);
@@ -215,8 +212,7 @@ export const SearchCommand = () => {
 								>
 									Requests
 								</CommandItem>
-							</>
-						)}
+							
 						<CommandItem
 							onSelect={() => {
 								router.push("/dashboard/settings/server");

@@ -1,10 +1,6 @@
 import { spawn } from "node:child_process";
 import type http from "node:http";
-import {
-	findServerById,
-	isManagedCloud,
-	validateRequest,
-} from "@console/server";
+import { findServerById, validateRequest } from "@console/server";
 import { encodeBase64 } from "@console/server/utils/docker/utils";
 import {
 	createRedactingLineBuffer,
@@ -168,12 +164,7 @@ export const setupDeploymentLogsWebSocketServer = (
 						privateKey: server.sshKey?.privateKey,
 					});
 			} else {
-				if (isManagedCloud()) {
-					ws.send("This feature is not available in the cloud version.");
-					ws.close();
-					cleanup();
-					return;
-				}
+				
 				const redactor = createRedactingLineBuffer();
 				tailProcess = spawn("tail", ["-n", "+1", "-f", logPath]);
 

@@ -1,16 +1,10 @@
-import {
-	type Bitbucket,
-	getBitbucketHeaders,
-	IS_CLOUD,
-	shouldDeploy,
-} from "@console/server";
+import { type Bitbucket, getBitbucketHeaders, shouldDeploy } from "@console/server";
 import { db } from "@console/server/db";
 import { eq } from "drizzle-orm";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { applications } from "@/server/db/schema";
 import type { DeploymentJob } from "@/server/queues/queue-types";
 import { myQueue } from "@/server/queues/queueSetup";
-import { deploy } from "@/server/utils/deploy";
 
 /**
  * Log a webhook handler error server-side without leaking its shape to the HTTP
@@ -269,13 +263,7 @@ export default async function handler(
 				server: !!application.serverId,
 			};
 
-			if (IS_CLOUD && application.serverId) {
-				jobData.serverId = application.serverId;
-				deploy(jobData).catch((error) => {
-					console.error("Background deployment failed:", error);
-				});
-			} else {
-				await myQueue.add(
+							await myQueue.add(
 					"deployments",
 					{ ...jobData },
 					{
@@ -283,7 +271,6 @@ export default async function handler(
 						removeOnFail: true,
 					},
 				);
-			}
 		} catch (error) {
 			logWebhookError("Error deploying Application:", error);
 			res.status(400).json({ message: "Error deploying Application" });

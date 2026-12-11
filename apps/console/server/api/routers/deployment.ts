@@ -1,20 +1,4 @@
-import {
-	execAsync,
-	execAsyncRemote,
-	findAllDeploymentsByApplicationId,
-	findAllDeploymentsByComposeId,
-	findAllDeploymentsByServerId,
-	findAllDeploymentsCentralized,
-	findDeploymentsCentralizedPage,
-	findHomeDeploymentsCentralized,
-	findDeploymentById,
-	findScheduleById,
-	IS_CLOUD,
-	readDeploymentLogs,
-	removeDeployment,
-	resolveServicePath,
-	updateDeploymentStatus,
-} from "@console/server";
+import { execAsync, execAsyncRemote, findAllDeploymentsByApplicationId, findAllDeploymentsByComposeId, findAllDeploymentsByServerId, findAllDeploymentsCentralized, findDeploymentsCentralizedPage, findHomeDeploymentsCentralized, findDeploymentById, findScheduleById, readDeploymentLogs, removeDeployment, resolveServicePath, updateDeploymentStatus } from "@console/server";
 import { db } from "@console/server/db";
 import {
 	checkServicePermissionAndAccess,
@@ -148,18 +132,7 @@ export const deploymentRouter = createTRPCRouter({
 		const orgId = ctx.session.activeOrganizationId;
 		let rows: QueueJobRow[];
 
-		if (IS_CLOUD) {
-			const servers = await db.query.server.findMany({
-				where: eq(server.organizationId, orgId),
-				columns: { serverId: true },
-			});
-			const serverRowsArrays = await Promise.all(
-				servers.map(({ serverId }) => fetchDeployApiJobs(serverId)),
-			);
-			rows = serverRowsArrays.flat();
-			rows.sort((a, b) => (b.timestamp ?? 0) - (a.timestamp ?? 0));
-		} else {
-			const jobs = await myQueue.getJobs();
+					const jobs = await myQueue.getJobs();
 			const jobRows = await Promise.all(
 				jobs.map(async (job) => {
 					const state = await job.getState();
@@ -177,7 +150,6 @@ export const deploymentRouter = createTRPCRouter({
 			);
 			jobRows.sort((a, b) => (b.timestamp ?? 0) - (a.timestamp ?? 0));
 			rows = jobRows;
-		}
 
 		return Promise.all(
 			rows.map(async (row) => ({

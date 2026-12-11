@@ -62,7 +62,6 @@ const randomImages = [
 
 export const ProfileForm = () => {
 	const { data, refetch, isPending } = api.user.get.useQuery();
-	const { data: isCloud } = api.settings.isCloud.useQuery();
 
 	const {
 		mutateAsync,
@@ -406,33 +405,7 @@ export const ProfileForm = () => {
 											</FormItem>
 										)}
 									/>
-									{isCloud && (
-										<FormField
-											control={form.control}
-											name="allowImpersonation"
-											render={({ field }) => (
-												<FormItem className="flex flex-row items-center justify-between p-3 mt-4 border rounded-lg shadow-xs">
-													<div className="space-y-0.5">
-														<FormLabel>Allow Impersonation</FormLabel>
-														<FormDescription>
-															Enable this option to allow Notploy Cloud
-															administrators to temporarily access your account
-															for troubleshooting and support purposes. This
-															helps them quickly identify and resolve any issues
-															you may encounter.
-														</FormDescription>
-													</div>
-													<FormControl>
-														<Switch
-															checked={field.value}
-															onCheckedChange={field.onChange}
-														/>
-													</FormControl>
-												</FormItem>
-											)}
-										/>
-									)}
-								</div>
+									</div>
 
 								<div className="flex items-center justify-end gap-2">
 									<Button type="submit" isLoading={isUpdating}>

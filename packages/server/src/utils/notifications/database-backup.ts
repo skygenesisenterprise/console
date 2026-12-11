@@ -51,7 +51,7 @@ export const sendDatabaseBackupNotifications = async ({
 		),
 		with: {
 			email: true,
-			console: true,
+			discord: true,
 			telegram: true,
 			slack: true,
 			resend: true,
@@ -69,7 +69,7 @@ export const sendDatabaseBackupNotifications = async ({
 		const {
 			email,
 			resend,
-			console,
+			discord,
 			telegram,
 			slack,
 			gotify,
@@ -110,11 +110,11 @@ export const sendDatabaseBackupNotifications = async ({
 				}
 			}
 
-			if (console) {
+			if (discord) {
 				const decorate = (decoration: string, text: string) =>
-					`${console.decoration ? decoration : ""} ${text}`.trim();
+					`${discord.decoration ? decoration : ""} ${text}`.trim();
 
-				await sendDiscordNotification(console, {
+				await sendDiscordNotification(discord, {
 					title:
 						type === "success"
 							? decorate(">", "`✅` Database Backup Successful")

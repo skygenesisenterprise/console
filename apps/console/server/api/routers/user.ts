@@ -1,19 +1,4 @@
-import {
-	createApiKey,
-	createOrganizationUserWithCredentials,
-	findNotificationById,
-	findOrganizationById,
-	findUserById,
-	getConsoleUrl,
-	getUserByToken,
-	getWebServerSettings,
-	IS_CLOUD,
-	removeUserById,
-	renderInvitationEmail,
-	sendEmailNotification,
-	sendResendNotification,
-	updateUser,
-} from "@console/server";
+import { createApiKey, createOrganizationUserWithCredentials, findNotificationById, findOrganizationById, findUserById, getConsoleUrl, getUserByToken, getWebServerSettings, removeUserById, renderInvitationEmail, sendEmailNotification, sendResendNotification, updateUser } from "@console/server";
 import { db } from "@console/server/db";
 import {
 	account,
@@ -164,9 +149,7 @@ export const userRouter = createTRPCRouter({
 		return resolvePermissions(ctx);
 	}),
 	haveRootAccess: protectedProcedure.query(async ({ ctx }) => {
-		if (!IS_CLOUD) {
-			return false;
-		}
+					return false;
 		if (
 			process.env.USER_ADMIN_ID === ctx.user.id ||
 			ctx.session?.impersonatedBy === process.env.USER_ADMIN_ID
@@ -382,9 +365,7 @@ export const userRouter = createTRPCRouter({
 			}),
 		)
 		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD) {
-				return true;
-			}
+			
 
 			// Ensure the acting user has admin privileges in the active organization
 			if (ctx.user.role !== "owner" && ctx.user.role !== "admin") {
@@ -753,13 +734,7 @@ export const userRouter = createTRPCRouter({
 			}),
 		)
 		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD) {
-				throw new TRPCError({
-					code: "FORBIDDEN",
-					message:
-						"Creating users with initial credentials is only available in self-hosted mode",
-				});
-			}
+			
 
 			if (!ctx.session.activeOrganizationId) {
 				throw new TRPCError({
@@ -790,9 +765,7 @@ export const userRouter = createTRPCRouter({
 			}),
 		)
 		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD) {
-				return;
-			}
+			
 
 			const notification = await findNotificationById(input.notificationId);
 

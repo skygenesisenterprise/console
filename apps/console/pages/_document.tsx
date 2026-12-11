@@ -1,7 +1,4 @@
-import {
-	getConfiguredProduct,
-	getPublicWhitelabelingConfig,
-} from "@console/server";
+import { getPublicWhitelabelingConfig } from "@console/server";
 import NextDocument, {
 	type DocumentContext,
 	type DocumentInitialProps,
@@ -10,7 +7,7 @@ import NextDocument, {
 	Main,
 	NextScript,
 } from "next/document";
-import { productBrandName } from "@/lib/product";
+import { CONSOLE_BRAND_NAME } from "@/lib/product";
 
 interface WhitelabelingDocumentProps {
 	appName: string | null;
@@ -29,9 +26,8 @@ export default function Document({
 	customCss,
 	baseUrl,
 }: WhitelabelingDocumentProps) {
-	// Brand the product on first paint: Console, Console Cloud or Console
-	// Console. A whitelabel app name overrides the product name.
-	const title = appName || productBrandName(getConfiguredProduct());
+	// Brand the product on first paint. A whitelabel app name overrides it.
+	const title = appName || CONSOLE_BRAND_NAME;
 	const description =
 		appDescription || "The Open Source alternative to Netlify, Vercel, Heroku.";
 

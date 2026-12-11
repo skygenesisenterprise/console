@@ -1,9 +1,4 @@
-import {
-	getWebServerSettings,
-	isManagedCloud,
-	setupWebMonitoring,
-	updateWebServerSettings,
-} from "@console/server";
+import { getWebServerSettings, setupWebMonitoring, updateWebServerSettings } from "@console/server";
 import { TRPCError } from "@trpc/server";
 import { apiUpdateWebServerMonitoring } from "@/server/db/schema";
 import { adminProcedure, createTRPCRouter } from "../trpc";
@@ -13,12 +8,7 @@ export const adminRouter = createTRPCRouter({
 		.input(apiUpdateWebServerMonitoring)
 		.mutation(async ({ input }) => {
 			try {
-				if (isManagedCloud()) {
-					throw new TRPCError({
-						code: "UNAUTHORIZED",
-						message: "Feature disabled on cloud",
-					});
-				}
+				
 
 				await updateWebServerSettings({
 					metricsConfig: {

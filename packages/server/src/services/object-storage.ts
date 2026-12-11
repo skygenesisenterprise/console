@@ -15,7 +15,7 @@ import { TRPCError } from "@trpc/server";
 import { and, desc, eq } from "drizzle-orm";
 import { quote } from "shell-quote";
 import type { z } from "zod";
-import { IS_CLOUD, paths } from "../constants";
+import { paths } from "../constants";
 import { execAsync, execAsyncRemote } from "../utils/process/execAsync";
 
 export type ObjectStorageProvider = typeof objectStorageProvider.$inferSelect;
@@ -646,17 +646,7 @@ export const testObjectStorageConnection = async ({
 	const command = `rclone lsd ${flags.join(" ")} ${target}`;
 
 	try {
-		if (IS_CLOUD) {
-			if (!serverId) {
-				throw new TRPCError({
-					code: "NOT_FOUND",
-					message: "Server not found",
-				});
-			}
-			await execAsyncRemote(serverId, command);
-		} else {
-			await execAsync(command);
-		}
+					await execAsync(command);
 	} catch (error) {
 		if (error instanceof TRPCError) {
 			throw error;

@@ -1,28 +1,4 @@
-import {
-	checkPortInUse,
-	createMariadb,
-	createMount,
-	deployMariadb,
-	execAsync,
-	execAsyncRemote,
-	findBackupsByDbId,
-	findEnvironmentById,
-	findMariadbById,
-	findProjectById,
-	getAccessibleServerIds,
-	getContainerLogs,
-	getServiceContainer,
-	getWebServerSettings,
-	IS_CLOUD,
-	rebuildDatabase,
-	removeMariadbById,
-	removeService,
-	startService,
-	startServiceRemote,
-	stopService,
-	stopServiceRemote,
-	updateMariadbById,
-} from "@console/server";
+import { checkPortInUse, createMariadb, createMount, deployMariadb, execAsync, execAsyncRemote, findBackupsByDbId, findEnvironmentById, findMariadbById, findProjectById, getAccessibleServerIds, getContainerLogs, getServiceContainer, getWebServerSettings, rebuildDatabase, removeMariadbById, removeService, startService, startServiceRemote, stopService, stopServiceRemote, updateMariadbById } from "@console/server";
 import { db } from "@console/server/db";
 import {
 	addNewService,
@@ -67,7 +43,7 @@ export const mariadbRouter = createTRPCRouter({
 
 				const webServerSettings = await getWebServerSettings();
 				if (
-					(IS_CLOUD || webServerSettings?.remoteServersOnly) &&
+					webServerSettings?.remoteServersOnly &&
 					!input.serverId
 				) {
 					throw new TRPCError({

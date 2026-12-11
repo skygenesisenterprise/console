@@ -62,7 +62,6 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { api } from "@/utils/api";
-import { CloudDomainCard } from "./cloud-domain-card";
 import {
 	createColumns,
 	type DomainRow,
@@ -307,11 +306,6 @@ export const ShowDomains = ({ id, type }: Props) => {
 						)}
 					</div>
 				</CardHeader>
-				{type === "application" && (
-					<div className="px-6 pb-4">
-						<CloudDomainCard applicationId={id} />
-					</div>
-				)}
 				{type === "compose" && rows.length > 0 && (
 					<div className="px-6 pb-4">
 						<ComposeRedeployAlert />

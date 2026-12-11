@@ -15,7 +15,7 @@ import { organization } from "./account";
 export const notificationType = pgEnum("notificationType", [
 	"slack",
 	"telegram",
-	"console",
+	"discord",
 	"email",
 	"resend",
 	"gotify",
@@ -51,7 +51,7 @@ export const notifications = pgTable("notification", {
 	telegramId: text("telegramId").references(() => telegram.telegramId, {
 		onDelete: "cascade",
 	}),
-	consoleId: text("consoleId").references(() => console.consoleId, {
+	discordId: text("discordId").references(() => discord.discordId, {
 		onDelete: "cascade",
 	}),
 	emailId: text("emailId").references(() => email.emailId, {
@@ -105,8 +105,8 @@ export const telegram = pgTable("telegram", {
 	messageThreadId: text("messageThreadId"),
 });
 
-export const console = pgTable("console", {
-	consoleId: text("consoleId")
+export const discord = pgTable("discord", {
+	discordId: text("discordId")
 		.notNull()
 		.primaryKey()
 		.$defaultFn(() => nanoid()),
@@ -215,9 +215,9 @@ export const notificationsRelations = relations(notifications, ({ one }) => ({
 		fields: [notifications.telegramId],
 		references: [telegram.telegramId],
 	}),
-	console: one(console, {
-		fields: [notifications.consoleId],
-		references: [console.consoleId],
+	discord: one(discord, {
+		fields: [notifications.discordId],
+		references: [discord.discordId],
 	}),
 	email: one(email, {
 		fields: [notifications.emailId],
@@ -343,7 +343,7 @@ export const apiCreateDiscord = notificationsSchema
 
 export const apiUpdateDiscord = apiCreateDiscord.partial().extend({
 	notificationId: z.string().min(1),
-	consoleId: z.string().min(1),
+	discordId: z.string().min(1),
 	organizationId: z.string().optional(),
 });
 

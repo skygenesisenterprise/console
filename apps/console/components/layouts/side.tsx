@@ -60,11 +60,8 @@ import {
 	useSidebar,
 } from "@/components/ui/sidebar";
 import { authClient } from "@/lib/auth-client";
-import { resolveAppEnvironment } from "@/lib/product";
 import { cn } from "@/lib/utils";
 import { api, type RouterOutputs } from "@/utils/api";
-import { useWorkspaceLicense } from "@/utils/hooks/use-workspace-license";
-import { TrialBanner } from "../dashboard/billing/trial-banner";
 import { AddOrganization } from "../dashboard/organization/handle-organization";
 import { GithubIcon } from "../icons/data-tools-icons";
 import { DialogAction } from "../shared/dialog-action";
@@ -77,13 +74,11 @@ import {
 	createNavigation,
 	findActiveNavigation,
 	isNavigationItemActive,
-	type LicenseTier,
 	type Navigation,
-	type NavigationEnvironment,
 	type NavigationItem,
 	navigationSectionItems,
 } from "./navigation";
-import { UpdateServerButton } from "./update-server";
+import { UpdateServerButton } from "../panel/update-server";
 import { UserNav } from "./user-nav";
 
 /**
@@ -160,61 +155,12 @@ interface Props {
 	pageTitle?: string;
 }
 
-const LICENSE_META: Record<
-	LicenseTier,
-	{ label: string; variant: "blank" | "blue" | "green"; hint: string }
-> = {
-	free: {
-		label: "Free",
-		variant: "blank",
-		hint: "Free licence — no active paid subscription",
-	},
-	pro: {
-		label: "Pro",
-		variant: "blue",
-		hint: "Pro licence — active paid subscription",
-	},
-	enterprise: {
-		label: "Enterprise",
-		variant: "green",
-		hint: "Enterprise licence — managed agreement",
-	},
-};
-
-function LicenseBadge({
-	license,
-	className,
-}: {
-	license: LicenseTier;
-	className?: string;
-}) {
-	const meta = LICENSE_META[license];
-	return (
-		<Badge
-			variant={meta.variant}
-			title={meta.hint}
-			aria-label={meta.hint}
-			className={cn("shrink-0 tracking-wide uppercase", className)}
-		>
-			{meta.label}
-		</Badge>
-	);
-}
-
 function LogoWrapper() {
 	return <SidebarLogo />;
 }
 
-/**
- * Default workspace name shown by the operator Console when no organization is
- * active: the Console is a single-tenant surface run by Sky Genesis Enterprise.
- */
-const CONSOLE_ORGANIZATION_NAME = "Sky Genesis Enterprise";
-
 function SidebarLogo() {
 	const { state } = useSidebar();
-	const { data: isCloud } = api.settings.isCloud.useQuery();
-	const { data: product } = api.settings.getProduct.useQuery();
 	const { data: user } = api.user.get.useQuery();
 	const { data: session } = api.user.session.useQuery();
 	const {
@@ -229,17 +175,6 @@ function SidebarLogo() {
 	const { isMobile } = useSidebar();
 	const isCollapsed = state === "collapsed" && !isMobile;
 	const { data: activeOrganization } = api.organization.active.useQuery();
-
-	// The Console is the internal operator surface. It is branded after the
-	// company when no organization is active, but can manage multiple
-	// organizations like the self-hosted and Cloud surfaces.
-	const isConsole = product === "console";
-	const organizationDisplayName =
-		activeOrganization?.name ??
-		(isConsole ? CONSOLE_ORGANIZATION_NAME : "Select Organization");
-
-	// Workspace licence, resolved once and shared with the navigation engine.
-	const license = useWorkspaceLicense();
 
 	const [_activeTeam, setActiveTeam] = useState<
 		typeof activeOrganization | null
@@ -308,12 +243,9 @@ function SidebarLogo() {
 											)}
 										>
 											<TruncateTooltip
-												text={organizationDisplayName}
+												text={activeOrganization?.name ?? "Select Organization"}
 												className="w-full text-sm font-medium"
 											/>
-											{license && (
-												<LicenseBadge license={license} className="mt-0.5" />
-											)}
 										</div>
 									</div>
 									<ChevronsUpDown
@@ -364,13 +296,6 @@ function SidebarLogo() {
 																<span className="w-full truncate">
 																	{org.name}
 																</span>
-																{license &&
-																	org.id === activeOrganization?.id && (
-																		<LicenseBadge
-																			license={license}
-																			className="mt-0.5 max-w-full"
-																		/>
-																	)}
 															</div>
 														</div>
 
@@ -472,11 +397,7 @@ function SidebarLogo() {
 											})}
 										</CommandGroup>
 									</CommandList>
-									{/* Every product surface — Self-hosted, Cloud and Console —
-									    exposes organization creation to the same roles. */}
-									{(user?.role === "owner" ||
-										user?.role === "admin" ||
-										isCloud) && (
+									{(user?.role === "owner" || user?.role === "admin") && (
 										<div className="border-t p-1">
 											<AddOrganization />
 										</div>
@@ -766,26 +687,9 @@ export default function Page({ children, pageTitle }: Props) {
 		refetchOnWindowFocus: false,
 	});
 
-	const { data: isCloud } = api.settings.isCloud.useQuery();
-	const { data: product } = api.settings.getProduct.useQuery();
-	const license = useWorkspaceLicense();
-
-	// Cloud and Console both report `isCloud`, so only the product tells the two
-	// operator surfaces apart. Shared with the homepage so both surfaces always
-	// resolve the same environment.
-	const environment: NavigationEnvironment = resolveAppEnvironment({
-		product,
-		isCloud,
-	});
-
 	const navigation = createNavigation({
-		// Self-hosted exposes the infrastructure control plane, Cloud keeps its
-		// deployment-centric menu, and Console — the internal operator surface —
-		// gets its own four-pole tree.
-		environment,
 		auth,
 		permissions,
-		license,
 		whitelabeling,
 	});
 
@@ -882,23 +786,20 @@ export default function Page({ children, pageTitle }: Props) {
 				</SidebarContent>{" "}
 				<SidebarFooter>
 					<SidebarMenu className="flex flex-col gap-2">
-						{!isCloud && permissions?.organization.update && (
+						{permissions?.organization.update && (
 							<SidebarMenuItem>
 								<UpdateServerButton />
 							</SidebarMenuItem>
 						)}
 						<SidebarMenuItem>
-							<UserNav environment={environment} />
+							<UserNav />
 						</SidebarMenuItem>
 						{whitelabeling?.footerText && (
 							<div className="px-3 text-xs text-muted-foreground text-center group-data-[collapsible=icon]:hidden">
 								{whitelabeling.footerText}
 							</div>
 						)}{" "}
-						{/* Cloud surfaces its own product version elsewhere. Self-hosted and
-						    the operator console both show the build version under the account
-						    block. */}
-						{environment !== "cloud" && consoleVersion && (
+						{consoleVersion && (
 							<div className="px-3 text-xs text-muted-foreground text-center group-data-[collapsible=icon]:hidden">
 								Version {consoleVersion}
 							</div>
@@ -909,7 +810,6 @@ export default function Page({ children, pageTitle }: Props) {
 			</Sidebar>
 			<SidebarInset>
 				<div className="z-30 shrink-0 bg-background">
-					{isCloud === true && <TrialBanner />}
 					{/* The header is the constant part of the shell: the sidebar toggle
 					    and the {section} > {page} breadcrumb. The project, environment
 					    and service context lives inside the pages themselves. */}

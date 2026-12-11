@@ -1,9 +1,4 @@
-import {
-	getPublicWhitelabelingConfig,
-	getWebServerSettings,
-	IS_CLOUD,
-	updateWebServerSettings,
-} from "@console/server";
+import { getPublicWhitelabelingConfig, getWebServerSettings, updateWebServerSettings } from "@console/server";
 import { TRPCError } from "@trpc/server";
 import { apiUpdateWhitelabeling } from "@/server/db/schema";
 import {
@@ -20,9 +15,7 @@ function clearBrandingSSRCache() {
 
 export const whitelabelingRouter = createTRPCRouter({
 	get: protectedProcedure.query(async () => {
-		if (IS_CLOUD) {
-			return null;
-		}
+		
 		const settings = await getWebServerSettings();
 		return settings?.whitelabelingConfig ?? null;
 	}),
@@ -30,12 +23,7 @@ export const whitelabelingRouter = createTRPCRouter({
 	update: adminProcedure
 		.input(apiUpdateWhitelabeling)
 		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD) {
-				throw new TRPCError({
-					code: "BAD_REQUEST",
-					message: "Whitelabeling is not available in Cloud",
-				});
-			}
+			
 
 			if (ctx.user.role !== "owner") {
 				throw new TRPCError({
@@ -55,12 +43,7 @@ export const whitelabelingRouter = createTRPCRouter({
 		}),
 
 	reset: adminProcedure.mutation(async ({ ctx }) => {
-		if (IS_CLOUD) {
-			throw new TRPCError({
-				code: "BAD_REQUEST",
-				message: "Whitelabeling is not available in Cloud",
-			});
-		}
+		
 
 		if (ctx.user.role !== "owner") {
 			throw new TRPCError({

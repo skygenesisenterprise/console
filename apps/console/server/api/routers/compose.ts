@@ -1,39 +1,5 @@
 import { join } from "node:path";
-import {
-	addDomainToCompose,
-	clearOldDeployments,
-	cloneCompose,
-	createCommand,
-	createCompose,
-	createComposeByTemplate,
-	createDomain,
-	createMount,
-	deleteMount,
-	execAsync,
-	execAsyncRemote,
-	findComposeById,
-	findDomainsByComposeId,
-	findEnvironmentById,
-	findProjectById,
-	findServerById,
-	getAccessibleServerIds,
-	validateDeploymentTarget,
-	getComposeContainer,
-	getContainerLogs,
-	getWebServerSettings,
-	IS_CLOUD,
-	loadServices,
-	randomizeComposeFile,
-	randomizeIsolatedDeploymentComposeFile,
-	removeCompose,
-	removeComposeDirectory,
-	removeDeploymentsByComposeId,
-	removeDomainById,
-	startCompose,
-	stopCompose,
-	updateCompose,
-	updateDeploymentStatus,
-} from "@console/server";
+import { addDomainToCompose, clearOldDeployments, cloneCompose, createCommand, createCompose, createComposeByTemplate, createDomain, createMount, deleteMount, execAsync, execAsyncRemote, findComposeById, findDomainsByComposeId, findEnvironmentById, findProjectById, findServerById, getAccessibleServerIds, validateDeploymentTarget, getComposeContainer, getContainerLogs, getWebServerSettings, loadServices, randomizeComposeFile, randomizeIsolatedDeploymentComposeFile, removeCompose, removeComposeDirectory, removeDeploymentsByComposeId, removeDomainById, startCompose, stopCompose, updateCompose, updateDeploymentStatus } from "@console/server";
 import { paths } from "@console/server/constants";
 import { db } from "@console/server/db";
 import { canEditDeployGitSource } from "@console/server/services/git-provider";
@@ -97,7 +63,7 @@ export const composeRouter = createTRPCRouter({
 
 				const webServerSettings = await getWebServerSettings();
 				if (
-					(IS_CLOUD || webServerSettings?.remoteServersOnly) &&
+					webServerSettings?.remoteServersOnly &&
 					!input.serverId
 				) {
 					throw new TRPCError({
@@ -199,7 +165,7 @@ export const composeRouter = createTRPCRouter({
 			if (input.serverId !== undefined) {
 					const webServerSettings = await getWebServerSettings();
 					const allowLocal = !(
-						IS_CLOUD || webServerSettings?.remoteServersOnly
+						webServerSettings?.remoteServersOnly
 					);
 					if (!allowLocal && !input.serverId) {
 						throw new TRPCError({
@@ -270,9 +236,7 @@ export const composeRouter = createTRPCRouter({
 				.where(eq(composeTable.composeId, input.composeId))
 				.returning();
 
-			if (!IS_CLOUD) {
-				await cleanQueuesByCompose(input.composeId);
-			}
+							await cleanQueuesByCompose(input.composeId);
 
 			const cleanupOperations = [
 				async () => await removeCompose(composeResult, input.deleteVolumes),
@@ -454,18 +418,7 @@ export const composeRouter = createTRPCRouter({
 				freshVolumes: input.freshVolumes,
 			};
 
-			if (IS_CLOUD && compose.serverId) {
-				deploy(jobData).catch((error) => {
-					console.error("Background deployment failed:", error);
-				});
-				await audit(ctx, {
-					action: "deploy",
-					resourceType: "compose",
-					resourceId: input.composeId,
-					resourceName: compose.name,
-				});
-				return true;
-			}
+			
 			await myQueue.add(
 				"deployments",
 				{ ...jobData },
@@ -509,18 +462,7 @@ export const composeRouter = createTRPCRouter({
 				serverId: compose.serverId ?? undefined,
 				freshVolumes: input.freshVolumes,
 			};
-			if (IS_CLOUD && compose.serverId) {
-				deploy(jobData).catch((error) => {
-					console.error("Background deployment failed:", error);
-				});
-				await audit(ctx, {
-					action: "deploy",
-					resourceType: "compose",
-					resourceId: input.composeId,
-					resourceName: compose.name,
-				});
-				return true;
-			}
+			
 			await myQueue.add(
 				"deployments",
 				{ ...jobData },
@@ -625,15 +567,14 @@ export const composeRouter = createTRPCRouter({
 			// so tests can run without configuring a remote server first.
 			if (
 				process.env.NODE_ENV !== "development" &&
-				(IS_CLOUD || webServerSettings?.remoteServersOnly) &&
+				webServerSettings?.remoteServersOnly &&
 				!input.serverId
 			) {
 				// Self-hosted fallback: when no remote server exists yet,
 				// deploy on the local server by default instead of blocking
 				// with "a server is required" while there is nothing to pick.
 				// Cloud has no local server, so it always requires one.
-				if (!IS_CLOUD) {
-					const accessibleIds = await getAccessibleServerIds(ctx.session);
+									const accessibleIds = await getAccessibleServerIds(ctx.session);
 					if (accessibleIds.size === 0) {
 						// No remote servers configured: allow local deploy.
 					} else {
@@ -643,13 +584,6 @@ export const composeRouter = createTRPCRouter({
 								"A server is required to deploy this template. Select a server to continue, or disable \"Remote servers only\" in Settings > Servers to deploy locally.",
 						});
 					}
-				} else {
-					throw new TRPCError({
-						code: "BAD_REQUEST",
-						message:
-							"A server is required to deploy this template. Select a server to continue.",
-					});
-				}
 			}
 
 			if (input.serverId) {
@@ -1121,44 +1055,7 @@ export const composeRouter = createTRPCRouter({
 			});
 			const compose = await findComposeById(input.composeId);
 
-			if (IS_CLOUD && compose.serverId) {
-				try {
-					await updateCompose(input.composeId, {
-						composeStatus: "idle",
-					});
-
-					if (compose.deployments[0]) {
-						await updateDeploymentStatus(
-							compose.deployments[0].deploymentId,
-							"done",
-						);
-					}
-
-					await cancelDeployment({
-						composeId: input.composeId,
-						applicationType: "compose",
-					});
-
-					await audit(ctx, {
-						action: "stop",
-						resourceType: "compose",
-						resourceId: input.composeId,
-						resourceName: compose.name,
-					});
-					return {
-						success: true,
-						message: "Deployment cancellation requested",
-					};
-				} catch (error) {
-					throw new TRPCError({
-						code: "INTERNAL_SERVER_ERROR",
-						message:
-							error instanceof Error
-								? error.message
-								: "Failed to cancel deployment",
-					});
-				}
-			}
+			
 
 			throw new TRPCError({
 				code: "BAD_REQUEST",

@@ -1,9 +1,5 @@
 import type http from "node:http";
-import {
-	findServerById,
-	isManagedCloud,
-	validateRequest,
-} from "@console/server";
+import { findServerById, validateRequest } from "@console/server";
 import {
 	createRedactingLineBuffer,
 	safeErrorMessage,
@@ -189,12 +185,7 @@ export const setupDockerContainerLogsWebSocketServer = (
 						privateKey: server.sshKey?.privateKey,
 					});
 			} else {
-				if (isManagedCloud()) {
-					ws.send("This feature is not available in the cloud version.");
-					cleanup();
-					ws.close();
-					return;
-				}
+				
 				const shell = getShell();
 				const baseCommand = `docker ${runType === "swarm" ? "service" : "container"} logs --timestamps ${
 					runType === "swarm" ? "--raw" : ""

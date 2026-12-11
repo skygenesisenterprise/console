@@ -1,9 +1,7 @@
 import { standardSchemaResolver as zodResolver } from "@hookform/resolvers/standard-schema";
 import {
-	DiscordLogoIcon,
 	EyeIcon,
 	EyeSlashIcon,
-	GithubLogoIcon,
 	GlobeIcon,
 	LockKeyIcon,
 	WarningCircleIcon,
@@ -18,11 +16,7 @@ import {
 	LayerCard,
 	Text,
 } from "@console/react";
-import {
-	getWebServerSettings,
-	IS_CLOUD,
-	isAdminPresent,
-} from "@console/server";
+import { getWebServerSettings, isAdminPresent } from "@console/server";
 import { validateRequest } from "@console/server/lib/auth";
 import { readOnboardingStatus } from "@console/server/services/onboarding";
 import type { GetServerSidePropsContext } from "next";
@@ -50,7 +44,6 @@ type LoginForm = z.infer<typeof LoginSchema>;
 
 /** Stored locally so the next visit can prefill the account that was used. */
 const SAVED_LOGIN_KEY = "console.saved-login";
-const LOGIN_PATH = "/login";
 /** The second factor lives on its own page; login only hands the challenge over. */
 const TWO_FACTOR_PATH = "/two-factor";
 /** Where a signed-in account that owns no workspace finishes onboarding. */
@@ -127,57 +120,6 @@ function writeSavedLogin(value: SavedLogin | null) {
 	}
 }
 
-function GoogleMark({ className = "size-4" }: { className?: string }) {
-	return (
-		<svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
-			<path
-				fill="#4285F4"
-				d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-			/>
-			<path
-				fill="#34A853"
-				d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-			/>
-			<path
-				fill="#FBBC05"
-				d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-			/>
-			<path
-				fill="#EA4335"
-				d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-			/>
-		</svg>
-	);
-}
-
-function MicrosoftMark({ className = "size-4" }: { className?: string }) {
-	return (
-		<svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
-			<path fill="#F25022" d="M2 2h9.5v9.5H2z" />
-			<path fill="#7FBA00" d="M12.5 2H22v9.5h-9.5z" />
-			<path fill="#00A4EF" d="M2 12.5h9.5V22H2z" />
-			<path fill="#FFB900" d="M12.5 12.5H22V22h-9.5z" />
-		</svg>
-	);
-}
-
-function OrDivider() {
-	return (
-		<div className="my-6 flex items-center gap-4" aria-hidden="true">
-			<span className="h-px flex-1 bg-zenth-line" />
-			<Text
-				variant="secondary"
-				size="xs"
-				as="span"
-				DANGEROUS_className="font-medium tracking-[0.1em] uppercase"
-			>
-				or
-			</Text>
-			<span className="h-px flex-1 bg-zenth-line" />
-		</div>
-	);
-}
-
 /** Text link built on the design-system Link (no app-specific styling). */
 function AuthLink({
 	href,
@@ -203,18 +145,12 @@ function AuthLink({
 }
 
 interface Props {
-	IS_CLOUD: boolean;
 	enforceSSO: boolean;
 }
 
-type SocialProvider = "google" | "github" | "discord" | "microsoft";
-
-export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
+export default function LoginPage({ enforceSSO }: Props) {
 	const router = useRouter();
 	const [isLoginLoading, setIsLoginLoading] = useState(false);
-	const [socialLoading, setSocialLoading] = useState<SocialProvider | null>(
-		null,
-	);
 	const [error, setError] = useState<string | null>(null);
 	const [rememberDevice, setRememberDevice] = useState(true);
 	const [savedLogin, setSavedLogin] = useState<SavedLogin | null>(null);
@@ -296,32 +232,6 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 		setSavedLogin(value);
 	};
 
-	const onSocialSignIn = async (provider: SocialProvider) => {
-		setSocialLoading(provider);
-		try {
-			const { error } = await authClient.signIn.social({
-				provider,
-				callbackURL: LOGIN_PATH,
-				newUserCallbackURL: `${LOGIN_PATH}?signup=${provider}`,
-				errorCallbackURL: LOGIN_PATH,
-			});
-			if (error) {
-				const message = error.message || `Could not sign in with ${provider}`;
-				toast.error(message);
-				setError(message);
-			}
-		} catch (caught) {
-			const message =
-				caught instanceof Error
-					? caught.message
-					: `Could not sign in with ${provider}`;
-			toast.error(message);
-			setError(message);
-		} finally {
-			setSocialLoading(null);
-		}
-	};
-
 	const onSubmit = async (values: LoginForm) => {
 		setIsLoginLoading(true);
 		try {
@@ -370,67 +280,10 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 
 	const loginPanel = (
 		<>
-			{" "}
-			{IS_CLOUD && (
-				<div className="mt-6 grid grid-cols-2 gap-2">
-					<Button
-						variant="outline"
-						size="lg"
-						className="w-full justify-center"
-						loading={socialLoading === "google"}
-						disabled={socialLoading !== null}
-						onClick={() => onSocialSignIn("google")}
-					>
-						<GoogleMark />
-						Google
-					</Button>
-					<Button
-						variant="outline"
-						size="lg"
-						className="w-full justify-center"
-						icon={GithubLogoIcon}
-						loading={socialLoading === "github"}
-						disabled={socialLoading !== null}
-						onClick={() => onSocialSignIn("github")}
-					>
-						GitHub
-					</Button>
-					<Button
-						variant="outline"
-						size="lg"
-						className="w-full justify-center"
-						icon={DiscordLogoIcon}
-						loading={socialLoading === "discord"}
-						disabled={socialLoading !== null}
-						onClick={() => onSocialSignIn("discord")}
-					>
-						Discord
-					</Button>
-					<Button
-						variant="outline"
-						size="lg"
-						className="w-full justify-center"
-						loading={socialLoading === "microsoft"}
-						disabled={socialLoading !== null}
-						onClick={() => onSocialSignIn("microsoft")}
-					>
-						<MicrosoftMark />
-						Microsoft
-					</Button>
-				</div>
-			)}
-			{IS_CLOUD && (
-				<div className="mt-2">
-					{/* Managed cloud always offers SSO: an organization may not have a
-					    source configured, so the local form remains the fallback. */}
-					<SignInWithSSO />
-				</div>
-			)}
-			{IS_CLOUD && <OrDivider />}
 			<form
 				method="post"
 				onSubmit={loginForm.handleSubmit(onSubmit)}
-				className={IS_CLOUD ? "mt-6 space-y-5" : "mt-8 space-y-5"}
+				className="mt-8 space-y-5"
 				id="login-form"
 			>
 				<Field
@@ -558,24 +411,14 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 				)}
 			</div>
 			<div className="mt-6 space-y-1 text-center">
-				{IS_CLOUD && (
-					<Text variant="secondary" size="sm">
-						Don&apos;t have an account?{" "}
-						<AuthLink href="/register">Sign up</AuthLink>
-					</Text>
-				)}
 				<Text variant="secondary" size="sm">
 					Forgot your email or password?{" "}
-					{IS_CLOUD ? (
-						<AuthLink href="/reset-password">Reset it</AuthLink>
-					) : (
-						<AuthLink
-							href="https://docs.console.com/docs/core/reset-password"
-							external
-						>
-							Reset it
-						</AuthLink>
-					)}
+					<AuthLink
+						href="https://docs.console.com/docs/core/reset-password"
+						external
+					>
+						Reset it
+					</AuthLink>
 				</Text>
 			</div>
 			<Text
@@ -620,11 +463,6 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 						<GlobeIcon className="size-4" aria-hidden="true" />
 						English
 					</Text>
-					{IS_CLOUD && (
-						<Button variant="outline" onClick={() => router.push("/register")}>
-							Sign up
-						</Button>
-					)}
 				</div>
 			</header>
 
@@ -652,7 +490,7 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 						/>
 					)}
 
-					{!IS_CLOUD && enforceSSO ? (
+					{enforceSSO ? (
 						<div className="mt-8 space-y-4">
 							<Banner
 								variant="secondary"
@@ -676,34 +514,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 	// Prefetch the public branding so the login logo and app name render
 	// correctly on the server (no flash of default branding).
 	await helpers.whitelabeling.getPublic.prefetch();
-
-	if (IS_CLOUD) {
-		try {
-			const { user, session } = await validateRequest(context.req);
-			if (user) {
-				// The workspace stored on the session may have been deleted since:
-				// only persisted memberships decide where the account belongs.
-				const status = await readOnboardingStatus(
-					user.id,
-					session?.activeOrganizationId,
-				);
-				return {
-					redirect: {
-						permanent: false,
-						destination: status.destination ?? CREATE_ACCOUNT_PATH,
-					},
-				};
-			}
-		} catch {}
-
-		return {
-			props: {
-				trpcState: helpers.dehydrate(),
-				IS_CLOUD: IS_CLOUD,
-				enforceSSO: false,
-			},
-		};
-	}
 
 	const hasAdmin = await isAdminPresent();
 

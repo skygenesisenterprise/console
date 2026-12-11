@@ -1,24 +1,4 @@
-import {
-	checkPortInUse,
-	createLibsql,
-	createMount,
-	deployLibsql,
-	findEnvironmentById,
-	findLibsqlById,
-	findProjectById,
-	getAccessibleServerIds,
-	getContainerLogs,
-	getWebServerSettings,
-	IS_CLOUD,
-	rebuildDatabase,
-	removeLibsqlById,
-	removeService,
-	startService,
-	startServiceRemote,
-	stopService,
-	stopServiceRemote,
-	updateLibsqlById,
-} from "@console/server";
+import { checkPortInUse, createLibsql, createMount, deployLibsql, findEnvironmentById, findLibsqlById, findProjectById, getAccessibleServerIds, getContainerLogs, getWebServerSettings, rebuildDatabase, removeLibsqlById, removeService, startService, startServiceRemote, stopService, stopServiceRemote, updateLibsqlById } from "@console/server";
 import {
 	addNewService,
 	checkServiceAccess,
@@ -56,7 +36,7 @@ export const libsqlRouter = createTRPCRouter({
 
 				const webServerSettings = await getWebServerSettings();
 				if (
-					(IS_CLOUD || webServerSettings?.remoteServersOnly) &&
+					webServerSettings?.remoteServersOnly &&
 					!input.serverId
 				) {
 					throw new TRPCError({

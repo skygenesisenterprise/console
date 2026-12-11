@@ -3,7 +3,7 @@ import {
 	listIdentityProviderDescriptors,
 	normalizeTrustedOrigin,
 } from "@console/server";
-import { IS_CLOUD } from "@console/server/constants";
+
 import { db } from "@console/server/db";
 import { ssoProvider, user } from "@console/server/db/schema";
 import { ssoProviderBodySchema } from "@console/server/db/schema/sso";
@@ -188,9 +188,7 @@ export const ssoRouter = createTRPCRouter({
 		}
 	}),
 	enforceSSO: publicProcedure.query(async () => {
-		if (IS_CLOUD) {
-			return false;
-		}
+		
 		const settings = await getWebServerSettings();
 		return settings?.enforceSSO ?? false;
 	}),
@@ -639,8 +637,7 @@ export const ssoRouter = createTRPCRouter({
 			// Removing the last external identity source restores local
 			// authentication, so an operator is never locked out by a dangling
 			// enforcement flag.
-			if (!IS_CLOUD) {
-				const remaining = await db.query.ssoProvider.findMany({
+							const remaining = await db.query.ssoProvider.findMany({
 					where: eq(
 						ssoProvider.organizationId,
 						ctx.session.activeOrganizationId,
@@ -650,7 +647,6 @@ export const ssoRouter = createTRPCRouter({
 				if (remaining.length === 0) {
 					await updateWebServerSettings({ enforceSSO: false });
 				}
-			}
 
 			await audit(ctx, {
 				action: "delete",
@@ -725,9 +721,7 @@ export const ssoRouter = createTRPCRouter({
 					createdAt: new Date(),
 				});
 
-				if (!IS_CLOUD) {
-					await updateWebServerSettings({ enforceSSO: true });
-				}
+									await updateWebServerSettings({ enforceSSO: true });
 
 				await audit(ctx, {
 					action: "create",
@@ -759,9 +753,7 @@ export const ssoRouter = createTRPCRouter({
 					createdAt: new Date(),
 				});
 
-				if (!IS_CLOUD) {
-					await updateWebServerSettings({ enforceSSO: true });
-				}
+									await updateWebServerSettings({ enforceSSO: true });
 
 				await audit(ctx, {
 					action: "create",
@@ -784,9 +776,7 @@ export const ssoRouter = createTRPCRouter({
 			// Once an external identity source exists it becomes the authority:
 			// local password/social sign-in and sign-up are turned off so
 			// authentication runs through the provider. Cloud manages this itself.
-			if (!IS_CLOUD) {
-				await updateWebServerSettings({ enforceSSO: true });
-			}
+							await updateWebServerSettings({ enforceSSO: true });
 
 			await audit(ctx, {
 				action: "create",

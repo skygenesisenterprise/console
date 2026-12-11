@@ -38,7 +38,7 @@ export const sendConsoleBackupNotifications = async ({
 		where: eq(notifications.consoleBackup, true),
 		with: {
 			email: true,
-			console: true,
+			discord: true,
 			telegram: true,
 			slack: true,
 			resend: true,
@@ -55,7 +55,7 @@ export const sendConsoleBackupNotifications = async ({
 	for (const notification of notificationList) {
 		const {
 			email,
-			console,
+			discord,
 			telegram,
 			slack,
 			resend,
@@ -96,11 +96,11 @@ export const sendConsoleBackupNotifications = async ({
 				}
 			}
 
-			if (console) {
+			if (discord) {
 				const decorate = (decoration: string, text: string) =>
-					`${console.decoration ? decoration : ""} ${text}`.trim();
+					`${discord.decoration ? decoration : ""} ${text}`.trim();
 
-				await sendDiscordNotification(console, {
+				await sendDiscordNotification(discord, {
 					title:
 						type === "success"
 							? decorate(">", "`✅` Console Backup Successful")

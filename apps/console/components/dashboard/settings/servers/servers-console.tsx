@@ -22,7 +22,6 @@ import {
 	Trash2,
 } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/router";
 import { useMemo, useState } from "react";
 import {
 	ConsoleBody,
@@ -63,7 +62,6 @@ import { DeleteServerModal } from "./delete-server-modal";
 import { HandleServers } from "./handle-servers";
 import { ServerResourceDetails } from "./server-resource-details";
 import { SetupServer } from "./setup-server";
-import { WelcomeSubscription } from "./welcome-stripe/welcome-subscription";
 
 type StatusFilter = "all" | "active" | "inactive";
 type RoleFilter = "all" | "deploy" | "build";
@@ -81,7 +79,6 @@ interface Props {
  * terminal, edit, delete, monitoring and the resource detail dialog.
  */
 export const ServersConsole = ({ serverId }: Props) => {
-	const router = useRouter();
 	const utils = api.useUtils();
 	const [search, setSearch] = useState("");
 	const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
@@ -95,25 +92,22 @@ export const ServersConsole = ({ serverId }: Props) => {
 	});
 
 	const serversQuery = api.server.all.useQuery();
-	const cloudQuery = api.settings.isCloud.useQuery();
 	const permissionsQuery = api.user.getPermissions.useQuery();
 	const permissions = permissionsQuery.data;
 	const canReadServices = !!permissions?.service.read;
 	const canReadDocker = !!permissions?.docker.read;
 	const canReadServer = !!permissions?.server.read;
-	const canReadMonitoring = !!permissions?.monitoring.read;
 	const canCreateServer = !!permissions?.server.create;
 	const canDeleteServer = !!permissions?.server.delete;
 	const canUseTerminal = !!permissions?.server.terminal;
-	const isCloud = !!cloudQuery.data;
 
 	const servicesQuery = api.overview.services.useQuery(undefined, {
-		enabled: canReadServices && cloudQuery.data === false,
+		enabled: canReadServices,
 		refetchInterval: 30_000,
 	});
 
 	const servers = serversQuery.data ?? [];
-	const showLocalInstance = cloudQuery.data === false;
+	const showLocalInstance = true;
 	const localServices =
 		servicesQuery.data?.filter((service) => service.serverId === null) ?? [];
 	const enabledCount = servers.filter(
@@ -148,16 +142,10 @@ export const ServersConsole = ({ serverId }: Props) => {
 		[normalizedSearch, roleFilter, servers, statusFilter],
 	);
 
-	const isLoading =
-		serversQuery.isPending ||
-		cloudQuery.isPending ||
-		permissionsQuery.isPending;
-	const isError =
-		serversQuery.isError || cloudQuery.isError || permissionsQuery.isError;
+	const isLoading = serversQuery.isPending || permissionsQuery.isPending;
+	const isError = serversQuery.isError || permissionsQuery.isError;
 	const errorMessage =
-		serversQuery.error?.message ??
-		cloudQuery.error?.message ??
-		permissionsQuery.error?.message;
+		serversQuery.error?.message ?? permissionsQuery.error?.message;
 
 	const columns = useMemo<ColumnDef<Server>[]>(
 		() => [
@@ -248,11 +236,9 @@ export const ServersConsole = ({ serverId }: Props) => {
 						server={row.original}
 						canReadDocker={canReadDocker}
 						canReadServer={canReadServer}
-						canReadMonitoring={canReadMonitoring}
 						canCreateServer={canCreateServer}
 						canDeleteServer={canDeleteServer}
 						canUseTerminal={canUseTerminal}
-						isCloud={isCloud}
 						onRefresh={() =>
 							void utils.docker.getServerHealth.invalidate({
 								serverId: row.original.serverId,
@@ -266,11 +252,9 @@ export const ServersConsole = ({ serverId }: Props) => {
 			canCreateServer,
 			canDeleteServer,
 			canReadDocker,
-			canReadMonitoring,
 			canReadServer,
 			canReadServices,
 			canUseTerminal,
-			isCloud,
 			serverId,
 			utils,
 		],
@@ -295,7 +279,6 @@ export const ServersConsole = ({ serverId }: Props) => {
 
 	return (
 		<div className="w-full space-y-4">
-			{router.query?.success && cloudQuery.data && <WelcomeSubscription />}
 			<ConsoleShell>
 				<ConsoleHeader
 					icon={ServerIcon}
@@ -306,23 +289,10 @@ export const ServersConsole = ({ serverId }: Props) => {
 							<ConsoleRefresh
 								onClick={() => {
 									void serversQuery.refetch();
-									void cloudQuery.refetch();
 								}}
 								isRefetching={serversQuery.isRefetching}
 								disabled={isLoading}
 							/>
-							{cloudQuery.data && (
-								<Button
-									variant="ghost"
-									onClick={() =>
-										window.location.assign(
-											"/dashboard/settings/servers?success=true",
-										)
-									}
-								>
-									Reset onboarding
-								</Button>
-							)}
 							{canCreateServer && <HandleServers />}
 						</>
 					}
@@ -390,7 +360,6 @@ export const ServersConsole = ({ serverId }: Props) => {
 							message={errorMessage ?? "Could not load execution servers."}
 							onRetry={() => {
 								void serversQuery.refetch();
-								void cloudQuery.refetch();
 								void permissionsQuery.refetch();
 							}}
 						/>
@@ -432,21 +401,17 @@ function ServerRowActions({
 	server,
 	canReadDocker,
 	canReadServer,
-	canReadMonitoring,
 	canCreateServer,
 	canDeleteServer,
 	canUseTerminal,
-	isCloud,
 	onRefresh,
 }: {
 	server: Server;
 	canReadDocker: boolean;
 	canReadServer: boolean;
-	canReadMonitoring: boolean;
 	canCreateServer: boolean;
 	canDeleteServer: boolean;
 	canUseTerminal: boolean;
-	isCloud: boolean;
 	onRefresh: () => void;
 }) {
 	const isActive = server.serverStatus === "active";
@@ -504,15 +469,6 @@ function ServerRowActions({
 			)}
 			{isActive && canCreateServer && (
 				<HandleServers serverId={server.serverId} asButton />
-			)}
-			{canReadMonitoring && isCloud && isActive && (
-				<Button asChild variant="outline" size="sm">
-					<Link
-						href={`/dashboard/monitoring?workspace=server:${server.serverId}`}
-					>
-						Monitoring
-					</Link>
-				</Button>
 			)}
 			{canDeleteServer && (
 				<DeleteServerModal serverId={server.serverId} serverName={server.name}>

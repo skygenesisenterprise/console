@@ -1,5 +1,5 @@
 import path from "node:path";
-import { IS_CLOUD, paths } from "@console/server/constants";
+import { paths } from "@console/server/constants";
 import { getConsoleUrl } from "@console/server/services/admin";
 import {
 	createServerDeployment,
@@ -72,29 +72,7 @@ export const serverSetup = async (
 		);
 		await installRequirements(serverId, onData);
 
-		if (IS_CLOUD) {
-			onData?.("\nConfiguring Monitoring: 🔄\n");
-
-			const baseUrl = await getConsoleUrl();
-			const token = generateToken();
-			const urlCallback = `${baseUrl}/api/trpc/notification.receiveNotification`;
-
-			// Update server with monitoring configuration
-			await updateServerById(serverId, {
-				metricsConfig: {
-					server: {
-						...server.metricsConfig.server,
-						token: token,
-						urlCallback: urlCallback,
-						cronJob: server.metricsConfig.server.cronJob || "0 0 * * *",
-					},
-					containers: server.metricsConfig.containers,
-				},
-			});
-
-			await setupMonitoring(serverId);
-			onData?.("\nMonitoring Configured: ✅\n");
-		}
+		
 
 		await updateDeploymentStatus(deployment.deploymentId, "done");
 

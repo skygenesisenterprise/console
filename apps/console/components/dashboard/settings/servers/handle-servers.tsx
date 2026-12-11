@@ -1,6 +1,5 @@
 import { standardSchemaResolver as zodResolver } from "@hookform/resolvers/standard-schema";
 import { Pencil, PlusIcon } from "lucide-react";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -66,8 +65,6 @@ interface Props {
 export const HandleServers = ({ serverId, asButton = false }: Props) => {
 	const utils = api.useUtils();
 	const [isOpen, setIsOpen] = useState(false);
-	const { data: canCreateMoreServers, refetch } =
-		api.stripe.canCreateMoreServers.useQuery();
 
 	const { data, refetch: refetchServer } = api.server.one.useQuery(
 		{
@@ -120,10 +117,6 @@ export const HandleServers = ({ serverId, asButton = false }: Props) => {
 			sshPassword: "",
 		});
 	}, [form, form.reset, form.formState.isSubmitSuccessful, data]);
-
-	useEffect(() => {
-		refetch();
-	}, [isOpen]);
 
 	const onSubmit = async (data: Schema) => {
 		let hostKeyFingerprint: string | undefined;
@@ -220,14 +213,6 @@ export const HandleServers = ({ serverId, asButton = false }: Props) => {
 							: "Connect an execution server. Notploy will install a dedicated SSH key using the credentials provided below."}
 					</DialogDescription>
 				</DialogHeader>
-				{!canCreateMoreServers && (
-					<AlertBlock type="warning" className="mt-4">
-						You cannot create more servers,{" "}
-						<Link href="/dashboard/settings/billing" className="text-primary">
-							Please upgrade your plan
-						</Link>
-					</AlertBlock>
-				)}
 				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
 				<Form {...form}>
 					<form
@@ -426,7 +411,7 @@ export const HandleServers = ({ serverId, asButton = false }: Props) => {
 					<DialogFooter>
 						<Button
 							isLoading={isPending}
-							disabled={!canCreateMoreServers && !serverId}
+							
 							form="hook-form-add-server"
 							type="submit"
 						>

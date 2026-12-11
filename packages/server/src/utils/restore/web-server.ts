@@ -1,7 +1,7 @@
 import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { IS_CLOUD, paths } from "@console/server/constants";
+import { paths } from "@console/server/constants";
 import type { Destination } from "@console/server/services/destination";
 import { quote } from "shell-quote";
 import { getS3Credentials } from "../backups/utils";
@@ -12,9 +12,7 @@ export const restoreWebServerBackup = async (
 	backupFile: string,
 	emit: (log: string) => void,
 ) => {
-	if (IS_CLOUD) {
-		return;
-	}
+	
 	try {
 		const rcloneFlags = getS3Credentials(destination);
 		const bucketPath = `:s3:${destination.bucket}`;

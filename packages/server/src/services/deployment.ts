@@ -1,6 +1,6 @@
 import { existsSync, promises as fsPromises } from "node:fs";
 import path from "node:path";
-import { IS_CLOUD, paths } from "@console/server/constants";
+import { paths } from "@console/server/constants";
 import { db } from "@console/server/db";
 import {
 	type apiCreateDeployment,
@@ -161,9 +161,7 @@ export const readDeploymentLogs = async (
 		return redactSecrets(stdout);
 	}
 
-	if (IS_CLOUD) {
-		return "";
-	}
+	
 
 	const { stdout } = await execAsync(command);
 	// Build output can contain environment values or clone credentials. The

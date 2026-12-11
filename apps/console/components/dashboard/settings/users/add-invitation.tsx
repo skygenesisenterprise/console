@@ -107,7 +107,6 @@ export const AddInvitation = ({
 }: Props) => {
 	const [open, setOpen] = useState(false);
 	const utils = api.useUtils();
-	const { data: isCloud } = api.settings.isCloud.useQuery();
 	const { data: emailProviders } = api.notification.getEmailProviders.useQuery(
 		undefined,
 		{
@@ -142,12 +141,6 @@ export const AddInvitation = ({
 	}, [form, form.formState.isSubmitSuccessful, form.reset]);
 
 	useEffect(() => {
-		if (isCloud && form.getValues("mode") === "credentials") {
-			form.setValue("mode", "invitation");
-		}
-	}, [form, isCloud]);
-
-	useEffect(() => {
 		if (
 			activeOrganization?.defaultRole &&
 			activeOrganization.defaultRole !== "owner" &&
@@ -175,7 +168,7 @@ export const AddInvitation = ({
 					role: data.role,
 				});
 
-				if (!isCloud && data.notificationId) {
+				if (data.notificationId) {
 					await sendInvitation({
 						invitationId: result!.id,
 						notificationId: data.notificationId || "",
@@ -231,7 +224,7 @@ export const AddInvitation = ({
 						onSubmit={form.handleSubmit(onSubmit)}
 						className="grid w-full gap-4 "
 					>
-						{!isCloud && !credentialsOnly && (
+						{!credentialsOnly && (
 							<FormField
 								control={form.control}
 								name="mode"
@@ -319,7 +312,7 @@ export const AddInvitation = ({
 							}}
 						/>
 
-						{!isCloud && mode === "invitation" && (
+						{mode === "invitation" && (
 							<FormField
 								control={form.control}
 								name="notificationId"
@@ -360,7 +353,7 @@ export const AddInvitation = ({
 							/>
 						)}
 
-						{!isCloud && (credentialsOnly || mode === "credentials") && (
+						{(credentialsOnly || mode === "credentials") && (
 							<>
 								<FormField
 									control={form.control}
