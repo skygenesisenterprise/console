@@ -7,7 +7,7 @@ ARG DISCORD_ENTERPRISE_VERSION=2.0.0
 ENV NODE_ENV=production \
     APP_VERSION=${DISCORD_ENTERPRISE_VERSION} \
     DISCORD_ENTERPRISE_DATA_DIR=/app/bot/data \
-    DISCORD_ENTERPRISE_HEALTH_PORT=3010 \
+    DISCORD_ENTERPRISE_HEALTH_PORT=3030 \
     NPM_CONFIG_UPDATE_NOTIFIER=false
 
 RUN apk add --no-cache ca-certificates tzdata
@@ -29,8 +29,8 @@ COPY bot/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
 VOLUME ["/app/bot/data"]
-EXPOSE 3010
+EXPOSE 3030
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:'+(process.env.DISCORD_ENTERPRISE_HEALTH_PORT||3010)+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+  CMD node -e "fetch('http://127.0.0.1:'+(process.env.DISCORD_ENTERPRISE_HEALTH_PORT||3030)+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
