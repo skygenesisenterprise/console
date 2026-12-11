@@ -8,8 +8,8 @@ import setupAccess from "../commands/setup-access.js";
 import { registerComponents } from "../components.js";
 
 const GUILD_ID = "10000000000000001";
-const ROLE_ID = "10000000000000002";
-const CHANNEL_ID = "10000000000000003";
+const ROLE_ID = "1373672859876065420";
+const CHANNEL_ID = "1373618872514773092";
 const MESSAGE_ID = "10000000000000004";
 
 test("verification panel contains the supplied rules and an access button", () => {
@@ -26,14 +26,13 @@ test("verification panel contains the supplied rules and an access button", () =
 });
 
 test("/setup-access posts in #rules and persists IDs idempotently without changing channel permissions", async () => {
-  let role = null;
+  const role = { id: ROLE_ID, name: "verified", managed: false, editable: true };
   let message = null;
   let savedSettings = {
     verifiedRoleId: null,
     verificationChannelId: null,
     verificationMessageId: null,
   };
-  let roleCreates = 0;
   let messageSends = 0;
   let messageEdits = 0;
   const channel = {
@@ -65,19 +64,12 @@ test("/setup-access posts in #rules and persists IDs idempotently without changi
   const guild = {
     roles: {
       cache: {
-        get: (id) => (role?.id === id ? role : undefined),
-        find: (predicate) => (role && predicate(role) ? role : undefined),
-      },
-      create: async (options) => {
-        roleCreates += 1;
-        assert.equal(options.name, "verified");
-        role = { id: ROLE_ID, name: options.name, managed: false, editable: true };
-        return role;
+        get: (id) => (role.id === id ? role : undefined),
       },
     },
     channels: {
       cache: {
-        find: (predicate) => (predicate(channel) ? channel : undefined),
+        get: (id) => (channel.id === id ? channel : undefined),
       },
     },
     members: {
@@ -106,7 +98,6 @@ test("/setup-access posts in #rules and persists IDs idempotently without changi
   await setupAccess.execute(interaction, { services });
   await setupAccess.execute(interaction, { services });
 
-  assert.equal(roleCreates, 1);
   assert.equal(messageSends, 1);
   assert.equal(messageEdits, 1);
   assert.deepEqual(savedSettings, {

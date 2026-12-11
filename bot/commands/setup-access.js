@@ -7,8 +7,8 @@ import {
 import { defineCommand, EPHEMERAL } from "@console/discord-framework";
 import { buildAccessPanel } from "../access-panel.js";
 
-const VERIFIED_ROLE_NAME = "verified";
-const RULES_CHANNEL_NAME = "rules";
+const RULES_CHANNEL_ID = "1373618872514773092";
+const VERIFIED_ROLE_ID = "1373672859876065420";
 const PANEL_CHANNEL_PERMISSIONS = [
   PermissionFlagsBits.ViewChannel,
   PermissionFlagsBits.ReadMessageHistory,
@@ -54,16 +54,14 @@ export default defineCommand({
 
     const { guild, guildId } = interaction;
     const settings = services.settings.getAll(guildId);
-    const reason = `Access verification initialized by ${interaction.user.id}`;
 
-    const channel = guild.channels.cache.find(
-      (candidate) =>
-        candidate.name.toLowerCase() === RULES_CHANNEL_NAME &&
-        [ChannelType.GuildText, ChannelType.GuildAnnouncement].includes(candidate.type),
-    );
-    if (!channel) {
+    const channel = guild.channels.cache.get(RULES_CHANNEL_ID);
+    if (
+      !channel ||
+      ![ChannelType.GuildText, ChannelType.GuildAnnouncement].includes(channel.type)
+    ) {
       await interaction.editReply({
-        content: "Le salon texte #rules est introuvable. Crée ce salon, puis relance `/setup-access`.",
+        content: `Le salon #rules configuré (${RULES_CHANNEL_ID}) est introuvable ou n’est pas textuel.`,
       });
       return;
     }
@@ -83,17 +81,12 @@ export default defineCommand({
       return;
     }
 
-    let role =
-      (settings.verifiedRoleId && guild.roles.cache.get(settings.verifiedRoleId)) ??
-      guild.roles.cache.find((candidate) => candidate.name.toLowerCase() === VERIFIED_ROLE_NAME);
-
+    const role = guild.roles.cache.get(VERIFIED_ROLE_ID);
     if (!role) {
-      role = await guild.roles.create({
-        name: VERIFIED_ROLE_NAME,
-        color: 0x5865f2,
-        permissions: [],
-        reason,
+      await interaction.editReply({
+        content: `Le rôle @verified configuré (${VERIFIED_ROLE_ID}) est introuvable dans ce serveur.`,
       });
+      return;
     }
 
     if (role.managed || role.editable === false) {
