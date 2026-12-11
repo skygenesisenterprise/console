@@ -1,9 +1,9 @@
 # Discord Enterprise bot — standalone image.
 #
 # Build from the repository root: the bot lives in `bot/` and the shared
-# `@discord-enterprise/discord-framework` in `packages/discord-framework/`.
+# `@console/discord-framework` in `packages/discord-framework/`.
 #
-#   docker build -f Dockerfile \
+#   docker build -f bot/Dockerfile \
 #     -t ghcr.io/skygenesisenterprise/discord-enterprise:local .
 #
 # One image, one process, one data volume.
@@ -20,21 +20,19 @@ RUN apk add --no-cache ca-certificates tzdata
 
 WORKDIR /app/bot
 
-# Mirror the two real source directories into the image. The bot's package.json
-# still declares the framework with the old `bot/<bot>/` relative path, so fix
-# that spec before installing: from /app/bot the framework is ../packages/...
+# Mirror the bot and its shared framework into the image. The bot's local
+# framework dependency already points to ../packages/discord-framework.
 COPY bot/ /app/bot/
 COPY packages/discord-framework/ /app/packages/discord-framework/
 
-RUN node -e 'const fs = require("node:fs"); const p = JSON.parse(fs.readFileSync("package.json", "utf8")); p.dependencies["@discord-enterprise/discord-framework"] = "file:../packages/discord-framework"; fs.writeFileSync("package.json", JSON.stringify(p, null, 2) + "\n");' \
-    && npm install --omit=dev --no-audit --no-fund \
+RUN npm install --omit=dev --no-audit --no-fund \
     && mkdir -p /app/bot/data \
     && rm -rf /app/packages/node_modules \
     && ln -s /app/bot/node_modules /app/packages/node_modules
 
 # The framework is symlinked by npm; Node resolves its peer dependencies from
 # its real path (/app/packages/...), hence the node_modules link above.
-COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+COPY bot/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
 VOLUME ["/app/bot/data"]

@@ -43,6 +43,9 @@ web/apps/website/.next
 .env.test.local
 .env.production.local
 !.env.example
+**/.env
+**/.env.*
+!**/.env.example
 
 # Editor / OS noise
 .DS_Store

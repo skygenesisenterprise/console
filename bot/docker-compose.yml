@@ -1,32 +1,34 @@
 # Discord Enterprise bot — standalone stack.
-# Run from the repository root: docker compose up -d --build
+# Run from the repository root with the shared environment:
+#   docker compose --env-file .env -f bot/docker-compose.yml up -d --build
+# Or copy bot/.env.example and pass it with --env-file bot/.env.
 name: discord-enterprise
 
 services:
   discord-enterprise:
     build:
-      context: .
-      dockerfile: Dockerfile
+      context: ..
+      dockerfile: bot/Dockerfile
       args:
         DISCORD_ENTERPRISE_VERSION: ${DISCORD_ENTERPRISE_VERSION:-2.0.0}
     image: ${DISCORD_ENTERPRISE_BOT_IMAGE:-ghcr.io/skygenesisenterprise/discord-enterprise}:${DISCORD_ENTERPRISE_BOT_VERSION:-latest}
     container_name: discord-enterprise-bot
     restart: unless-stopped
-    # No per-bot env file: the root `.env` (copied from `.env.example`) is the
-    # single source, read below by Compose interpolation.
+    # Only bot-specific variables are passed into the container.
     environment:
       NODE_ENV: ${NODE_ENV:-production}
       APP_VERSION: ${DISCORD_ENTERPRISE_VERSION:-2.0.0}
-      DISCORD_TOKEN: ${DISCORD_TOKEN:-}
-      DISCORD_APPLICATION_ID: ${DISCORD_APPLICATION_ID:-}
-      DISCORD_GUILD_ID: ${DISCORD_GUILD_ID:-}
+      DISCORD_TOKEN: ${DISCORD_TOKEN:?Set DISCORD_TOKEN in the selected env file}
+      DISCORD_APPLICATION_ID: ${DISCORD_APPLICATION_ID:?Set DISCORD_APPLICATION_ID in the selected env file}
+      DISCORD_ENTERPRISE_COMMAND_SCOPE: ${DISCORD_ENTERPRISE_COMMAND_SCOPE:-global}
+      DISCORD_ENTERPRISE_COMMAND_GUILD_ID: ${DISCORD_ENTERPRISE_COMMAND_GUILD_ID:-}
       DISCORD_ENTERPRISE_LOG_LEVEL: ${DISCORD_ENTERPRISE_LOG_LEVEL:-info}
       DISCORD_ENTERPRISE_DATA_DIR: /app/bot/data
       DISCORD_ENTERPRISE_DATABASE_PATH: /app/bot/data/discord-enterprise.sqlite3
       DISCORD_ENTERPRISE_HEALTH_PORT: ${DISCORD_ENTERPRISE_HEALTH_PORT:-3010}
       DISCORD_ENTERPRISE_DEPLOY_COMMANDS: ${DISCORD_ENTERPRISE_DEPLOY_COMMANDS:-false}
-      DISCORD_ENTERPRISE_DOCS_URL: ${DISCORD_ENTERPRISE_DOCS_URL:-https://docs.discord-enterprise.com}
-      DISCORD_ENTERPRISE_SUPPORT_URL: ${DISCORD_ENTERPRISE_SUPPORT_URL:-https://github.com/SkyGenesisEnterprise/discord-enterprise/issues}
+      DISCORD_ENTERPRISE_DOCS_URL: ${DISCORD_ENTERPRISE_DOCS_URL:-https://github.com/skygenesisenterprise/console/tree/master/bot}
+      DISCORD_ENTERPRISE_SUPPORT_URL: ${DISCORD_ENTERPRISE_SUPPORT_URL:-https://github.com/skygenesisenterprise/console/issues}
     extra_hosts:
       - host.docker.internal:host-gateway
     ports:
@@ -34,14 +36,14 @@ services:
     develop:
       watch:
         - action: sync
-          path: ./bot
+          path: .
           target: /app/bot
           ignore:
             - .env
             - data/
             - node_modules/
         - action: rebuild
-          path: ./packages/discord-framework
+          path: ../packages/discord-framework
     volumes:
       - discord-enterprise-data:/app/bot/data
     healthcheck:

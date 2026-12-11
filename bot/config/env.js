@@ -16,13 +16,12 @@ const botRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 // Sources live directly in `bot/`, so the repository root is one level up.
 const repositoryRoot = path.resolve(botRoot, "..");
 
-// One environment contract for the whole repository: `<root>/.env.example`.
-// Copy it to `<root>/.env` and fill in the credentials. Real process values
-// (Compose, secret store, shell) always win; `.env` fills the gaps. When `.env`
-// is absent, the template supplies only its non-empty documented defaults —
-// empty placeholders must not shadow a credential alias defined elsewhere.
-const envFile = path.join(repositoryRoot, ".env");
-if (fs.existsSync(envFile)) dotenv.config({ path: envFile, override: false });
+// Process values win, followed by the bot-local `.env`, the repository `.env`,
+// then non-empty documented defaults from the root template. This lets the bot
+// run independently while still supporting the shared repository environment.
+for (const envFile of [path.join(botRoot, ".env"), path.join(repositoryRoot, ".env")]) {
+  if (fs.existsSync(envFile)) dotenv.config({ path: envFile, override: false });
+}
 
 const templateFile = path.join(repositoryRoot, ".env.example");
 if (fs.existsSync(templateFile)) {
