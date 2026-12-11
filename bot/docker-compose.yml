@@ -1,7 +1,7 @@
-# Discord Enterprise bot — standalone stack.
-# Run from the repository root with the shared environment:
-#   docker compose --env-file .env -f bot/docker-compose.yml up -d --build
-# Or copy bot/.env.example and pass it with --env-file bot/.env.
+# Console bot — standalone stack.
+# Run from the repository root:
+#   docker compose --env-file bot/.env -f bot/docker-compose.yml up -d --build
+# Or from bot/: docker compose --env-file .env up -d --build
 name: discord-enterprise
 
 services:
@@ -14,7 +14,9 @@ services:
     image: ${DISCORD_ENTERPRISE_BOT_IMAGE:-ghcr.io/skygenesisenterprise/discord-enterprise}:${DISCORD_ENTERPRISE_BOT_VERSION:-latest}
     container_name: discord-enterprise-bot
     restart: unless-stopped
-    # Only bot-specific variables are passed into the container.
+    env_file:
+      - path: .env
+        required: false
     environment:
       NODE_ENV: ${NODE_ENV:-production}
       APP_VERSION: ${DISCORD_ENTERPRISE_VERSION:-2.0.0}
@@ -27,6 +29,8 @@ services:
       DISCORD_ENTERPRISE_DATABASE_PATH: /app/bot/data/discord-enterprise.sqlite3
       DISCORD_ENTERPRISE_HEALTH_PORT: ${DISCORD_ENTERPRISE_HEALTH_PORT:-3010}
       DISCORD_ENTERPRISE_DEPLOY_COMMANDS: ${DISCORD_ENTERPRISE_DEPLOY_COMMANDS:-false}
+      DISCORD_ENTERPRISE_EVENT_URL: ${DISCORD_ENTERPRISE_EVENT_URL:-}
+      DISCORD_ENTERPRISE_EVENT_SECRET: ${DISCORD_ENTERPRISE_EVENT_SECRET:-}
       DISCORD_ENTERPRISE_DOCS_URL: ${DISCORD_ENTERPRISE_DOCS_URL:-https://github.com/skygenesisenterprise/console/tree/master/bot}
       DISCORD_ENTERPRISE_SUPPORT_URL: ${DISCORD_ENTERPRISE_SUPPORT_URL:-https://github.com/skygenesisenterprise/console/issues}
     extra_hosts:
