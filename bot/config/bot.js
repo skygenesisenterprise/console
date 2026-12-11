@@ -22,6 +22,9 @@ export const SETTINGS_DEFAULTS = Object.freeze({
   timezone: "UTC",
   staffRoleId: null,
   announcementsChannelId: null,
+  verifiedRoleId: null,
+  verificationChannelId: null,
+  verificationMessageId: null,
   ephemeralReplies: false,
 });
 
@@ -32,6 +35,12 @@ export const SETTINGS_VALIDATORS = Object.freeze({
   staffRoleId: (value) => value === null || /^\d{17,20}$/.test(value) || { ok: false, error: "expected a role id" },
   announcementsChannelId: (value) =>
     value === null || /^\d{17,20}$/.test(value) || { ok: false, error: "expected a channel id" },
+  verifiedRoleId: (value) =>
+    value === null || /^\d{17,20}$/.test(value) || { ok: false, error: "expected a role id" },
+  verificationChannelId: (value) =>
+    value === null || /^\d{17,20}$/.test(value) || { ok: false, error: "expected a channel id" },
+  verificationMessageId: (value) =>
+    value === null || /^\d{17,20}$/.test(value) || { ok: false, error: "expected a message id" },
   ephemeralReplies: (value) => typeof value === "boolean" || { ok: false, error: "expected a boolean" },
 });
 
